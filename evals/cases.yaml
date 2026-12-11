@@ -1,0 +1,15 @@
+cases:
+  - id: good
+    role: baseline
+  - id: fail_01
+    expected_stage: validate
+    expected_evidence: "schema mismatch: missing columns ['price']"
+  - id: fail_02
+    expected_stage: validate
+    expected_evidence: "null_rate customer_id"
+  - id: fail_03
+    expected_stage: load
+    expected_evidence: "password authentication failed"
+  - id: fail_04
+    expected_stage: transform
+    expected_evidence: "TimeoutError"

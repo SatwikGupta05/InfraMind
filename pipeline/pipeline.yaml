@@ -1,0 +1,5 @@
+stages:
+  - name: extract
+  - name: validate
+  - name: transform
+  - name: load
