@@ -1,0 +1,22 @@
+2026-12-07T16:54:23.637Z INFO  Current runner version: '2.338.2'
+2026-12-07T16:54:23.640Z INFO  Hosted Compute Agent
+2026-12-07T16:54:23.640Z INFO  Version: 20261111.635
+2026-12-07T16:54:23.640Z INFO  Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-07T16:54:23.640Z INFO  Build Date: 2026-11-11T01:49:01Z
+2026-12-07T16:54:23.640Z INFO  Worker ID: {a4edeec6-9c83-4ae4-9fca-d64ba9804257}
+2026-12-07T16:54:23.640Z INFO  Region: westus
+2026-12-07T16:54:23.640Z INFO  Cloud: Azure
+2026-12-07T16:54:23.640Z INFO  Ubuntu
+2026-12-07T16:54:23.640Z INFO  26.04.1
+2026-12-07T16:54:23.640Z INFO  LTS
+2026-12-07T16:54:23.641Z INFO  Image: ubuntu-26.04
+2026-12-07T16:54:23.641Z INFO  Version: 20261129.15.1
+2026-12-07T16:54:23.641Z INFO  Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-07T16:54:23.641Z INFO  Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-07T16:54:23.641Z INFO  Contents: read
+2026-12-07T16:54:23.641Z INFO  Metadata: read
+2026-12-07T16:54:23.642Z INFO  Secret source: Dependabot
+2026-12-07T16:54:23.642Z INFO  Cache mode: write
+2026-12-07T16:54:23.642Z INFO  Prepare workflow directory
+2026-12-07T16:54:23.673Z INFO  Prepare all required actions
+2026-12-07T16:54:23.680Z INFO  Getting action download info

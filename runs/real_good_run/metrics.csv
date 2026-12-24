@@ -1,0 +1,9 @@
+stage,cpu_pct,mem_mb,rows,log_lines
+Set up job,,,,24
+Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0,,,,61
+Set up Python 3.10,,,,65
+Install dependencies,,,,142
+Run tests,,,,71
+Post Set up Python 3.10,,,,0
+Post Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0,,,,0
+Complete job,,,,17

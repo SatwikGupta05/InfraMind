@@ -1,0 +1,72 @@
+2026-12-07T16:54:25.565Z INFO  From https://github.com/psf/requests
+2026-12-07T16:54:25.566Z INFO  * [new ref]         e0d348d8399487db9e80683511e3805b308d187e -> pull/7619/merge
+2026-12-07T16:54:25.567Z INFO  [command]/usr/bin/git sparse-checkout disable
+2026-12-07T16:54:25.571Z INFO  [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-07T16:54:25.574Z INFO  [command]/usr/bin/git checkout --progress --force refs/remotes/pull/7619/merge
+2026-12-07T16:54:25.593Z INFO  Note: switching to 'refs/remotes/pull/7619/merge'.
+2026-12-07T16:54:25.593Z INFO  You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-07T16:54:25.594Z INFO  changes and commit them, and you can discard any commits you make in this
+2026-12-07T16:54:25.594Z INFO  state without impacting any branches by switching back to a branch.
+2026-12-07T16:54:25.594Z INFO  If you want to create a new branch to retain commits you create, you may
+2026-12-07T16:54:25.594Z INFO  do so (now or later) by using -c with the switch command. Example:
+2026-12-07T16:54:25.594Z INFO  git switch -c <new-branch-name>
+2026-12-07T16:54:25.594Z INFO  Or undo this operation with:
+2026-12-07T16:54:25.595Z INFO  git switch -
+2026-12-07T16:54:25.595Z INFO  Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-07T16:54:25.595Z INFO  HEAD is now at e0d348d Merge aa845aeab828a3975b3e4c2e6c4f1c9e9094e2af into 76dfda3dbbe33933fa68700320ad889a3b97aa6a
+2026-12-07T16:54:25.598Z INFO  [command]/usr/bin/git log -1 --format=%H
+2026-12-07T16:54:25.600Z INFO  e0d348d8399487db9e80683511e3805b308d187e
+2026-12-07T16:54:25.601Z INFO  Removing SSH command configuration
+2026-12-07T16:54:25.602Z INFO  [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-07T16:54:25.604Z INFO  [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-07T16:54:25.626Z INFO  Removing HTTP extra header
+2026-12-07T16:54:25.626Z INFO  [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-07T16:54:25.629Z INFO  [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-07T16:54:25.651Z INFO  Removing includeIf entries pointing to credentials config files
+2026-12-07T16:54:25.651Z INFO  [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-07T16:54:25.654Z INFO  includeif.gitdir:/home/runner/work/requests/requests/.git.path
+2026-12-07T16:54:25.654Z INFO  includeif.gitdir:/home/runner/work/requests/requests/.git/worktrees/*.path
+2026-12-07T16:54:25.654Z INFO  includeif.gitdir:/github/workspace/.git.path
+2026-12-07T16:54:25.654Z INFO  includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-07T16:54:25.655Z INFO  [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/requests/requests/.git.path
+2026-12-07T16:54:25.656Z INFO  /home/runner/work/_temp/git-credentials-ab812805-2db0-4093-bc51-31f588bea834.config
+2026-12-07T16:54:25.658Z INFO  [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/requests/requests/.git.path /home/runner/work/_temp/git-credentials-ab812805-2db0-4093-bc51-31f588bea834.config
+2026-12-07T16:54:25.661Z INFO  [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/requests/requests/.git/worktrees/*.path
+2026-12-07T16:54:25.663Z INFO  /home/runner/work/_temp/git-credentials-ab812805-2db0-4093-bc51-31f588bea834.config
+2026-12-07T16:54:25.664Z INFO  [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/requests/requests/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-ab812805-2db0-4093-bc51-31f588bea834.config
+2026-12-07T16:54:25.666Z INFO  [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-07T16:54:25.668Z INFO  /github/runner_temp/git-credentials-ab812805-2db0-4093-bc51-31f588bea834.config
+2026-12-07T16:54:25.669Z INFO  [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-ab812805-2db0-4093-bc51-31f588bea834.config
+2026-12-07T16:54:25.672Z INFO  [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-07T16:54:25.674Z INFO  /github/runner_temp/git-credentials-ab812805-2db0-4093-bc51-31f588bea834.config
+2026-12-07T16:54:25.675Z INFO  [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-ab812805-2db0-4093-bc51-31f588bea834.config
+2026-12-07T16:54:25.678Z INFO  [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-07T16:54:25.699Z INFO  Removing credentials config '/home/runner/work/_temp/git-credentials-ab812805-2db0-4093-bc51-31f588bea834.config'
+2026-12-07T16:54:25.742Z INFO  with:
+2026-12-07T16:54:25.743Z INFO  python-version: 3.10
+2026-12-07T16:54:25.743Z INFO  check-latest: false
+2026-12-07T16:54:25.744Z INFO  token: ***
+2026-12-07T16:54:25.744Z INFO  mirror: https://raw.githubusercontent.com/actions/python-versions/main
+2026-12-07T16:54:25.744Z INFO  update-environment: true
+2026-12-07T16:54:25.744Z INFO  allow-prereleases: false
+2026-12-07T16:54:25.744Z INFO  freethreaded: false
+2026-12-07T16:54:25.868Z INFO  Version 3.10 was not found in the local cache
+2026-12-07T16:54:26.798Z INFO  Version 3.10 is available for downloading
+2026-12-07T16:54:26.798Z INFO  Download from "https://github.com/actions/python-versions/releases/download/3.10.22-36876129702/python-3.10.22-linux-26.04-x64.tar.gz"
+2026-12-07T16:54:27.230Z INFO  Extract downloaded archive
+2026-12-07T16:54:27.242Z INFO  [command]/usr/bin/tar xz --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/db4ff69a-5541-4b85-b93b-02dc38042a7f -f /home/runner/work/_temp/332ff483-9aef-4542-9e6d-49c71fc9079e
+2026-12-07T16:54:28.083Z INFO  Execute installation script
+2026-12-07T16:54:28.094Z INFO  Check if Python hostedtoolcache folder exist...
+2026-12-07T16:54:28.094Z INFO  Create Python 3.10.22 folder
+2026-12-07T16:54:28.096Z INFO  Copy Python binaries to hostedtoolcache folder
+2026-12-07T16:54:28.334Z INFO  Create additional symlinks (Required for the UsePythonVersion Azure Pipelines task and the setup-python GitHub Action)
+2026-12-07T16:54:28.343Z INFO  Upgrading pip...
+2026-12-07T16:54:29.976Z INFO  Collecting pip
+2026-12-07T16:54:30.012Z INFO  Downloading pip-26.3-py3-none-any.whl (2.0 MB)
+2026-12-07T16:54:30.044Z INFO  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.0/2.0 MB 66.6 MB/s eta 0:00:00
+2026-12-07T16:54:30.098Z INFO  Installing collected packages: pip
+2026-12-07T16:54:30.098Z INFO  Attempting uninstall: pip
+2026-12-07T16:54:30.099Z INFO  Found existing installation: pip 23.0.1
+2026-12-07T16:54:30.218Z INFO  Uninstalling pip-23.0.1:
+2026-12-07T16:54:30.225Z INFO  Successfully uninstalled pip-23.0.1
+2026-12-07T16:54:30.963Z INFO  Successfully installed pip-26.3

@@ -1,0 +1,433 @@
+﻿2026-11-02T16:55:21.5131568Z Current runner version: '2.338.2'
+2026-11-02T16:55:21.5165306Z ##[group]Runner Image Provisioner
+2026-11-02T16:55:21.5166586Z Hosted Compute Agent
+2026-11-02T16:55:21.5167754Z Version: 20261021.618
+2026-11-02T16:55:21.5168741Z Commit: 21505ad2541d5be6135ed84fc33697146cf75b8e
+2026-11-02T16:55:21.5169875Z Build Date: 2026-10-21T00:45:21Z
+2026-11-02T16:55:21.5171181Z Worker ID: {b647d6cd-9b13-468f-be73-9a932aede193}
+2026-11-02T16:55:21.5172242Z Region: northcentralus
+2026-11-02T16:55:21.5173238Z Cloud: Azure
+2026-11-02T16:55:21.5174034Z ##[endgroup]
+2026-11-02T16:55:21.5176127Z ##[group]Operating System
+2026-11-02T16:55:21.5177169Z Ubuntu
+2026-11-02T16:55:21.5177972Z 26.04.1
+2026-11-02T16:55:21.5178854Z LTS
+2026-11-02T16:55:21.5179634Z ##[endgroup]
+2026-11-02T16:55:21.5180816Z ##[group]Runner Image
+2026-11-02T16:55:21.5181873Z Image: ubuntu-26.04
+2026-11-02T16:55:21.5182764Z Version: 20261025.179.1
+2026-11-02T16:55:21.5184831Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261025.179/images/ubuntu/Ubuntu2604-Readme.md
+2026-11-02T16:55:21.5187446Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261025.179
+2026-11-02T16:55:21.5189039Z ##[endgroup]
+2026-11-02T16:55:21.5191212Z ##[group]GITHUB_TOKEN Permissions
+2026-11-02T16:55:21.5194292Z Contents: read
+2026-11-02T16:55:21.5195176Z Metadata: read
+2026-11-02T16:55:21.5196196Z ##[endgroup]
+2026-11-02T16:55:21.5198986Z Secret source: Dependabot
+2026-11-02T16:55:21.5200834Z Cache mode: write
+2026-11-02T16:55:21.5202056Z Prepare workflow directory
+2026-11-02T16:55:21.5618564Z Prepare all required actions
+2026-11-02T16:55:21.5690983Z Getting action download info
+2026-11-02T16:55:21.7941959Z Download action repository 'actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0' (SHA:9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0)
+2026-11-02T16:55:21.8842342Z Download action repository 'actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97' (SHA:5fda3b95a4ea91299a34e894583c3862153e4b97)
+2026-11-02T16:55:22.0461073Z Complete job name: urllib3 1.x
+2026-11-02T16:55:22.1329235Z ##[group]Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
+2026-11-02T16:55:22.1330593Z with:
+2026-11-02T16:55:22.1331242Z   persist-credentials: false
+2026-11-02T16:55:22.1331962Z   repository: psf/requests
+2026-11-02T16:55:22.1339277Z   token: ***
+2026-11-02T16:55:22.1340011Z   ssh-strict: true
+2026-11-02T16:55:22.1340975Z   ssh-user: git
+2026-11-02T16:55:22.1341651Z   clean: true
+2026-11-02T16:55:22.1342323Z   sparse-checkout-cone-mode: true
+2026-11-02T16:55:22.1343094Z   fetch-depth: 1
+2026-11-02T16:55:22.1343720Z   fetch-tags: false
+2026-11-02T16:55:22.1344370Z   show-progress: true
+2026-11-02T16:55:22.1345015Z   lfs: false
+2026-11-02T16:55:22.1345619Z   submodules: false
+2026-11-02T16:55:22.1346281Z   set-safe-directory: true
+2026-11-02T16:55:22.1347028Z   allow-unsafe-pr-checkout: false
+2026-11-02T16:55:22.1348255Z ##[endgroup]
+2026-11-02T16:55:22.3482148Z Syncing repository: psf/requests
+2026-11-02T16:55:22.3483974Z ##[group]Getting Git version info
+2026-11-02T16:55:22.3484807Z Working directory is '/home/runner/work/requests/requests'
+2026-11-02T16:55:22.3485974Z [command]/usr/bin/git version
+2026-11-02T16:55:22.3493637Z git version 2.56.0
+2026-11-02T16:55:22.3545356Z ##[endgroup]
+2026-11-02T16:55:22.3555407Z Temporarily overriding HOME='/home/runner/work/_temp/82259684-4ba5-4b81-a6a9-3b8621816efb' before making global git config changes
+2026-11-02T16:55:22.3557249Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-02T16:55:22.3559690Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/requests/requests
+2026-11-02T16:55:22.3613946Z Deleting the contents of '/home/runner/work/requests/requests'
+2026-11-02T16:55:22.3616678Z ##[group]Determining repository object format
+2026-11-02T16:55:22.3618147Z ##[endgroup]
+2026-11-02T16:55:22.3618898Z ##[group]Initializing the repository
+2026-11-02T16:55:22.3622718Z [command]/usr/bin/git init /home/runner/work/requests/requests
+2026-11-02T16:55:22.3700944Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-11-02T16:55:22.3702085Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-11-02T16:55:22.3703023Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-11-02T16:55:22.3703849Z hint: call:
+2026-11-02T16:55:22.3704268Z hint:
+2026-11-02T16:55:22.3704876Z hint: 	git config --global init.defaultBranch <name>
+2026-11-02T16:55:22.3705586Z hint:
+2026-11-02T16:55:22.3706180Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-11-02T16:55:22.3707214Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-11-02T16:55:22.3707970Z hint:
+2026-11-02T16:55:22.3708693Z hint: 	git branch -m <name>
+2026-11-02T16:55:22.3709422Z hint:
+2026-11-02T16:55:22.3710556Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-11-02T16:55:22.3712067Z Initialized empty Git repository in /home/runner/work/requests/requests/.git/
+2026-11-02T16:55:22.3718996Z [command]/usr/bin/git remote add origin https://github.com/psf/requests
+2026-11-02T16:55:22.3765881Z ##[endgroup]
+2026-11-02T16:55:22.3766716Z ##[group]Disabling automatic garbage collection
+2026-11-02T16:55:22.3769226Z [command]/usr/bin/git config --local gc.auto 0
+2026-11-02T16:55:22.3803091Z ##[endgroup]
+2026-11-02T16:55:22.3804040Z ##[group]Setting up auth
+2026-11-02T16:55:22.3804603Z Removing SSH command configuration
+2026-11-02T16:55:22.3808707Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-02T16:55:22.3843552Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-02T16:55:22.4227543Z Removing HTTP extra header
+2026-11-02T16:55:22.4234436Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-02T16:55:22.4271552Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-02T16:55:22.4571938Z Removing includeIf entries pointing to credentials config files
+2026-11-02T16:55:22.4577980Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-02T16:55:22.4615924Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-02T16:55:22.4922358Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-4fc2dcdd-daa7-434a-bcac-a3a544c671a4.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-11-02T16:55:22.4965197Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/requests/requests/.git.path /home/runner/work/_temp/git-credentials-4fc2dcdd-daa7-434a-bcac-a3a544c671a4.config
+2026-11-02T16:55:22.5001032Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/requests/requests/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-4fc2dcdd-daa7-434a-bcac-a3a544c671a4.config
+2026-11-02T16:55:22.5037455Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-4fc2dcdd-daa7-434a-bcac-a3a544c671a4.config
+2026-11-02T16:55:22.5071864Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-4fc2dcdd-daa7-434a-bcac-a3a544c671a4.config
+2026-11-02T16:55:22.5103653Z ##[endgroup]
+2026-11-02T16:55:22.5104423Z ##[group]Fetching the repository
+2026-11-02T16:55:22.5110162Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +efcdc890eeb48c4c3d962bdf54cdd20ff2cd5a22:refs/remotes/pull/7619/merge
+2026-11-02T16:55:22.9794710Z From https://github.com/psf/requests
+2026-11-02T16:55:22.9796336Z  * [new ref]         efcdc890eeb48c4c3d962bdf54cdd20ff2cd5a22 -> pull/7619/merge
+2026-11-02T16:55:22.9809719Z ##[endgroup]
+2026-11-02T16:55:22.9811063Z ##[group]Determining the checkout info
+2026-11-02T16:55:22.9812295Z ##[endgroup]
+2026-11-02T16:55:22.9814522Z [command]/usr/bin/git sparse-checkout disable
+2026-11-02T16:55:22.9869701Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-11-02T16:55:22.9907312Z ##[group]Checking out the ref
+2026-11-02T16:55:22.9909700Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/7619/merge
+2026-11-02T16:55:23.0137874Z Note: switching to 'refs/remotes/pull/7619/merge'.
+2026-11-02T16:55:23.0139133Z 
+2026-11-02T16:55:23.0140019Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-11-02T16:55:23.0142308Z changes and commit them, and you can discard any commits you make in this
+2026-11-02T16:55:23.0143720Z state without impacting any branches by switching back to a branch.
+2026-11-02T16:55:23.0144543Z 
+2026-11-02T16:55:23.0145127Z If you want to create a new branch to retain commits you create, you may
+2026-11-02T16:55:23.0146659Z do so (now or later) by using -c with the switch command. Example:
+2026-11-02T16:55:23.0147746Z 
+2026-11-02T16:55:23.0148234Z   git switch -c <new-branch-name>
+2026-11-02T16:55:23.0149029Z 
+2026-11-02T16:55:23.0149520Z Or undo this operation with:
+2026-11-02T16:55:23.0150120Z 
+2026-11-02T16:55:23.0150696Z   git switch -
+2026-11-02T16:55:23.0151161Z 
+2026-11-02T16:55:23.0151833Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-11-02T16:55:23.0152832Z 
+2026-11-02T16:55:23.0154041Z HEAD is now at efcdc89 Merge befc2cac571b254563dc67f16200f4026e0c583a into 3c7baaa05ab4aa49cc819ce3a819d260de19c157
+2026-11-02T16:55:23.0157684Z ##[endgroup]
+2026-11-02T16:55:23.0196524Z [command]/usr/bin/git log -1 --format=%H
+2026-11-02T16:55:23.0225858Z efcdc890eeb48c4c3d962bdf54cdd20ff2cd5a22
+2026-11-02T16:55:23.0235425Z ##[group]Removing auth
+2026-11-02T16:55:23.0236752Z Removing SSH command configuration
+2026-11-02T16:55:23.0238909Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-02T16:55:23.0274009Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-02T16:55:23.0568299Z Removing HTTP extra header
+2026-11-02T16:55:23.0571457Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-02T16:55:23.0607759Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-02T16:55:23.0893828Z Removing includeIf entries pointing to credentials config files
+2026-11-02T16:55:23.0896621Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-02T16:55:23.0922568Z includeif.gitdir:/home/runner/work/requests/requests/.git.path
+2026-11-02T16:55:23.0924983Z includeif.gitdir:/home/runner/work/requests/requests/.git/worktrees/*.path
+2026-11-02T16:55:23.0927398Z includeif.gitdir:/github/workspace/.git.path
+2026-11-02T16:55:23.0929144Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-11-02T16:55:23.0934509Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/requests/requests/.git.path
+2026-11-02T16:55:23.0957979Z /home/runner/work/_temp/git-credentials-4fc2dcdd-daa7-434a-bcac-a3a544c671a4.config
+2026-11-02T16:55:23.0971925Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/requests/requests/.git.path /home/runner/work/_temp/git-credentials-4fc2dcdd-daa7-434a-bcac-a3a544c671a4.config
+2026-11-02T16:55:23.1009605Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/requests/requests/.git/worktrees/*.path
+2026-11-02T16:55:23.1035101Z /home/runner/work/_temp/git-credentials-4fc2dcdd-daa7-434a-bcac-a3a544c671a4.config
+2026-11-02T16:55:23.1051639Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/requests/requests/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-4fc2dcdd-daa7-434a-bcac-a3a544c671a4.config
+2026-11-02T16:55:23.1090908Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-11-02T16:55:23.1118597Z /github/runner_temp/git-credentials-4fc2dcdd-daa7-434a-bcac-a3a544c671a4.config
+2026-11-02T16:55:23.1128009Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-4fc2dcdd-daa7-434a-bcac-a3a544c671a4.config
+2026-11-02T16:55:23.1165585Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-11-02T16:55:23.1191692Z /github/runner_temp/git-credentials-4fc2dcdd-daa7-434a-bcac-a3a544c671a4.config
+2026-11-02T16:55:23.1202236Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-4fc2dcdd-daa7-434a-bcac-a3a544c671a4.config
+2026-11-02T16:55:23.1239151Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-02T16:55:23.1525474Z Removing credentials config '/home/runner/work/_temp/git-credentials-4fc2dcdd-daa7-434a-bcac-a3a544c671a4.config'
+2026-11-02T16:55:23.1533620Z ##[endgroup]
+2026-11-02T16:55:23.2076458Z ##[group]Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+2026-11-02T16:55:23.2078087Z with:
+2026-11-02T16:55:23.2078915Z   python-version: 3.10
+2026-11-02T16:55:23.2079860Z   check-latest: false
+2026-11-02T16:55:23.2090933Z   token: ***
+2026-11-02T16:55:23.2091838Z   update-environment: true
+2026-11-02T16:55:23.2092890Z   allow-prereleases: false
+2026-11-02T16:55:23.2093900Z   freethreaded: false
+2026-11-02T16:55:23.2094817Z ##[endgroup]
+2026-11-02T16:55:23.3356392Z ##[group]Installed versions
+2026-11-02T16:55:23.3431960Z Version 3.10 was not found in the local cache
+2026-11-02T16:55:23.9945965Z Version 3.10 is available for downloading
+2026-11-02T16:55:23.9946964Z Download from "https://github.com/actions/python-versions/releases/download/3.10.22-36876129702/python-3.10.22-linux-26.04-x64.tar.gz"
+2026-11-02T16:55:24.4721767Z Extract downloaded archive
+2026-11-02T16:55:24.4861496Z [command]/usr/bin/tar xz --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/1b19bf2b-b481-4d27-b2e1-cdc816ad468b -f /home/runner/work/_temp/be1d8b9b-38d8-47ca-96a6-f70c22d76e07
+2026-11-02T16:55:25.3947486Z Execute installation script
+2026-11-02T16:55:25.4092794Z Check if Python hostedtoolcache folder exist...
+2026-11-02T16:55:25.4093674Z Create Python 3.10.22 folder
+2026-11-02T16:55:25.4121816Z Copy Python binaries to hostedtoolcache folder
+2026-11-02T16:55:25.8553096Z Create additional symlinks (Required for the UsePythonVersion Azure Pipelines task and the setup-python GitHub Action)
+2026-11-02T16:55:25.8688873Z Upgrading pip...
+2026-11-02T16:55:27.6234303Z Collecting pip
+2026-11-02T16:55:27.6419946Z Downloading pip-26.2.2-py3-none-any.whl (1.8 MB)
+2026-11-02T16:55:27.6649928Z ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.8/1.8 MB 92.0 MB/s eta 0:00:00
+2026-11-02T16:55:27.6650702Z 
+2026-11-02T16:55:27.7199466Z Installing collected packages: pip
+2026-11-02T16:55:27.7200053Z Attempting uninstall: pip
+2026-11-02T16:55:27.7205603Z Found existing installation: pip 23.0.1
+2026-11-02T16:55:27.8865871Z Uninstalling pip-23.0.1:
+2026-11-02T16:55:27.8933578Z Successfully uninstalled pip-23.0.1
+2026-11-02T16:55:28.6818551Z Successfully installed pip-26.2.2
+2026-11-02T16:55:28.7444469Z Create complete file
+2026-11-02T16:55:28.7516528Z Successfully set up CPython (3.10.22)
+2026-11-02T16:55:28.7517629Z ##[endgroup]
+2026-11-02T16:55:28.7714391Z ##[group]Run make
+2026-11-02T16:55:28.7714695Z [36;1mmake[0m
+2026-11-02T16:55:28.7714960Z [36;1mpython  -m pip install "urllib3<2"[0m
+2026-11-02T16:55:28.7753853Z shell: /usr/bin/bash -e {0}
+2026-11-02T16:55:28.7754414Z env:
+2026-11-02T16:55:28.7754699Z   pythonLocation: /opt/hostedtoolcache/Python/3.10.22/x64
+2026-11-02T16:55:28.7755179Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.10.22/x64/lib/pkgconfig
+2026-11-02T16:55:28.7755620Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.22/x64
+2026-11-02T16:55:28.7756032Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.22/x64
+2026-11-02T16:55:28.7756412Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.22/x64
+2026-11-02T16:55:28.7756795Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.10.22/x64/lib
+2026-11-02T16:55:28.7757133Z ##[endgroup]
+2026-11-02T16:55:28.7859791Z python -m pip install -r requirements-dev.txt
+2026-11-02T16:55:29.1648143Z Obtaining file:///home/runner/work/requests/requests
+2026-11-02T16:55:29.1672842Z   Installing build dependencies: started
+2026-11-02T16:55:29.8282445Z   Installing build dependencies: finished with status 'done'
+2026-11-02T16:55:29.8289818Z   Checking if build backend supports build_editable: started
+2026-11-02T16:55:30.1278645Z   Checking if build backend supports build_editable: finished with status 'done'
+2026-11-02T16:55:30.1286574Z   Getting requirements to build editable: started
+2026-11-02T16:55:30.4484181Z   Getting requirements to build editable: finished with status 'done'
+2026-11-02T16:55:30.4494804Z   Preparing editable metadata (pyproject.toml): started
+2026-11-02T16:55:30.6345932Z   Preparing editable metadata (pyproject.toml): finished with status 'done'
+2026-11-02T16:55:30.7058333Z Collecting pytest<10,>=2.8.0 (from -r requirements-dev.txt (line 2))
+2026-11-02T16:55:30.7261273Z   Downloading pytest-9.2.0-py3-none-any.whl.metadata (7.9 kB)
+2026-11-02T16:55:30.7425962Z Collecting pytest-cov (from -r requirements-dev.txt (line 3))
+2026-11-02T16:55:30.7459825Z   Downloading pytest_cov-7.1.0-py3-none-any.whl.metadata (32 kB)
+2026-11-02T16:55:30.7598854Z Collecting pytest-httpbin==2.1.0 (from -r requirements-dev.txt (line 4))
+2026-11-02T16:55:30.7636084Z   Downloading pytest_httpbin-2.1.0-py3-none-any.whl.metadata (2.3 kB)
+2026-11-02T16:55:30.7739315Z Collecting httpbin~=0.10.0 (from -r requirements-dev.txt (line 5))
+2026-11-02T16:55:30.7781039Z   Downloading httpbin-0.10.4-py2.py3-none-any.whl.metadata (6.8 kB)
+2026-11-02T16:55:30.7898236Z Collecting trustme (from -r requirements-dev.txt (line 6))
+2026-11-02T16:55:30.7932729Z   Downloading trustme-1.2.1-py3-none-any.whl.metadata (5.7 kB)
+2026-11-02T16:55:30.8123847Z Collecting wheel (from -r requirements-dev.txt (line 7))
+2026-11-02T16:55:30.8161306Z   Downloading wheel-0.48.0-py3-none-any.whl.metadata (2.3 kB)
+2026-11-02T16:55:30.9466596Z Collecting charset_normalizer<4,>=2 (from requests==2.34.2)
+2026-11-02T16:55:30.9507988Z   Downloading charset_normalizer-3.5.2-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (46 kB)
+2026-11-02T16:55:30.9709405Z Collecting idna<4,>=2.5 (from requests==2.34.2)
+2026-11-02T16:55:30.9745698Z   Downloading idna-3.20-py3-none-any.whl.metadata (7.2 kB)
+2026-11-02T16:55:31.0007704Z Collecting urllib3<3,>=1.26 (from requests==2.34.2)
+2026-11-02T16:55:31.0045729Z   Downloading urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+2026-11-02T16:55:31.0321419Z Collecting certifi>=2023.5.7 (from requests==2.34.2)
+2026-11-02T16:55:31.0362705Z   Downloading certifi-2026.10.23-py3-none-any.whl.metadata (2.5 kB)
+2026-11-02T16:55:31.0587267Z Collecting PySocks!=1.5.7,>=1.5.6 (from requests==2.34.2)
+2026-11-02T16:55:31.0622840Z   Downloading PySocks-1.7.1-py3-none-any.whl.metadata (13 kB)
+2026-11-02T16:55:31.0770567Z Collecting exceptiongroup>=1 (from pytest<10,>=2.8.0->-r requirements-dev.txt (line 2))
+2026-11-02T16:55:31.0804529Z   Downloading exceptiongroup-1.3.1-py3-none-any.whl.metadata (6.7 kB)
+2026-11-02T16:55:31.0958834Z Collecting iniconfig>=2 (from pytest<10,>=2.8.0->-r requirements-dev.txt (line 2))
+2026-11-02T16:55:31.0997612Z   Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+2026-11-02T16:55:31.1224441Z Collecting packaging>=24 (from pytest<10,>=2.8.0->-r requirements-dev.txt (line 2))
+2026-11-02T16:55:31.1258274Z   Downloading packaging-26.3-py3-none-any.whl.metadata (3.5 kB)
+2026-11-02T16:55:31.1977164Z Collecting pluggy<2,>=1.6 (from pytest<10,>=2.8.0->-r requirements-dev.txt (line 2))
+2026-11-02T16:55:31.2016275Z   Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+2026-11-02T16:55:31.2655994Z Collecting pygments>=2.15 (from pytest<10,>=2.8.0->-r requirements-dev.txt (line 2))
+2026-11-02T16:55:31.2692393Z   Downloading pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+2026-11-02T16:55:31.3263022Z Collecting tomli>=2 (from pytest<10,>=2.8.0->-r requirements-dev.txt (line 2))
+2026-11-02T16:55:31.3299290Z   Downloading tomli-2.5.0-py3-none-any.whl.metadata (10 kB)
+2026-11-02T16:55:31.3648394Z Collecting brotlicffi (from httpbin~=0.10.0->-r requirements-dev.txt (line 5))
+2026-11-02T16:55:31.3689688Z   Downloading brotlicffi-1.2.1.0-cp39-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (7.6 kB)
+2026-11-02T16:55:31.4055018Z Collecting decorator (from httpbin~=0.10.0->-r requirements-dev.txt (line 5))
+2026-11-02T16:55:31.4089432Z   Downloading decorator-5.3.1-py3-none-any.whl.metadata (3.9 kB)
+2026-11-02T16:55:31.5385951Z Collecting flask>=2.2.4 (from httpbin~=0.10.0->-r requirements-dev.txt (line 5))
+2026-11-02T16:55:31.5422962Z   Downloading flask-3.1.3-py3-none-any.whl.metadata (3.2 kB)
+2026-11-02T16:55:31.7291671Z Collecting greenlet<3.0 (from httpbin~=0.10.0->-r requirements-dev.txt (line 5))
+2026-11-02T16:55:31.7337891Z   Downloading greenlet-2.0.2-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.1 kB)
+2026-11-02T16:55:31.7460903Z Collecting six (from httpbin~=0.10.0->-r requirements-dev.txt (line 5))
+2026-11-02T16:55:31.7492377Z   Downloading six-1.17.0-py2.py3-none-any.whl.metadata (1.7 kB)
+2026-11-02T16:55:31.7673759Z Collecting werkzeug>=2.2.2 (from httpbin~=0.10.0->-r requirements-dev.txt (line 5))
+2026-11-02T16:55:31.7866886Z   Downloading werkzeug-3.1.9-py3-none-any.whl.metadata (4.1 kB)
+2026-11-02T16:55:32.2501752Z Collecting coverage>=7.10.6 (from coverage[toml]>=7.10.6->pytest-cov->-r requirements-dev.txt (line 3))
+2026-11-02T16:55:32.2539527Z   Downloading coverage-7.16.2-cp310-cp310-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (8.2 kB)
+2026-11-02T16:55:32.4528795Z Collecting cryptography>=3.1 (from trustme->-r requirements-dev.txt (line 6))
+2026-11-02T16:55:32.4684096Z   Downloading cryptography-50.0.2-cp39-abi3-manylinux_2_34_x86_64.whl.metadata (4.4 kB)
+2026-11-02T16:55:32.5799943Z Collecting cffi>=2.0.0 (from cryptography>=3.1->trustme->-r requirements-dev.txt (line 6))
+2026-11-02T16:55:32.5838928Z   Downloading cffi-2.1.1-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.5 kB)
+2026-11-02T16:55:32.5991444Z Collecting typing-extensions>=4.13.2 (from cryptography>=3.1->trustme->-r requirements-dev.txt (line 6))
+2026-11-02T16:55:32.6024683Z   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+2026-11-02T16:55:32.6131843Z Collecting pycparser (from cffi>=2.0.0->cryptography>=3.1->trustme->-r requirements-dev.txt (line 6))
+2026-11-02T16:55:32.6165392Z   Downloading pycparser-3.11-py3-none-any.whl.metadata (8.2 kB)
+2026-11-02T16:55:32.6292316Z Collecting blinker>=1.9.0 (from flask>=2.2.4->httpbin~=0.10.0->-r requirements-dev.txt (line 5))
+2026-11-02T16:55:32.6325475Z   Downloading blinker-1.9.0-py3-none-any.whl.metadata (1.6 kB)
+2026-11-02T16:55:32.6472974Z Collecting click>=8.1.3 (from flask>=2.2.4->httpbin~=0.10.0->-r requirements-dev.txt (line 5))
+2026-11-02T16:55:32.6506900Z   Downloading click-8.5.0-py3-none-any.whl.metadata (2.6 kB)
+2026-11-02T16:55:32.6606275Z Collecting itsdangerous>=2.2.0 (from flask>=2.2.4->httpbin~=0.10.0->-r requirements-dev.txt (line 5))
+2026-11-02T16:55:32.6640795Z   Downloading itsdangerous-2.2.0-py3-none-any.whl.metadata (1.9 kB)
+2026-11-02T16:55:32.6765012Z Collecting jinja2>=3.1.2 (from flask>=2.2.4->httpbin~=0.10.0->-r requirements-dev.txt (line 5))
+2026-11-02T16:55:32.6798274Z   Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+2026-11-02T16:55:32.7354914Z Collecting markupsafe>=2.1.1 (from flask>=2.2.4->httpbin~=0.10.0->-r requirements-dev.txt (line 5))
+2026-11-02T16:55:32.7393364Z   Downloading markupsafe-3.0.4-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+2026-11-02T16:55:32.7586648Z Downloading pytest_httpbin-2.1.0-py3-none-any.whl (8.3 kB)
+2026-11-02T16:55:32.7666202Z Downloading pytest-9.2.0-py3-none-any.whl (411 kB)
+2026-11-02T16:55:32.7812097Z Downloading httpbin-0.10.4-py2.py3-none-any.whl (100 kB)
+2026-11-02T16:55:32.7877038Z Downloading charset_normalizer-3.5.2-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (271 kB)
+2026-11-02T16:55:32.8007643Z Downloading greenlet-2.0.2-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (613 kB)
+2026-11-02T16:55:32.8120797Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 613.7/613.7 kB 59.4 MB/s  0:00:00
+2026-11-02T16:55:32.8154883Z Downloading idna-3.20-py3-none-any.whl (69 kB)
+2026-11-02T16:55:32.8208174Z Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+2026-11-02T16:55:32.8259970Z Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
+2026-11-02T16:55:32.8324305Z Downloading pytest_cov-7.1.0-py3-none-any.whl (22 kB)
+2026-11-02T16:55:32.8375239Z Downloading trustme-1.2.1-py3-none-any.whl (16 kB)
+2026-11-02T16:55:32.8436297Z Downloading wheel-0.48.0-py3-none-any.whl (33 kB)
+2026-11-02T16:55:32.8487928Z Downloading certifi-2026.10.23-py3-none-any.whl (135 kB)
+2026-11-02T16:55:32.8541812Z Downloading coverage-7.16.2-cp310-cp310-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (252 kB)
+2026-11-02T16:55:32.8610162Z Downloading cryptography-50.0.2-cp39-abi3-manylinux_2_34_x86_64.whl (4.8 MB)
+2026-11-02T16:55:32.8961640Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.8/4.8 MB 145.9 MB/s  0:00:00
+2026-11-02T16:55:32.8996303Z Downloading cffi-2.1.1-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (218 kB)
+2026-11-02T16:55:32.9053866Z Downloading exceptiongroup-1.3.1-py3-none-any.whl (16 kB)
+2026-11-02T16:55:32.9103522Z Downloading flask-3.1.3-py3-none-any.whl (103 kB)
+2026-11-02T16:55:32.9155684Z Downloading blinker-1.9.0-py3-none-any.whl (8.5 kB)
+2026-11-02T16:55:32.9206644Z Downloading click-8.5.0-py3-none-any.whl (125 kB)
+2026-11-02T16:55:32.9258676Z Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+2026-11-02T16:55:32.9305758Z Downloading itsdangerous-2.2.0-py3-none-any.whl (16 kB)
+2026-11-02T16:55:32.9353581Z Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+2026-11-02T16:55:32.9406176Z Downloading markupsafe-3.0.4-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (20 kB)
+2026-11-02T16:55:32.9456474Z Downloading packaging-26.3-py3-none-any.whl (129 kB)
+2026-11-02T16:55:32.9510886Z Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+2026-11-02T16:55:32.9598877Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 155.6 MB/s  0:00:00
+2026-11-02T16:55:32.9632823Z Downloading PySocks-1.7.1-py3-none-any.whl (16 kB)
+2026-11-02T16:55:32.9682846Z Downloading tomli-2.5.0-py3-none-any.whl (14 kB)
+2026-11-02T16:55:32.9733970Z Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+2026-11-02T16:55:32.9784147Z Downloading werkzeug-3.1.9-py3-none-any.whl (228 kB)
+2026-11-02T16:55:32.9838273Z Downloading brotlicffi-1.2.1.0-cp39-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (1.5 MB)
+2026-11-02T16:55:32.9943987Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.5/1.5 MB 157.2 MB/s  0:00:00
+2026-11-02T16:55:32.9982515Z Downloading decorator-5.3.1-py3-none-any.whl (10 kB)
+2026-11-02T16:55:33.0032634Z Downloading pycparser-3.11-py3-none-any.whl (51 kB)
+2026-11-02T16:55:33.0086246Z Downloading six-1.17.0-py2.py3-none-any.whl (11 kB)
+2026-11-02T16:55:33.0998450Z Building wheels for collected packages: requests
+2026-11-02T16:55:33.1007049Z   Building editable for requests (pyproject.toml): started
+2026-11-02T16:55:33.3095893Z   Building editable for requests (pyproject.toml): finished with status 'done'
+2026-11-02T16:55:33.3101656Z   Created wheel for requests: filename=requests-2.34.2-0.editable-py3-none-any.whl size=7189 sha256=849262808c7e134be1e42d2a4322d21c0cab88b4a220f6b3b92d00a27eaa30b5
+2026-11-02T16:55:33.3103430Z   Stored in directory: /tmp/pip-ephem-wheel-cache-s6e_fvf0/wheels/23/29/a2/0d13b0a7274459e9448275f5f4c88211319a17ee7498148d71
+2026-11-02T16:55:33.3121148Z Successfully built requests
+2026-11-02T16:55:33.3654040Z Installing collected packages: urllib3, typing-extensions, tomli, six, PySocks, pygments, pycparser, pluggy, packaging, markupsafe, itsdangerous, iniconfig, idna, greenlet, decorator, coverage, click, charset_normalizer, certifi, blinker, wheel, werkzeug, requests, jinja2, exceptiongroup, cffi, pytest, flask, cryptography, brotlicffi, trustme, pytest-cov, httpbin, pytest-httpbin
+2026-11-02T16:55:35.4175521Z 
+2026-11-02T16:55:35.4218625Z Successfully installed PySocks-1.7.1 blinker-1.9.0 brotlicffi-1.2.1.0 certifi-2026.10.23 cffi-2.1.1 charset_normalizer-3.5.2 click-8.5.0 coverage-7.16.2 cryptography-50.0.2 decorator-5.3.1 exceptiongroup-1.3.1 flask-3.1.3 greenlet-2.0.2 httpbin-0.10.4 idna-3.20 iniconfig-2.3.1 itsdangerous-2.2.0 jinja2-3.1.6 markupsafe-3.0.4 packaging-26.3 pluggy-1.7.0 pycparser-3.11 pygments-2.21.0 pytest-9.2.0 pytest-cov-7.1.0 pytest-httpbin-2.1.0 requests-2.34.2 six-1.17.0 tomli-2.5.0 trustme-1.2.1 typing-extensions-4.16.0 urllib3-2.8.0 werkzeug-3.1.9 wheel-0.48.0
+2026-11-02T16:55:35.8648739Z Collecting urllib3<2
+2026-11-02T16:55:35.8878423Z   Downloading urllib3-1.26.20-py2.py3-none-any.whl.metadata (50 kB)
+2026-11-02T16:55:35.9051554Z Downloading urllib3-1.26.20-py2.py3-none-any.whl (144 kB)
+2026-11-02T16:55:35.9745665Z Installing collected packages: urllib3
+2026-11-02T16:55:35.9746707Z   Attempting uninstall: urllib3
+2026-11-02T16:55:35.9754466Z     Found existing installation: urllib3 2.8.0
+2026-11-02T16:55:35.9797216Z     Uninstalling urllib3-2.8.0:
+2026-11-02T16:55:35.9809633Z       Successfully uninstalled urllib3-2.8.0
+2026-11-02T16:55:36.0505051Z Successfully installed urllib3-1.26.20
+2026-11-02T16:55:36.1006264Z ##[group]Run make ci
+2026-11-02T16:55:36.1006532Z [36;1mmake ci[0m
+2026-11-02T16:55:36.1041490Z shell: /usr/bin/bash -e {0}
+2026-11-02T16:55:36.1041751Z env:
+2026-11-02T16:55:36.1042022Z   pythonLocation: /opt/hostedtoolcache/Python/3.10.22/x64
+2026-11-02T16:55:36.1042447Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.10.22/x64/lib/pkgconfig
+2026-11-02T16:55:36.1042869Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.22/x64
+2026-11-02T16:55:36.1043257Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.22/x64
+2026-11-02T16:55:36.1043634Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.22/x64
+2026-11-02T16:55:36.1044016Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.10.22/x64/lib
+2026-11-02T16:55:36.1044340Z ##[endgroup]
+2026-11-02T16:55:36.1118168Z python -m pytest tests --junitxml=report.xml
+2026-11-02T16:55:36.3988258Z [2026-11-02 16:55:36,398] WARNING in core: flasgger is not installed; serving the static landing page at / and skipping the Swagger UI and /spec.json.
+2026-11-02T16:55:37.0856681Z ============================= test session starts ==============================
+2026-11-02T16:55:37.0857404Z platform linux -- Python 3.10.22, pytest-9.2.0, pluggy-1.7.0
+2026-11-02T16:55:37.0858117Z rootdir: /home/runner/work/requests/requests
+2026-11-02T16:55:37.0858587Z configfile: pyproject.toml
+2026-11-02T16:55:37.0858969Z plugins: httpbin-2.1.0, cov-7.1.0
+2026-11-02T16:55:37.0859351Z collected 635 items
+2026-11-02T16:55:37.0859551Z 
+2026-11-02T16:55:37.0927914Z tests/test_adapters.py .                                                 [  0%]
+2026-11-02T16:55:37.0952946Z tests/test_help.py ...                                                   [  0%]
+2026-11-02T16:55:37.0979248Z tests/test_hooks.py ...                                                  [  1%]
+2026-11-02T16:55:56.7123975Z tests/test_lowlevel.py ....................                              [  4%]
+2026-11-02T16:55:56.7148134Z tests/test_packages.py ...                                               [  4%]
+2026-11-02T16:55:56.8977940Z tests/test_requests.py ................................................. [ 12%]
+2026-11-02T16:55:57.2827734Z ........................................................................ [ 23%]
+2026-11-02T16:55:57.8355859Z .pytest-httpbin server hit an exception serving request: [SSL: TLSV1_ALERT_UNKNOWN_CA] tlsv1 alert unknown ca (_ssl.c:1017)
+2026-11-02T16:55:57.8356525Z attempting to ignore so the rest of the tests can run
+2026-11-02T16:55:57.9882682Z ....................................................................... [ 35%]
+2026-11-02T16:55:58.2348829Z .................................................x...................... [ 46%]
+2026-11-02T16:56:35.4782656Z ........................................................................ [ 57%]
+2026-11-02T16:56:36.0066134Z ..s.                                                                     [ 58%]
+2026-11-02T16:56:36.0277279Z tests/test_structures.py ........................                        [ 62%]
+2026-11-02T16:56:55.0789878Z tests/test_testserver.py ......s....                                     [ 63%]
+2026-11-02T16:56:55.1283124Z tests/test_utils.py ..s................................................. [ 72%]
+2026-11-02T16:56:55.1915448Z ........................................................................ [ 83%]
+2026-11-02T16:56:55.2585986Z ........................................................................ [ 94%]
+2026-11-02T16:56:55.9959848Z ................sssssssssss.....s                                        [100%]
+2026-11-02T16:56:55.9960583Z 
+2026-11-02T16:56:55.9960817Z =============================== warnings summary ===============================
+2026-11-02T16:56:55.9961510Z tests/test_requests.py::TestRequests::test_set_basicauth[42-42]
+2026-11-02T16:56:55.9962156Z tests/test_requests.py::TestRequests::test_set_basicauth[42-42]
+2026-11-02T16:56:55.9964464Z   /home/runner/work/requests/requests/src/requests/auth.py:45: DeprecationWarning: Non-string usernames will no longer be supported in Requests 3.0.0. Please convert the object you've passed in (42) to a string or bytes object in the near future to avoid problems.
+2026-11-02T16:56:55.9966031Z     warnings.warn(
+2026-11-02T16:56:55.9966229Z 
+2026-11-02T16:56:55.9966472Z tests/test_requests.py::TestRequests::test_set_basicauth[42-42]
+2026-11-02T16:56:55.9967080Z tests/test_requests.py::TestRequests::test_set_basicauth[42-42]
+2026-11-02T16:56:55.9968714Z   /home/runner/work/requests/requests/src/requests/auth.py:55: DeprecationWarning: Non-string passwords will no longer be supported in Requests 3.0.0. Please convert the object you've passed in (<class 'int'>) to a string or bytes object in the near future to avoid problems.
+2026-11-02T16:56:55.9970219Z     warnings.warn(
+2026-11-02T16:56:55.9970570Z 
+2026-11-02T16:56:55.9970843Z tests/test_requests.py::TestRequests::test_set_basicauth[None-None]
+2026-11-02T16:56:55.9971501Z tests/test_requests.py::TestRequests::test_set_basicauth[None-None]
+2026-11-02T16:56:55.9973163Z   /home/runner/work/requests/requests/src/requests/auth.py:45: DeprecationWarning: Non-string usernames will no longer be supported in Requests 3.0.0. Please convert the object you've passed in (None) to a string or bytes object in the near future to avoid problems.
+2026-11-02T16:56:55.9974636Z     warnings.warn(
+2026-11-02T16:56:55.9974831Z 
+2026-11-02T16:56:55.9975132Z tests/test_requests.py::TestRequests::test_set_basicauth[None-None]
+2026-11-02T16:56:55.9975806Z tests/test_requests.py::TestRequests::test_set_basicauth[None-None]
+2026-11-02T16:56:55.9977422Z   /home/runner/work/requests/requests/src/requests/auth.py:55: DeprecationWarning: Non-string passwords will no longer be supported in Requests 3.0.0. Please convert the object you've passed in (<class 'NoneType'>) to a string or bytes object in the near future to avoid problems.
+2026-11-02T16:56:55.9978962Z     warnings.warn(
+2026-11-02T16:56:55.9979154Z 
+2026-11-02T16:56:55.9979608Z tests/test_requests.py::TestPreparingURLs::test_different_connection_pool_for_tls_settings_verify_True
+2026-11-02T16:56:55.9981343Z tests/test_requests.py::TestPreparingURLs::test_different_connection_pool_for_tls_settings_verify_bundle_expired_cert
+2026-11-02T16:56:55.9982550Z tests/test_requests.py::TestPreparingURLs::test_different_connection_pool_for_tls_settings_verify_bundle_unexpired_cert
+2026-11-02T16:56:55.9983608Z tests/test_requests.py::TestPreparingURLs::test_different_connection_pool_for_mtls_settings
+2026-11-02T16:56:55.9985697Z   /opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/urllib3/connectionpool.py:1064: InsecureRequestWarning: Unverified HTTPS request is being made to host 'localhost'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/1.26.x/advanced-usage.html#ssl-warnings
+2026-11-02T16:56:55.9987485Z     warnings.warn(
+2026-11-02T16:56:55.9987674Z 
+2026-11-02T16:56:55.9987918Z tests/test_utils.py::TestContentEncodingDetection::test_none
+2026-11-02T16:56:55.9988674Z tests/test_utils.py::TestContentEncodingDetection::test_pragmas[<meta charset="UTF-8">]
+2026-11-02T16:56:55.9989787Z tests/test_utils.py::TestContentEncodingDetection::test_pragmas[<meta http-equiv="Content-type" content="text/html;charset=UTF-8">]
+2026-11-02T16:56:55.9991264Z tests/test_utils.py::TestContentEncodingDetection::test_pragmas[<meta http-equiv="Content-type" content="text/html;charset=UTF-8" />]
+2026-11-02T16:56:55.9992422Z tests/test_utils.py::TestContentEncodingDetection::test_pragmas[<?xml version="1.0" encoding="UTF-8"?>]
+2026-11-02T16:56:55.9993295Z tests/test_utils.py::TestContentEncodingDetection::test_precedence
+2026-11-02T16:56:55.9994836Z   /home/runner/work/requests/requests/src/requests/utils.py:527: DeprecationWarning: In requests 3.0, get_encodings_from_content will be removed. For more information, please see the discussion on issue #2266. (This warning should only appear once.)
+2026-11-02T16:56:55.9996218Z     warnings.warn(
+2026-11-02T16:56:55.9996404Z 
+2026-11-02T16:56:55.9996919Z -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+2026-11-02T16:56:55.9997678Z ------ generated xml file: /home/runner/work/requests/requests/report.xml ------
+2026-11-02T16:56:55.9998375Z ====== 619 passed, 15 skipped, 1 xfailed, 18 warnings in 79.40s (0:01:19) ======
+2026-11-02T16:56:56.0851142Z Post job cleanup.
+2026-11-02T16:56:56.2276125Z Post job cleanup.
+2026-11-02T16:56:56.3131243Z [command]/usr/bin/git version
+2026-11-02T16:56:56.3170911Z git version 2.56.0
+2026-11-02T16:56:56.3205823Z Temporarily overriding HOME='/home/runner/work/_temp/25ee47b4-dca1-472b-b4fd-f9dd3e92f3d7' before making global git config changes
+2026-11-02T16:56:56.3207469Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-02T16:56:56.3210962Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/requests/requests
+2026-11-02T16:56:56.3244509Z Removing SSH command configuration
+2026-11-02T16:56:56.3250820Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-02T16:56:56.3287495Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-02T16:56:56.3575297Z Removing HTTP extra header
+2026-11-02T16:56:56.3580528Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-02T16:56:56.3617449Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-02T16:56:56.3903837Z Removing includeIf entries pointing to credentials config files
+2026-11-02T16:56:56.3910706Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-02T16:56:56.3979780Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-02T16:56:56.4571012Z Cleaning up orphan processes

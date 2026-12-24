@@ -1,0 +1,29 @@
+{
+  "source": "GitHub Actions REST API via `gh api` (lab/fetch_real.py)",
+  "repo": "psf/requests",
+  "workflow": {
+    "id": 3526169,
+    "name": "Tests"
+  },
+  "job_name": "urllib3 1.x",
+  "failed": {
+    "job_id": 146814255161,
+    "run_id": 47872166971,
+    "files": [
+      "raw/fail_job.json",
+      "raw/fail_urllib3.log"
+    ],
+    "observed_cause": "Run tests fails with ValueError: general_names must be a non-empty list (trustme issuing a cert with no SAN); process exit code 2"
+  },
+  "baseline": {
+    "job_id": 125416920668,
+    "run_id": 41486150925,
+    "files": [
+      "raw/good_job.json",
+      "raw/good_urllib3.log"
+    ],
+    "observed": "same job on same branch: 619 passed, 15 skipped"
+  },
+  "fault_label": "real_dependency_error",
+  "fetched_at": "2026-12-24T00:00:00Z"
+}

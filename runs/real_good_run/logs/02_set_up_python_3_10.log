@@ -1,0 +1,65 @@
+2026-11-02T16:55:23.013Z INFO  Note: switching to 'refs/remotes/pull/7619/merge'.
+2026-11-02T16:55:23.014Z INFO  You are in 'detached HEAD' state. You can look around, make experimental
+2026-11-02T16:55:23.014Z INFO  changes and commit them, and you can discard any commits you make in this
+2026-11-02T16:55:23.014Z INFO  state without impacting any branches by switching back to a branch.
+2026-11-02T16:55:23.014Z INFO  If you want to create a new branch to retain commits you create, you may
+2026-11-02T16:55:23.014Z INFO  do so (now or later) by using -c with the switch command. Example:
+2026-11-02T16:55:23.014Z INFO  git switch -c <new-branch-name>
+2026-11-02T16:55:23.014Z INFO  Or undo this operation with:
+2026-11-02T16:55:23.015Z INFO  git switch -
+2026-11-02T16:55:23.015Z INFO  Turn off this advice by setting config variable advice.detachedHead to false
+2026-11-02T16:55:23.015Z INFO  HEAD is now at efcdc89 Merge befc2cac571b254563dc67f16200f4026e0c583a into 3c7baaa05ab4aa49cc819ce3a819d260de19c157
+2026-11-02T16:55:23.019Z INFO  [command]/usr/bin/git log -1 --format=%H
+2026-11-02T16:55:23.022Z INFO  efcdc890eeb48c4c3d962bdf54cdd20ff2cd5a22
+2026-11-02T16:55:23.023Z INFO  Removing SSH command configuration
+2026-11-02T16:55:23.023Z INFO  [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-02T16:55:23.027Z INFO  [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-02T16:55:23.056Z INFO  Removing HTTP extra header
+2026-11-02T16:55:23.057Z INFO  [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-02T16:55:23.060Z INFO  [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-02T16:55:23.089Z INFO  Removing includeIf entries pointing to credentials config files
+2026-11-02T16:55:23.089Z INFO  [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-02T16:55:23.092Z INFO  includeif.gitdir:/home/runner/work/requests/requests/.git.path
+2026-11-02T16:55:23.092Z INFO  includeif.gitdir:/home/runner/work/requests/requests/.git/worktrees/*.path
+2026-11-02T16:55:23.092Z INFO  includeif.gitdir:/github/workspace/.git.path
+2026-11-02T16:55:23.092Z INFO  includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-11-02T16:55:23.093Z INFO  [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/requests/requests/.git.path
+2026-11-02T16:55:23.095Z INFO  /home/runner/work/_temp/git-credentials-4fc2dcdd-daa7-434a-bcac-a3a544c671a4.config
+2026-11-02T16:55:23.097Z INFO  [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/requests/requests/.git.path /home/runner/work/_temp/git-credentials-4fc2dcdd-daa7-434a-bcac-a3a544c671a4.config
+2026-11-02T16:55:23.100Z INFO  [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/requests/requests/.git/worktrees/*.path
+2026-11-02T16:55:23.103Z INFO  /home/runner/work/_temp/git-credentials-4fc2dcdd-daa7-434a-bcac-a3a544c671a4.config
+2026-11-02T16:55:23.105Z INFO  [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/requests/requests/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-4fc2dcdd-daa7-434a-bcac-a3a544c671a4.config
+2026-11-02T16:55:23.109Z INFO  [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-11-02T16:55:23.111Z INFO  /github/runner_temp/git-credentials-4fc2dcdd-daa7-434a-bcac-a3a544c671a4.config
+2026-11-02T16:55:23.112Z INFO  [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-4fc2dcdd-daa7-434a-bcac-a3a544c671a4.config
+2026-11-02T16:55:23.116Z INFO  [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-11-02T16:55:23.119Z INFO  /github/runner_temp/git-credentials-4fc2dcdd-daa7-434a-bcac-a3a544c671a4.config
+2026-11-02T16:55:23.120Z INFO  [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-4fc2dcdd-daa7-434a-bcac-a3a544c671a4.config
+2026-11-02T16:55:23.123Z INFO  [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-02T16:55:23.152Z INFO  Removing credentials config '/home/runner/work/_temp/git-credentials-4fc2dcdd-daa7-434a-bcac-a3a544c671a4.config'
+2026-11-02T16:55:23.207Z INFO  with:
+2026-11-02T16:55:23.207Z INFO  python-version: 3.10
+2026-11-02T16:55:23.207Z INFO  check-latest: false
+2026-11-02T16:55:23.209Z INFO  token: ***
+2026-11-02T16:55:23.209Z INFO  update-environment: true
+2026-11-02T16:55:23.209Z INFO  allow-prereleases: false
+2026-11-02T16:55:23.209Z INFO  freethreaded: false
+2026-11-02T16:55:23.343Z INFO  Version 3.10 was not found in the local cache
+2026-11-02T16:55:23.994Z INFO  Version 3.10 is available for downloading
+2026-11-02T16:55:23.994Z INFO  Download from "https://github.com/actions/python-versions/releases/download/3.10.22-36876129702/python-3.10.22-linux-26.04-x64.tar.gz"
+2026-11-02T16:55:24.472Z INFO  Extract downloaded archive
+2026-11-02T16:55:24.486Z INFO  [command]/usr/bin/tar xz --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/1b19bf2b-b481-4d27-b2e1-cdc816ad468b -f /home/runner/work/_temp/be1d8b9b-38d8-47ca-96a6-f70c22d76e07
+2026-11-02T16:55:25.394Z INFO  Execute installation script
+2026-11-02T16:55:25.409Z INFO  Check if Python hostedtoolcache folder exist...
+2026-11-02T16:55:25.409Z INFO  Create Python 3.10.22 folder
+2026-11-02T16:55:25.412Z INFO  Copy Python binaries to hostedtoolcache folder
+2026-11-02T16:55:25.855Z INFO  Create additional symlinks (Required for the UsePythonVersion Azure Pipelines task and the setup-python GitHub Action)
+2026-11-02T16:55:25.868Z INFO  Upgrading pip...
+2026-11-02T16:55:27.623Z INFO  Collecting pip
+2026-11-02T16:55:27.641Z INFO  Downloading pip-26.2.2-py3-none-any.whl (1.8 MB)
+2026-11-02T16:55:27.664Z INFO  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.8/1.8 MB 92.0 MB/s eta 0:00:00
+2026-11-02T16:55:27.719Z INFO  Installing collected packages: pip
+2026-11-02T16:55:27.720Z INFO  Attempting uninstall: pip
+2026-11-02T16:55:27.720Z INFO  Found existing installation: pip 23.0.1
+2026-11-02T16:55:27.886Z INFO  Uninstalling pip-23.0.1:
+2026-11-02T16:55:27.893Z INFO  Successfully uninstalled pip-23.0.1

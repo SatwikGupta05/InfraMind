@@ -1,0 +1,139 @@
+{
+  "run_id": "real_good_run",
+  "fault_label": null,
+  "pipeline": "github_actions:psf/requests:Tests:urllib3 1.x",
+  "created_at": "2026-11-02T16:57:02Z",
+  "config": {
+    "source": "github_actions_api",
+    "repo": "psf/requests",
+    "workflow": "Tests",
+    "workflow_id": 3526169,
+    "job_name": "urllib3 1.x",
+    "job_id": 125416920668,
+    "run_id": 41486150925,
+    "head_branch": "dependabot/pre_commit/pre-commit-d501b75439",
+    "head_sha": "befc2cac571b254563dc67f16200f4026e0c583a",
+    "conclusion": "success",
+    "html_url": "https://github.com/psf/requests/actions/runs/41486150925/job/125416920668"
+  },
+  "stages": [
+    {
+      "name": "Set up job",
+      "deps": [],
+      "status": "success",
+      "start": "2026-11-02T16:55:21Z",
+      "duration_s": 1.0,
+      "tool_version": "python 3.10.22",
+      "error": null,
+      "config": {
+        "python": "3.10.22"
+      },
+      "log_file": "logs/00_set_up_job.log"
+    },
+    {
+      "name": "Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0",
+      "deps": [
+        "Set up job"
+      ],
+      "status": "success",
+      "start": "2026-11-02T16:55:22Z",
+      "duration_s": 1.0,
+      "tool_version": "actions/checkout@9c091bb2",
+      "error": null,
+      "config": {
+        "python": "3.10.22"
+      },
+      "log_file": "logs/01_run_actions_checkout_9c091bb21b7c1c1d199.log"
+    },
+    {
+      "name": "Set up Python 3.10",
+      "deps": [
+        "Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0"
+      ],
+      "status": "success",
+      "start": "2026-11-02T16:55:23Z",
+      "duration_s": 5.0,
+      "tool_version": "python 3.10.22",
+      "error": null,
+      "config": {
+        "python": "3.10.22"
+      },
+      "log_file": "logs/02_set_up_python_3_10.log"
+    },
+    {
+      "name": "Install dependencies",
+      "deps": [
+        "Set up Python 3.10"
+      ],
+      "status": "success",
+      "start": "2026-11-02T16:55:28Z",
+      "duration_s": 8.0,
+      "tool_version": "python 3.10.22",
+      "error": null,
+      "config": {
+        "python": "3.10.22"
+      },
+      "log_file": "logs/03_install_dependencies.log"
+    },
+    {
+      "name": "Run tests",
+      "deps": [
+        "Install dependencies"
+      ],
+      "status": "success",
+      "start": "2026-11-02T16:55:36Z",
+      "duration_s": 80.0,
+      "tool_version": "python 3.10.22",
+      "error": null,
+      "config": {
+        "python": "3.10.22"
+      },
+      "log_file": "logs/04_run_tests.log"
+    },
+    {
+      "name": "Post Set up Python 3.10",
+      "deps": [
+        "Run tests"
+      ],
+      "status": "success",
+      "start": "2026-11-02T16:56:56Z",
+      "duration_s": 0.0,
+      "tool_version": "python 3.10.22",
+      "error": null,
+      "config": {
+        "python": "3.10.22"
+      },
+      "log_file": "logs/05_post_set_up_python_3_10.log"
+    },
+    {
+      "name": "Post Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0",
+      "deps": [
+        "Post Set up Python 3.10"
+      ],
+      "status": "success",
+      "start": "2026-11-02T16:56:56Z",
+      "duration_s": 0.0,
+      "tool_version": "python 3.10.22",
+      "error": null,
+      "config": {
+        "python": "3.10.22"
+      },
+      "log_file": "logs/06_post_run_actions_checkout_9c091bb21b7c1c.log"
+    },
+    {
+      "name": "Complete job",
+      "deps": [
+        "Post Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0"
+      ],
+      "status": "success",
+      "start": "2026-11-02T16:56:56Z",
+      "duration_s": 0.0,
+      "tool_version": "python 3.10.22",
+      "error": null,
+      "config": {
+        "python": "3.10.22"
+      },
+      "log_file": "logs/07_complete_job.log"
+    }
+  ]
+}

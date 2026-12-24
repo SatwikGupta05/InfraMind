@@ -1,0 +1,58 @@
+2026-12-07T16:54:24.044Z INFO  Download action repository 'actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0' (SHA:9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0)
+2026-12-07T16:54:24.157Z INFO  Download action repository 'actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0' (SHA:6d4fd22b20465ccc0f7354476588e8df7c9ca0e0)
+2026-12-07T16:54:24.297Z INFO  Complete job name: urllib3 1.x
+2026-12-07T16:54:24.397Z INFO  with:
+2026-12-07T16:54:24.397Z INFO  persist-credentials: false
+2026-12-07T16:54:24.397Z INFO  repository: psf/requests
+2026-12-07T16:54:24.398Z INFO  token: ***
+2026-12-07T16:54:24.398Z INFO  ssh-strict: true
+2026-12-07T16:54:24.398Z INFO  ssh-user: git
+2026-12-07T16:54:24.398Z INFO  clean: true
+2026-12-07T16:54:24.398Z INFO  sparse-checkout-cone-mode: true
+2026-12-07T16:54:24.398Z INFO  fetch-depth: 1
+2026-12-07T16:54:24.398Z INFO  fetch-tags: false
+2026-12-07T16:54:24.398Z INFO  show-progress: true
+2026-12-07T16:54:24.398Z INFO  lfs: false
+2026-12-07T16:54:24.398Z INFO  submodules: false
+2026-12-07T16:54:24.398Z INFO  set-safe-directory: true
+2026-12-07T16:54:24.398Z INFO  allow-unsafe-pr-checkout: false
+2026-12-07T16:54:24.649Z INFO  Syncing repository: psf/requests
+2026-12-07T16:54:24.650Z INFO  Working directory is '/home/runner/work/requests/requests'
+2026-12-07T16:54:24.650Z INFO  [command]/usr/bin/git version
+2026-12-07T16:54:24.650Z INFO  git version 2.56.1
+2026-12-07T16:54:24.651Z INFO  Temporarily overriding HOME='/home/runner/work/_temp/6f4691dd-77b5-4e78-8a43-af64cf6e2cc1' before making global git config changes
+2026-12-07T16:54:24.651Z INFO  Adding repository directory to the temporary git global config as a safe directory
+2026-12-07T16:54:24.652Z INFO  [command]/usr/bin/git config --global --add safe.directory /home/runner/work/requests/requests
+2026-12-07T16:54:24.656Z INFO  Deleting the contents of '/home/runner/work/requests/requests'
+2026-12-07T16:54:24.658Z INFO  [command]/usr/bin/git init /home/runner/work/requests/requests
+2026-12-07T16:54:24.666Z INFO  hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-07T16:54:24.666Z INFO  hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-07T16:54:24.667Z INFO  hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-07T16:54:24.667Z INFO  hint: call:
+2026-12-07T16:54:24.667Z INFO  hint:
+2026-12-07T16:54:24.667Z INFO  hint: 	git config --global init.defaultBranch <name>
+2026-12-07T16:54:24.668Z INFO  hint:
+2026-12-07T16:54:24.668Z INFO  hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-07T16:54:24.668Z INFO  hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-07T16:54:24.669Z INFO  hint:
+2026-12-07T16:54:24.669Z INFO  hint: 	git branch -m <name>
+2026-12-07T16:54:24.669Z INFO  hint:
+2026-12-07T16:54:24.669Z INFO  hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-07T16:54:24.670Z INFO  Initialized empty Git repository in /home/runner/work/requests/requests/.git/
+2026-12-07T16:54:24.670Z INFO  [command]/usr/bin/git remote add origin https://github.com/psf/requests
+2026-12-07T16:54:24.673Z INFO  [command]/usr/bin/git config --local gc.auto 0
+2026-12-07T16:54:24.676Z INFO  Removing SSH command configuration
+2026-12-07T16:54:24.676Z INFO  [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-07T16:54:24.679Z INFO  [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-07T16:54:24.715Z INFO  Removing HTTP extra header
+2026-12-07T16:54:24.715Z INFO  [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-07T16:54:24.720Z INFO  [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-07T16:54:24.743Z INFO  Removing includeIf entries pointing to credentials config files
+2026-12-07T16:54:24.743Z INFO  [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-07T16:54:24.747Z INFO  [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-07T16:54:24.770Z INFO  [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-ab812805-2db0-4093-bc51-31f588bea834.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-07T16:54:24.773Z INFO  [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/requests/requests/.git.path /home/runner/work/_temp/git-credentials-ab812805-2db0-4093-bc51-31f588bea834.config
+2026-12-07T16:54:24.776Z INFO  [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/requests/requests/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-ab812805-2db0-4093-bc51-31f588bea834.config
+2026-12-07T16:54:24.779Z INFO  [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-ab812805-2db0-4093-bc51-31f588bea834.config
+2026-12-07T16:54:24.781Z INFO  [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-ab812805-2db0-4093-bc51-31f588bea834.config
+2026-12-07T16:54:24.784Z INFO  [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +e0d348d8399487db9e80683511e3805b308d187e:refs/remotes/pull/7619/merge

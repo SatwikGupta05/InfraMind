@@ -1,0 +1,114 @@
+2026-12-07T16:54:38.039Z INFO  Successfully installed urllib3-1.26.20
+2026-12-07T16:54:38.096Z INFO  make ci
+2026-12-07T16:54:38.099Z INFO  shell: /usr/bin/bash -e {0}
+2026-12-07T16:54:38.099Z INFO  env:
+2026-12-07T16:54:38.099Z INFO  pythonLocation: /opt/hostedtoolcache/Python/3.10.22/x64
+2026-12-07T16:54:38.099Z INFO  PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.10.22/x64/lib/pkgconfig
+2026-12-07T16:54:38.099Z INFO  Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.22/x64
+2026-12-07T16:54:38.099Z INFO  Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.22/x64
+2026-12-07T16:54:38.099Z INFO  Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.22/x64
+2026-12-07T16:54:38.099Z INFO  LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.10.22/x64/lib
+2026-12-07T16:54:38.105Z INFO  python -m pytest tests --junitxml=report.xml
+2026-12-07T16:54:38.369Z INFO  [2026-12-07 16:54:38,368] WARNING in core: flasgger is not installed; serving the static landing page at / and skipping the Swagger UI and /spec.json.
+2026-12-07T16:54:39.013Z INFO  ============================= test session starts ==============================
+2026-12-07T16:54:39.013Z INFO  platform linux -- Python 3.10.22, pytest-9.2.0, pluggy-1.7.0
+2026-12-07T16:54:39.013Z INFO  rootdir: /home/runner/work/requests/requests
+2026-12-07T16:54:39.013Z INFO  configfile: pyproject.toml
+2026-12-07T16:54:39.013Z INFO  plugins: cov-7.1.0, httpbin-2.1.0
+2026-12-07T16:54:39.013Z INFO  collected 635 items
+2026-12-07T16:54:39.019Z INFO  tests/test_adapters.py .                                                 [  0%]
+2026-12-07T16:54:39.022Z INFO  tests/test_help.py ...                                                   [  0%]
+2026-12-07T16:54:39.025Z INFO  tests/test_hooks.py ...                                                  [  1%]
+2026-12-07T16:54:58.639Z INFO  tests/test_lowlevel.py ....................                              [  4%]
+2026-12-07T16:54:58.642Z INFO  tests/test_packages.py ...                                               [  4%]
+2026-12-07T16:54:58.838Z INFO  tests/test_requests.py ................................................. [ 12%]
+2026-12-07T16:54:59.231Z INFO  ........................................................................ [ 23%]
+2026-12-07T16:54:59.521Z INFO  E....................................................................... [ 35%]
+2026-12-07T16:54:59.696Z INFO  .................................................x...................... [ 46%]
+2026-12-07T16:55:36.951Z INFO  ........................................................................ [ 57%]
+2026-12-07T16:55:37.484Z INFO  ..s.                                                                     [ 58%]
+2026-12-07T16:55:37.506Z INFO  tests/test_structures.py ........................                        [ 62%]
+2026-12-07T16:55:56.562Z INFO  tests/test_testserver.py ......s....                                     [ 63%]
+2026-12-07T16:55:56.613Z INFO  tests/test_utils.py ..s................................................. [ 72%]
+2026-12-07T16:55:56.684Z INFO  ........................................................................ [ 83%]
+2026-12-07T16:55:56.763Z INFO  ........................................................................ [ 94%]
+2026-12-07T16:55:57.477Z INFO  ................sssssssssss.....s                                        [100%]
+2026-12-07T16:55:57.477Z INFO  ==================================== ERRORS ====================================
+2026-12-07T16:55:57.477Z INFO  ______________ ERROR at setup of TestRequests.test_https_warnings ______________
+2026-12-07T16:55:57.477Z INFO  tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x7a2b133d7340>, _basetemp=PosixPath('/tmp/pytest-of-runner/pytest-0'), _retention_count=3, _retention_policy='all')
+2026-12-07T16:55:57.477Z INFO  @pytest.fixture
+2026-12-07T16:55:57.477Z INFO  def nosan_server(tmp_path_factory):
+2026-12-07T16:55:57.477Z INFO  # delay importing until the fixture in order to make it possible
+2026-12-07T16:55:57.477Z INFO  # to deselect the test via command-line when trustme is not available
+2026-12-07T16:55:57.477Z INFO  import trustme
+2026-12-07T16:55:57.477Z INFO  tmpdir = tmp_path_factory.mktemp("certs")
+2026-12-07T16:55:57.478Z INFO  ca = trustme.CA()
+2026-12-07T16:55:57.478Z INFO  # only commonName, no subjectAltName
+2026-12-07T16:55:57.478Z INFO  >       server_cert = ca.issue_cert(common_name="localhost")
+2026-12-07T16:55:57.478Z INFO  tests/conftest.py:53:
+2026-12-07T16:55:57.478Z INFO  _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+2026-12-07T16:55:57.478Z INFO  /opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/trustme/__init__.py:412: in issue_cert
+2026-12-07T16:55:57.478Z INFO  x509.SubjectAlternativeName(
+2026-12-07T16:55:57.478Z INFO  _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+2026-12-07T16:55:57.478Z INFO  self = <[AttributeError("'SubjectAlternativeName' object has no attribute '_general_names'") raised in repr()] SubjectAlternativeName object at 0x7a2b12f12920>
+2026-12-07T16:55:57.478Z INFO  general_names = []
+2026-12-07T16:55:57.478Z INFO  def __init__(self, general_names: Iterable[GeneralName]) -> None:
+2026-12-07T16:55:57.478Z INFO  general_names = list(general_names)
+2026-12-07T16:55:57.478Z INFO  if not general_names:
+2026-12-07T16:55:57.478Z INFO  >           raise ValueError("general_names must be a non-empty list")
+2026-12-07T16:55:57.478Z INFO  E           ValueError: general_names must be a non-empty list
+2026-12-07T16:55:57.478Z INFO  /opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/cryptography/x509/extensions.py:1674: ValueError
+2026-12-07T16:55:57.479Z INFO  =============================== warnings summary ===============================
+2026-12-07T16:55:57.479Z INFO  tests/test_requests.py::TestRequests::test_set_basicauth[42-42]
+2026-12-07T16:55:57.479Z INFO  tests/test_requests.py::TestRequests::test_set_basicauth[42-42]
+2026-12-07T16:55:57.479Z INFO  /home/runner/work/requests/requests/src/requests/auth.py:45: DeprecationWarning: Non-string usernames will no longer be supported in Requests 3.0.0. Please convert the object you've passed in (42) to a string or bytes object in the near future to avoid problems.
+2026-12-07T16:55:57.479Z INFO  warnings.warn(
+2026-12-07T16:55:57.479Z INFO  tests/test_requests.py::TestRequests::test_set_basicauth[42-42]
+2026-12-07T16:55:57.479Z INFO  tests/test_requests.py::TestRequests::test_set_basicauth[42-42]
+2026-12-07T16:55:57.479Z INFO  /home/runner/work/requests/requests/src/requests/auth.py:55: DeprecationWarning: Non-string passwords will no longer be supported in Requests 3.0.0. Please convert the object you've passed in (<class 'int'>) to a string or bytes object in the near future to avoid problems.
+2026-12-07T16:55:57.479Z INFO  warnings.warn(
+2026-12-07T16:55:57.479Z INFO  tests/test_requests.py::TestRequests::test_set_basicauth[None-None]
+2026-12-07T16:55:57.479Z INFO  tests/test_requests.py::TestRequests::test_set_basicauth[None-None]
+2026-12-07T16:55:57.479Z INFO  /home/runner/work/requests/requests/src/requests/auth.py:45: DeprecationWarning: Non-string usernames will no longer be supported in Requests 3.0.0. Please convert the object you've passed in (None) to a string or bytes object in the near future to avoid problems.
+2026-12-07T16:55:57.480Z INFO  warnings.warn(
+2026-12-07T16:55:57.480Z INFO  tests/test_requests.py::TestRequests::test_set_basicauth[None-None]
+2026-12-07T16:55:57.480Z INFO  tests/test_requests.py::TestRequests::test_set_basicauth[None-None]
+2026-12-07T16:55:57.480Z INFO  /home/runner/work/requests/requests/src/requests/auth.py:55: DeprecationWarning: Non-string passwords will no longer be supported in Requests 3.0.0. Please convert the object you've passed in (<class 'NoneType'>) to a string or bytes object in the near future to avoid problems.
+2026-12-07T16:55:57.480Z INFO  warnings.warn(
+2026-12-07T16:55:57.480Z INFO  tests/test_requests.py::TestPreparingURLs::test_different_connection_pool_for_tls_settings_verify_True
+2026-12-07T16:55:57.480Z INFO  tests/test_requests.py::TestPreparingURLs::test_different_connection_pool_for_tls_settings_verify_bundle_expired_cert
+2026-12-07T16:55:57.480Z INFO  tests/test_requests.py::TestPreparingURLs::test_different_connection_pool_for_tls_settings_verify_bundle_unexpired_cert
+2026-12-07T16:55:57.480Z INFO  tests/test_requests.py::TestPreparingURLs::test_different_connection_pool_for_mtls_settings
+2026-12-07T16:55:57.480Z INFO  /opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/urllib3/connectionpool.py:1064: InsecureRequestWarning: Unverified HTTPS request is being made to host 'localhost'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/1.26.x/advanced-usage.html#ssl-warnings
+2026-12-07T16:55:57.481Z INFO  warnings.warn(
+2026-12-07T16:55:57.481Z INFO  tests/test_utils.py::TestContentEncodingDetection::test_none
+2026-12-07T16:55:57.481Z INFO  tests/test_utils.py::TestContentEncodingDetection::test_pragmas[<meta charset="UTF-8">]
+2026-12-07T16:55:57.481Z INFO  tests/test_utils.py::TestContentEncodingDetection::test_pragmas[<meta http-equiv="Content-type" content="text/html;charset=UTF-8">]
+2026-12-07T16:55:57.481Z INFO  tests/test_utils.py::TestContentEncodingDetection::test_pragmas[<meta http-equiv="Content-type" content="text/html;charset=UTF-8" />]
+2026-12-07T16:55:57.481Z INFO  tests/test_utils.py::TestContentEncodingDetection::test_pragmas[<?xml version="1.0" encoding="UTF-8"?>]
+2026-12-07T16:55:57.481Z INFO  tests/test_utils.py::TestContentEncodingDetection::test_precedence
+2026-12-07T16:55:57.481Z INFO  /home/runner/work/requests/requests/src/requests/utils.py:527: DeprecationWarning: In requests 3.0, get_encodings_from_content will be removed. For more information, please see the discussion on issue #2266. (This warning should only appear once.)
+2026-12-07T16:55:57.481Z INFO  warnings.warn(
+2026-12-07T16:55:57.481Z INFO  -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+2026-12-07T16:55:57.481Z INFO  ------ generated xml file: /home/runner/work/requests/requests/report.xml ------
+2026-12-07T16:55:57.481Z INFO  =========================== short test summary info ============================
+2026-12-07T16:55:57.482Z INFO  ERROR tests/test_requests.py::TestRequests::test_https_warnings - ValueError: general_names must be a non-empty list
+2026-12-07T16:55:57.482Z INFO  = 618 passed, 15 skipped, 1 xfailed, 18 warnings, 1 error in 78.93s (0:01:18) ==
+2026-12-07T16:55:57.567Z INFO  make: *** [Makefile:8: ci] Error 1
+2026-12-07T16:55:57.568Z ERROR Process completed with exit code 2.
+2026-12-07T16:55:57.582Z INFO  Post job cleanup.
+2026-12-07T16:55:57.666Z INFO  [command]/usr/bin/git version
+2026-12-07T16:55:57.670Z INFO  git version 2.56.1
+2026-12-07T16:55:57.673Z INFO  Temporarily overriding HOME='/home/runner/work/_temp/bde144f6-fb78-4b14-a641-feb193d911eb' before making global git config changes
+2026-12-07T16:55:57.674Z INFO  Adding repository directory to the temporary git global config as a safe directory
+2026-12-07T16:55:57.674Z INFO  [command]/usr/bin/git config --global --add safe.directory /home/runner/work/requests/requests
+2026-12-07T16:55:57.677Z INFO  Removing SSH command configuration
+2026-12-07T16:55:57.678Z INFO  [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-07T16:55:57.684Z INFO  [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-07T16:55:57.706Z INFO  Removing HTTP extra header
+2026-12-07T16:55:57.706Z INFO  [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-07T16:55:57.709Z INFO  [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-07T16:55:57.730Z INFO  Removing includeIf entries pointing to credentials config files
+2026-12-07T16:55:57.731Z INFO  [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-07T16:55:57.734Z INFO  [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-07T16:55:57.769Z INFO  Cleaning up orphan processes

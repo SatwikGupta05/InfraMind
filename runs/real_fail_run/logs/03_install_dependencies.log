@@ -1,0 +1,252 @@
+2026-12-07T16:54:31.031Z INFO  Create complete file
+2026-12-07T16:54:31.038Z INFO  Successfully set up CPython (3.10.22)
+2026-12-07T16:54:31.055Z INFO  make
+2026-12-07T16:54:31.055Z INFO  python  -m pip install "urllib3<2"
+2026-12-07T16:54:31.059Z INFO  shell: /usr/bin/bash -e {0}
+2026-12-07T16:54:31.059Z INFO  env:
+2026-12-07T16:54:31.059Z INFO  pythonLocation: /opt/hostedtoolcache/Python/3.10.22/x64
+2026-12-07T16:54:31.059Z INFO  PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.10.22/x64/lib/pkgconfig
+2026-12-07T16:54:31.060Z INFO  Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.22/x64
+2026-12-07T16:54:31.060Z INFO  Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.22/x64
+2026-12-07T16:54:31.060Z INFO  Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.22/x64
+2026-12-07T16:54:31.060Z INFO  LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.10.22/x64/lib
+2026-12-07T16:54:31.070Z INFO  python -m pip install -r requirements-dev.txt
+2026-12-07T16:54:31.430Z INFO  Obtaining file:///home/runner/work/requests/requests
+2026-12-07T16:54:31.432Z INFO  Installing build dependencies: started
+2026-12-07T16:54:32.047Z INFO  Installing build dependencies: finished with status 'done'
+2026-12-07T16:54:32.048Z INFO  Checking if build backend supports build_editable: started
+2026-12-07T16:54:32.303Z INFO  Checking if build backend supports build_editable: finished with status 'done'
+2026-12-07T16:54:32.304Z INFO  Getting requirements to build editable: started
+2026-12-07T16:54:32.588Z INFO  Getting requirements to build editable: finished with status 'done'
+2026-12-07T16:54:32.589Z INFO  /tmp/pip-build-env-hmfw__a3/overlay/lib/python3.10/site-packages/setuptools/config/_apply_pyprojecttoml.py:82: BuildBackendWarning: `project.license` as a TOML table is deprecated
+2026-12-07T16:54:32.589Z INFO  !!
+2026-12-07T16:54:32.589Z INFO  ********************************************************************************
+2026-12-07T16:54:32.589Z INFO  Please use a simple string containing a SPDX expression for `project.license`. You can also use `project.license-files`. (Both options available on setuptools>=77.0.0).
+2026-12-07T16:54:32.589Z INFO  By 2027-Feb-18, you need to update your project and remove deprecated calls
+2026-12-07T16:54:32.589Z INFO  or your builds will no longer be supported.
+2026-12-07T16:54:32.589Z INFO  See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+2026-12-07T16:54:32.590Z INFO  ********************************************************************************
+2026-12-07T16:54:32.590Z INFO  !!
+2026-12-07T16:54:32.590Z INFO  corresp(dist, value, root_dir)
+2026-12-07T16:54:32.590Z INFO  /tmp/pip-build-env-hmfw__a3/overlay/lib/python3.10/site-packages/setuptools/config/_apply_pyprojecttoml.py:55: BuildBackendWarning: 'tool.setuptools.license-files' is deprecated in favor of 'project.license-files' (available on setuptools>=77.0.0).
+2026-12-07T16:54:32.590Z INFO  !!
+2026-12-07T16:54:32.590Z INFO  ********************************************************************************
+2026-12-07T16:54:32.590Z INFO  By 2027-Feb-18, you need to update your project and remove deprecated calls
+2026-12-07T16:54:32.590Z INFO  or your builds will no longer be supported.
+2026-12-07T16:54:32.590Z INFO  See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license-files for details.
+2026-12-07T16:54:32.590Z INFO  ********************************************************************************
+2026-12-07T16:54:32.590Z INFO  !!
+2026-12-07T16:54:32.590Z INFO  _apply_tool_table(dist, config, filename)
+2026-12-07T16:54:32.590Z INFO  /tmp/pip-build-env-hmfw__a3/overlay/lib/python3.10/site-packages/setuptools/config/_apply_pyprojecttoml.py:61: BuildBackendWarning: License classifiers are deprecated.
+2026-12-07T16:54:32.590Z INFO  !!
+2026-12-07T16:54:32.591Z INFO  ********************************************************************************
+2026-12-07T16:54:32.591Z INFO  Please consider removing the following classifiers in favor of a SPDX license expression:
+2026-12-07T16:54:32.591Z INFO  License :: OSI Approved :: Apache Software License
+2026-12-07T16:54:32.591Z INFO  See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+2026-12-07T16:54:32.591Z INFO  ********************************************************************************
+2026-12-07T16:54:32.591Z INFO  !!
+2026-12-07T16:54:32.591Z INFO  dist._finalize_license_expression()
+2026-12-07T16:54:32.591Z INFO  /tmp/pip-build-env-hmfw__a3/overlay/lib/python3.10/site-packages/setuptools/dist.py:765: BuildBackendWarning: License classifiers are deprecated.
+2026-12-07T16:54:32.591Z INFO  !!
+2026-12-07T16:54:32.591Z INFO  ********************************************************************************
+2026-12-07T16:54:32.591Z INFO  Please consider removing the following classifiers in favor of a SPDX license expression:
+2026-12-07T16:54:32.591Z INFO  License :: OSI Approved :: Apache Software License
+2026-12-07T16:54:32.591Z INFO  See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+2026-12-07T16:54:32.591Z INFO  ********************************************************************************
+2026-12-07T16:54:32.591Z INFO  !!
+2026-12-07T16:54:32.591Z INFO  self._finalize_license_expression()
+2026-12-07T16:54:32.591Z INFO  Preparing editable metadata (pyproject.toml): started
+2026-12-07T16:54:32.764Z INFO  Preparing editable metadata (pyproject.toml): finished with status 'done'
+2026-12-07T16:54:32.765Z INFO  /tmp/pip-build-env-hmfw__a3/overlay/lib/python3.10/site-packages/setuptools/config/_apply_pyprojecttoml.py:82: BuildBackendWarning: `project.license` as a TOML table is deprecated
+2026-12-07T16:54:32.765Z INFO  !!
+2026-12-07T16:54:32.765Z INFO  ********************************************************************************
+2026-12-07T16:54:32.765Z INFO  Please use a simple string containing a SPDX expression for `project.license`. You can also use `project.license-files`. (Both options available on setuptools>=77.0.0).
+2026-12-07T16:54:32.766Z INFO  By 2027-Feb-18, you need to update your project and remove deprecated calls
+2026-12-07T16:54:32.766Z INFO  or your builds will no longer be supported.
+2026-12-07T16:54:32.766Z INFO  See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+2026-12-07T16:54:32.766Z INFO  ********************************************************************************
+2026-12-07T16:54:32.766Z INFO  !!
+2026-12-07T16:54:32.766Z INFO  corresp(dist, value, root_dir)
+2026-12-07T16:54:32.766Z INFO  /tmp/pip-build-env-hmfw__a3/overlay/lib/python3.10/site-packages/setuptools/config/_apply_pyprojecttoml.py:55: BuildBackendWarning: 'tool.setuptools.license-files' is deprecated in favor of 'project.license-files' (available on setuptools>=77.0.0).
+2026-12-07T16:54:32.766Z INFO  !!
+2026-12-07T16:54:32.766Z INFO  ********************************************************************************
+2026-12-07T16:54:32.766Z INFO  By 2027-Feb-18, you need to update your project and remove deprecated calls
+2026-12-07T16:54:32.766Z INFO  or your builds will no longer be supported.
+2026-12-07T16:54:32.766Z INFO  See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license-files for details.
+2026-12-07T16:54:32.766Z INFO  ********************************************************************************
+2026-12-07T16:54:32.766Z INFO  !!
+2026-12-07T16:54:32.766Z INFO  _apply_tool_table(dist, config, filename)
+2026-12-07T16:54:32.767Z INFO  /tmp/pip-build-env-hmfw__a3/overlay/lib/python3.10/site-packages/setuptools/config/_apply_pyprojecttoml.py:61: BuildBackendWarning: License classifiers are deprecated.
+2026-12-07T16:54:32.767Z INFO  !!
+2026-12-07T16:54:32.767Z INFO  ********************************************************************************
+2026-12-07T16:54:32.767Z INFO  Please consider removing the following classifiers in favor of a SPDX license expression:
+2026-12-07T16:54:32.767Z INFO  License :: OSI Approved :: Apache Software License
+2026-12-07T16:54:32.767Z INFO  See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+2026-12-07T16:54:32.767Z INFO  ********************************************************************************
+2026-12-07T16:54:32.767Z INFO  !!
+2026-12-07T16:54:32.767Z INFO  dist._finalize_license_expression()
+2026-12-07T16:54:32.767Z INFO  /tmp/pip-build-env-hmfw__a3/overlay/lib/python3.10/site-packages/setuptools/dist.py:765: BuildBackendWarning: License classifiers are deprecated.
+2026-12-07T16:54:32.767Z INFO  !!
+2026-12-07T16:54:32.767Z INFO  ********************************************************************************
+2026-12-07T16:54:32.767Z INFO  Please consider removing the following classifiers in favor of a SPDX license expression:
+2026-12-07T16:54:32.767Z INFO  License :: OSI Approved :: Apache Software License
+2026-12-07T16:54:32.767Z INFO  See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+2026-12-07T16:54:32.767Z INFO  ********************************************************************************
+2026-12-07T16:54:32.767Z INFO  !!
+2026-12-07T16:54:32.767Z INFO  self._finalize_license_expression()
+2026-12-07T16:54:32.835Z INFO  Collecting pytest<10,>=2.8.0 (from -r requirements-dev.txt (line 2))
+2026-12-07T16:54:32.859Z INFO  Downloading pytest-9.2.0-py3-none-any.whl.metadata (7.9 kB)
+2026-12-07T16:54:32.877Z INFO  Collecting pytest-cov (from -r requirements-dev.txt (line 3))
+2026-12-07T16:54:32.883Z INFO  Downloading pytest_cov-7.1.0-py3-none-any.whl.metadata (32 kB)
+2026-12-07T16:54:32.897Z INFO  Collecting pytest-httpbin==2.1.0 (from -r requirements-dev.txt (line 4))
+2026-12-07T16:54:32.903Z INFO  Downloading pytest_httpbin-2.1.0-py3-none-any.whl.metadata (2.3 kB)
+2026-12-07T16:54:32.916Z INFO  Collecting httpbin~=0.10.0 (from -r requirements-dev.txt (line 5))
+2026-12-07T16:54:32.921Z INFO  Downloading httpbin-0.10.4-py2.py3-none-any.whl.metadata (6.8 kB)
+2026-12-07T16:54:32.937Z INFO  Collecting trustme (from -r requirements-dev.txt (line 6))
+2026-12-07T16:54:32.951Z INFO  Downloading trustme-1.2.1-py3-none-any.whl.metadata (5.7 kB)
+2026-12-07T16:54:32.976Z INFO  Collecting wheel (from -r requirements-dev.txt (line 7))
+2026-12-07T16:54:32.979Z INFO  Downloading wheel-0.48.0-py3-none-any.whl.metadata (2.3 kB)
+2026-12-07T16:54:33.120Z INFO  Collecting charset_normalizer<4,>=2 (from requests==2.34.2)
+2026-12-07T16:54:33.124Z INFO  Downloading charset_normalizer-3.5.3-cp310-cp310-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+2026-12-07T16:54:33.139Z INFO  Collecting idna<4,>=2.5 (from requests==2.34.2)
+2026-12-07T16:54:33.143Z INFO  Downloading idna-3.21-py3-none-any.whl.metadata (7.2 kB)
+2026-12-07T16:54:33.165Z INFO  Collecting urllib3<3,>=1.26 (from requests==2.34.2)
+2026-12-07T16:54:33.169Z INFO  Downloading urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+2026-12-07T16:54:33.187Z INFO  Collecting certifi>=2023.5.7 (from requests==2.34.2)
+2026-12-07T16:54:33.191Z INFO  Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+2026-12-07T16:54:33.204Z INFO  Collecting PySocks!=1.5.7,>=1.5.6 (from requests==2.34.2)
+2026-12-07T16:54:33.207Z INFO  Downloading PySocks-1.7.1-py3-none-any.whl.metadata (13 kB)
+2026-12-07T16:54:33.220Z INFO  Collecting exceptiongroup>=1 (from pytest<10,>=2.8.0->-r requirements-dev.txt (line 2))
+2026-12-07T16:54:33.225Z INFO  Downloading exceptiongroup-1.3.2-py3-none-any.whl.metadata (7.1 kB)
+2026-12-07T16:54:33.235Z INFO  Collecting iniconfig>=2 (from pytest<10,>=2.8.0->-r requirements-dev.txt (line 2))
+2026-12-07T16:54:33.239Z INFO  Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+2026-12-07T16:54:33.254Z INFO  Collecting packaging>=24 (from pytest<10,>=2.8.0->-r requirements-dev.txt (line 2))
+2026-12-07T16:54:33.257Z INFO  Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+2026-12-07T16:54:33.268Z INFO  Collecting pluggy<2,>=1.6 (from pytest<10,>=2.8.0->-r requirements-dev.txt (line 2))
+2026-12-07T16:54:33.271Z INFO  Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+2026-12-07T16:54:33.288Z INFO  Collecting pygments>=2.15 (from pytest<10,>=2.8.0->-r requirements-dev.txt (line 2))
+2026-12-07T16:54:33.292Z INFO  Downloading pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+2026-12-07T16:54:33.320Z INFO  Collecting tomli>=2 (from pytest<10,>=2.8.0->-r requirements-dev.txt (line 2))
+2026-12-07T16:54:33.324Z INFO  Downloading tomli-2.5.0-py3-none-any.whl.metadata (10 kB)
+2026-12-07T16:54:33.346Z INFO  Collecting brotlicffi (from httpbin~=0.10.0->-r requirements-dev.txt (line 5))
+2026-12-07T16:54:33.350Z INFO  Downloading brotlicffi-1.2.1.0-cp39-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (7.6 kB)
+2026-12-07T16:54:33.371Z INFO  Collecting decorator (from httpbin~=0.10.0->-r requirements-dev.txt (line 5))
+2026-12-07T16:54:33.375Z INFO  Downloading decorator-5.3.2-py3-none-any.whl.metadata (4.1 kB)
+2026-12-07T16:54:33.390Z INFO  Collecting flask>=2.2.4 (from httpbin~=0.10.0->-r requirements-dev.txt (line 5))
+2026-12-07T16:54:33.394Z INFO  Downloading flask-3.1.3-py3-none-any.whl.metadata (3.2 kB)
+2026-12-07T16:54:33.583Z INFO  Collecting greenlet<3.0 (from httpbin~=0.10.0->-r requirements-dev.txt (line 5))
+2026-12-07T16:54:33.591Z INFO  Downloading greenlet-2.0.2-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.1 kB)
+2026-12-07T16:54:33.605Z INFO  Collecting six (from httpbin~=0.10.0->-r requirements-dev.txt (line 5))
+2026-12-07T16:54:33.609Z INFO  Downloading six-1.17.0-py2.py3-none-any.whl.metadata (1.7 kB)
+2026-12-07T16:54:33.629Z INFO  Collecting werkzeug>=2.2.2 (from httpbin~=0.10.0->-r requirements-dev.txt (line 5))
+2026-12-07T16:54:33.632Z INFO  Downloading werkzeug-3.1.9-py3-none-any.whl.metadata (4.1 kB)
+2026-12-07T16:54:34.126Z INFO  Collecting coverage>=7.10.6 (from coverage[toml]>=7.10.6->pytest-cov->-r requirements-dev.txt (line 3))
+2026-12-07T16:54:34.130Z INFO  Downloading coverage-7.16.2-cp310-cp310-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (8.2 kB)
+2026-12-07T16:54:34.334Z INFO  Collecting cryptography>=3.1 (from trustme->-r requirements-dev.txt (line 6))
+2026-12-07T16:54:34.338Z INFO  Downloading cryptography-51.0.1-cp39-abi3-manylinux_2_34_x86_64.whl.metadata (4.5 kB)
+2026-12-07T16:54:34.449Z INFO  Collecting cffi>=2.0.0 (from cryptography>=3.1->trustme->-r requirements-dev.txt (line 6))
+2026-12-07T16:54:34.453Z INFO  Downloading cffi-2.1.1-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.5 kB)
+2026-12-07T16:54:34.472Z INFO  Collecting typing-extensions>=4.13.2 (from cryptography>=3.1->trustme->-r requirements-dev.txt (line 6))
+2026-12-07T16:54:34.476Z INFO  Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+2026-12-07T16:54:34.488Z INFO  Collecting pycparser (from cffi>=2.0.0->cryptography>=3.1->trustme->-r requirements-dev.txt (line 6))
+2026-12-07T16:54:34.492Z INFO  Downloading pycparser-3.11-py3-none-any.whl.metadata (8.2 kB)
+2026-12-07T16:54:34.538Z INFO  Collecting blinker>=1.9.0 (from flask>=2.2.4->httpbin~=0.10.0->-r requirements-dev.txt (line 5))
+2026-12-07T16:54:34.542Z INFO  Downloading blinker-1.9.0-py3-none-any.whl.metadata (1.6 kB)
+2026-12-07T16:54:34.561Z INFO  Collecting click>=8.1.3 (from flask>=2.2.4->httpbin~=0.10.0->-r requirements-dev.txt (line 5))
+2026-12-07T16:54:34.566Z INFO  Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+2026-12-07T16:54:34.581Z INFO  Collecting itsdangerous>=2.2.0 (from flask>=2.2.4->httpbin~=0.10.0->-r requirements-dev.txt (line 5))
+2026-12-07T16:54:34.586Z INFO  Downloading itsdangerous-2.2.0-py3-none-any.whl.metadata (1.9 kB)
+2026-12-07T16:54:34.613Z INFO  Collecting jinja2>=3.1.2 (from flask>=2.2.4->httpbin~=0.10.0->-r requirements-dev.txt (line 5))
+2026-12-07T16:54:34.617Z INFO  Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+2026-12-07T16:54:34.758Z INFO  Collecting markupsafe>=2.1.1 (from flask>=2.2.4->httpbin~=0.10.0->-r requirements-dev.txt (line 5))
+2026-12-07T16:54:34.762Z INFO  Downloading markupsafe-3.0.4-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+2026-12-07T16:54:34.784Z INFO  Downloading pytest_httpbin-2.1.0-py3-none-any.whl (8.3 kB)
+2026-12-07T16:54:34.816Z INFO  Downloading pytest-9.2.0-py3-none-any.whl (411 kB)
+2026-12-07T16:54:34.829Z INFO  Downloading httpbin-0.10.4-py2.py3-none-any.whl (100 kB)
+2026-12-07T16:54:34.869Z INFO  Downloading charset_normalizer-3.5.3-cp310-cp310-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (263 kB)
+2026-12-07T16:54:34.916Z INFO  Downloading greenlet-2.0.2-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (613 kB)
+2026-12-07T16:54:34.960Z INFO  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 613.7/613.7 kB 9.4 MB/s  0:00:00
+2026-12-07T16:54:34.963Z INFO  Downloading idna-3.21-py3-none-any.whl (69 kB)
+2026-12-07T16:54:34.969Z INFO  Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+2026-12-07T16:54:35.071Z INFO  Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
+2026-12-07T16:54:35.077Z INFO  Downloading pytest_cov-7.1.0-py3-none-any.whl (22 kB)
+2026-12-07T16:54:35.120Z INFO  Downloading trustme-1.2.1-py3-none-any.whl (16 kB)
+2026-12-07T16:54:35.127Z INFO  Downloading wheel-0.48.0-py3-none-any.whl (33 kB)
+2026-12-07T16:54:35.163Z INFO  Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+2026-12-07T16:54:35.255Z INFO  Downloading coverage-7.16.2-cp310-cp310-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (252 kB)
+2026-12-07T16:54:35.308Z INFO  Downloading cryptography-51.0.1-cp39-abi3-manylinux_2_34_x86_64.whl (5.0 MB)
+2026-12-07T16:54:35.326Z INFO  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.0/5.0 MB 299.7 MB/s  0:00:00
+2026-12-07T16:54:35.331Z INFO  Downloading cffi-2.1.1-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (218 kB)
+2026-12-07T16:54:35.337Z INFO  Downloading exceptiongroup-1.3.2-py3-none-any.whl (16 kB)
+2026-12-07T16:54:35.342Z INFO  Downloading flask-3.1.3-py3-none-any.whl (103 kB)
+2026-12-07T16:54:35.347Z INFO  Downloading blinker-1.9.0-py3-none-any.whl (8.5 kB)
+2026-12-07T16:54:35.353Z INFO  Downloading click-8.5.1-py3-none-any.whl (126 kB)
+2026-12-07T16:54:35.367Z INFO  Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+2026-12-07T16:54:35.372Z INFO  Downloading itsdangerous-2.2.0-py3-none-any.whl (16 kB)
+2026-12-07T16:54:35.377Z INFO  Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+2026-12-07T16:54:35.383Z INFO  Downloading markupsafe-3.0.4-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (20 kB)
+2026-12-07T16:54:35.388Z INFO  Downloading packaging-26.4-py3-none-any.whl (140 kB)
+2026-12-07T16:54:35.394Z INFO  Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+2026-12-07T16:54:35.401Z INFO  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 236.9 MB/s  0:00:00
+2026-12-07T16:54:35.404Z INFO  Downloading PySocks-1.7.1-py3-none-any.whl (16 kB)
+2026-12-07T16:54:35.410Z INFO  Downloading tomli-2.5.0-py3-none-any.whl (14 kB)
+2026-12-07T16:54:35.415Z INFO  Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+2026-12-07T16:54:35.420Z INFO  Downloading werkzeug-3.1.9-py3-none-any.whl (228 kB)
+2026-12-07T16:54:35.428Z INFO  Downloading brotlicffi-1.2.1.0-cp39-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (1.5 MB)
+2026-12-07T16:54:35.436Z INFO  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.5/1.5 MB 224.5 MB/s  0:00:00
+2026-12-07T16:54:35.440Z INFO  Downloading decorator-5.3.2-py3-none-any.whl (11 kB)
+2026-12-07T16:54:35.445Z INFO  Downloading pycparser-3.11-py3-none-any.whl (51 kB)
+2026-12-07T16:54:35.451Z INFO  Downloading six-1.17.0-py2.py3-none-any.whl (11 kB)
+2026-12-07T16:54:35.516Z INFO  Building wheels for collected packages: requests
+2026-12-07T16:54:35.517Z INFO  Building editable for requests (pyproject.toml): started
+2026-12-07T16:54:35.704Z INFO  Building editable for requests (pyproject.toml): finished with status 'done'
+2026-12-07T16:54:35.705Z INFO  /tmp/pip-build-env-hmfw__a3/overlay/lib/python3.10/site-packages/setuptools/config/_apply_pyprojecttoml.py:82: BuildBackendWarning: `project.license` as a TOML table is deprecated
+2026-12-07T16:54:35.705Z INFO  !!
+2026-12-07T16:54:35.705Z INFO  ********************************************************************************
+2026-12-07T16:54:35.705Z INFO  Please use a simple string containing a SPDX expression for `project.license`. You can also use `project.license-files`. (Both options available on setuptools>=77.0.0).
+2026-12-07T16:54:35.705Z INFO  By 2027-Feb-18, you need to update your project and remove deprecated calls
+2026-12-07T16:54:35.705Z INFO  or your builds will no longer be supported.
+2026-12-07T16:54:35.705Z INFO  See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+2026-12-07T16:54:35.705Z INFO  ********************************************************************************
+2026-12-07T16:54:35.705Z INFO  !!
+2026-12-07T16:54:35.705Z INFO  corresp(dist, value, root_dir)
+2026-12-07T16:54:35.706Z INFO  /tmp/pip-build-env-hmfw__a3/overlay/lib/python3.10/site-packages/setuptools/config/_apply_pyprojecttoml.py:55: BuildBackendWarning: 'tool.setuptools.license-files' is deprecated in favor of 'project.license-files' (available on setuptools>=77.0.0).
+2026-12-07T16:54:35.706Z INFO  !!
+2026-12-07T16:54:35.706Z INFO  ********************************************************************************
+2026-12-07T16:54:35.706Z INFO  By 2027-Feb-18, you need to update your project and remove deprecated calls
+2026-12-07T16:54:35.706Z INFO  or your builds will no longer be supported.
+2026-12-07T16:54:35.706Z INFO  See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license-files for details.
+2026-12-07T16:54:35.706Z INFO  ********************************************************************************
+2026-12-07T16:54:35.706Z INFO  !!
+2026-12-07T16:54:35.706Z INFO  _apply_tool_table(dist, config, filename)
+2026-12-07T16:54:35.706Z INFO  /tmp/pip-build-env-hmfw__a3/overlay/lib/python3.10/site-packages/setuptools/config/_apply_pyprojecttoml.py:61: BuildBackendWarning: License classifiers are deprecated.
+2026-12-07T16:54:35.706Z INFO  !!
+2026-12-07T16:54:35.706Z INFO  ********************************************************************************
+2026-12-07T16:54:35.706Z INFO  Please consider removing the following classifiers in favor of a SPDX license expression:
+2026-12-07T16:54:35.706Z INFO  License :: OSI Approved :: Apache Software License
+2026-12-07T16:54:35.707Z INFO  See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+2026-12-07T16:54:35.707Z INFO  ********************************************************************************
+2026-12-07T16:54:35.707Z INFO  !!
+2026-12-07T16:54:35.707Z INFO  dist._finalize_license_expression()
+2026-12-07T16:54:35.707Z INFO  /tmp/pip-build-env-hmfw__a3/overlay/lib/python3.10/site-packages/setuptools/dist.py:765: BuildBackendWarning: License classifiers are deprecated.
+2026-12-07T16:54:35.707Z INFO  !!
+2026-12-07T16:54:35.707Z INFO  ********************************************************************************
+2026-12-07T16:54:35.707Z INFO  Please consider removing the following classifiers in favor of a SPDX license expression:
+2026-12-07T16:54:35.707Z INFO  License :: OSI Approved :: Apache Software License
+2026-12-07T16:54:35.707Z INFO  See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+2026-12-07T16:54:35.707Z INFO  ********************************************************************************
+2026-12-07T16:54:35.707Z INFO  !!
+2026-12-07T16:54:35.707Z INFO  self._finalize_license_expression()
+2026-12-07T16:54:35.707Z INFO  Created wheel for requests: filename=requests-2.34.2-0.editable-py3-none-any.whl size=7189 sha256=b6d4cac42208ea5f69df33aafa3ef6f2db4116eb7afb8e2d747dbdbd28f2f2e2
+2026-12-07T16:54:35.707Z INFO  Stored in directory: /tmp/pip-ephem-wheel-cache-xcauqqrg/wheels/23/29/a2/0d13b0a7274459e9448275f5f4c88211319a17ee7498148d71
+2026-12-07T16:54:35.708Z INFO  Successfully built requests
+2026-12-07T16:54:35.764Z INFO  Installing collected packages: urllib3, typing-extensions, tomli, six, PySocks, pygments, pycparser, pluggy, packaging, markupsafe, itsdangerous, iniconfig, idna, greenlet, decorator, coverage, click, charset_normalizer, certifi, blinker, wheel, werkzeug, requests, jinja2, exceptiongroup, cffi, pytest, flask, cryptography, brotlicffi, trustme, pytest-cov, httpbin, pytest-httpbin
+2026-12-07T16:54:37.470Z INFO  Successfully installed PySocks-1.7.1 blinker-1.9.0 brotlicffi-1.2.1.0 certifi-2026.11.20 cffi-2.1.1 charset_normalizer-3.5.3 click-8.5.1 coverage-7.16.2 cryptography-51.0.1 decorator-5.3.2 exceptiongroup-1.3.2 flask-3.1.3 greenlet-2.0.2 httpbin-0.10.4 idna-3.21 iniconfig-2.3.1 itsdangerous-2.2.0 jinja2-3.1.6 markupsafe-3.0.4 packaging-26.4 pluggy-1.7.0 pycparser-3.11 pygments-2.21.0 pytest-9.2.0 pytest-cov-7.1.0 pytest-httpbin-2.1.0 requests-2.34.2 six-1.17.0 tomli-2.5.0 trustme-1.2.1 typing-extensions-4.16.0 urllib3-2.8.0 werkzeug-3.1.9 wheel-0.48.0
+2026-12-07T16:54:37.873Z INFO  Collecting urllib3<2
+2026-12-07T16:54:37.895Z INFO  Downloading urllib3-1.26.20-py2.py3-none-any.whl.metadata (50 kB)
+2026-12-07T16:54:37.911Z INFO  Downloading urllib3-1.26.20-py2.py3-none-any.whl (144 kB)
+2026-12-07T16:54:37.976Z INFO  Installing collected packages: urllib3
+2026-12-07T16:54:37.976Z INFO  Attempting uninstall: urllib3
+2026-12-07T16:54:37.976Z INFO  Found existing installation: urllib3 2.8.0
+2026-12-07T16:54:37.980Z INFO  Uninstalling urllib3-2.8.0:
+2026-12-07T16:54:37.981Z INFO  Successfully uninstalled urllib3-2.8.0
