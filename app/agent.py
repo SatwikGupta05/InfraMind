@@ -28,6 +28,7 @@ from __future__ import annotations
 import json
 import logging
 import re
+import time
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from typing import Any, Protocol, Sequence
@@ -64,13 +65,16 @@ class GeminiLLM:
     """Gemini text generation via google-genai (client created lazily)."""
 
     def __init__(self, api_key: str | None = None, model: str | None = None,
-                 client: Any | None = None) -> None:
+                 client: Any | None = None, max_output_tokens: int = 2048,
+                 max_api_retries: int = 3) -> None:
         from app.config import get_settings
 
         settings = get_settings()
         self.api_key = api_key if api_key is not None else settings.gemini_api_key
         self.model = model or settings.llm_model
         self._client = client
+        self.max_output_tokens = max_output_tokens
+        self.max_api_retries = max_api_retries
 
     @property
     def client(self) -> Any:
@@ -82,12 +86,36 @@ class GeminiLLM:
             self._client = genai.Client(api_key=self.api_key)
         return self._client
 
-    def generate(self, prompt: str) -> str:
-        response = self.client.models.generate_content(model=self.model, contents=prompt)
+    def _generate_once(self, prompt: str) -> str:
+        kwargs: dict[str, Any] = {"model": self.model, "contents": prompt}
+        try:
+            from google.genai import types
+
+            kwargs["config"] = types.GenerateContentConfig(
+                temperature=0.0,
+                max_output_tokens=self.max_output_tokens,
+                response_mime_type="application/json",
+            )
+        except Exception:  # older SDK without types: still works, just less strict
+            pass
+        response = self.client.models.generate_content(**kwargs)
         text = getattr(response, "text", None)
         if text is None:
             raise RuntimeError("Gemini returned no text")
         return text
+
+    def generate(self, prompt: str) -> str:
+        last_error: Exception | None = None
+        for attempt in range(self.max_api_retries):
+            try:
+                return self._generate_once(prompt)
+            except RuntimeError:
+                raise
+            except Exception as exc:  # transient API errors (429/503/network)
+                last_error = exc
+                if attempt + 1 < self.max_api_retries:
+                    time.sleep(1.5 * (attempt + 1))
+        raise RuntimeError(f"Gemini call failed after {self.max_api_retries} attempts: {last_error}")
 
 
 class AnswerFinding(BaseModel):
@@ -189,6 +217,14 @@ def _strip_json(text: str) -> str:
     return stripped
 
 
+def _normalize_citation_id(raw: str) -> str:
+    """Models often copy the bracketed form shown in the prompt; accept both."""
+    cid = raw.strip()
+    if len(cid) >= 2 and cid.startswith("[") and cid.endswith("]"):
+        cid = cid[1:-1].strip()
+    return cid
+
+
 def _parse_answer(raw: str) -> LLMAnswer:
     try:
         data = json.loads(_strip_json(raw))
@@ -197,9 +233,13 @@ def _parse_answer(raw: str) -> LLMAnswer:
     if not isinstance(data, dict):
         raise ValueError("answer must be a JSON object")
     try:
-        return LLMAnswer.model_validate(data)
+        answer = LLMAnswer.model_validate(data)
     except ValidationError as exc:
         raise ValueError(f"answer does not match schema: {exc.errors()[0]['msg']}") from exc
+    for bucket in ("evidence_for", "evidence_against", "ruled_out"):
+        for finding in getattr(answer, bucket):
+            finding.citation_ids = [_normalize_citation_id(cid) for cid in finding.citation_ids]
+    return answer
 
 
 def validate_answer(answer: LLMAnswer, *, failure_stage: str, failure_status: str,
@@ -299,8 +339,14 @@ def explain_failure(
     embedder: Any | None = None,
     k: int = 6,
     max_retries: int = 2,
+    abstention_gate: bool = True,
 ) -> Report:
-    """Produce a cited Report for ``run`` (compared with ``baseline`` when given)."""
+    """Produce a cited Report for ``run``.
+
+    ``abstention_gate=False`` disables only the post-answer gate (used by the evals
+    ablation to measure false confidence); the model's own abstention and the
+    no-evidence pre-gate stay active.
+    """
     table = stages.build_stage_table(run)
     failure = stages.find_first_failure(table, run)
     baseline_run_id = baseline.run_id if baseline is not None else None
@@ -411,7 +457,7 @@ def explain_failure(
     ruled_out = _to_findings(answer.ruled_out)
 
     # Deterministic abstention gate: a cause must rest on cause-grade evidence.
-    if not answer.insufficient_evidence:
+    if abstention_gate and not answer.insufficient_evidence:
         cited = _finding_citation_ids(answer.evidence_for)
         if not any(pool.is_cause_grade(cid) for cid in cited):
             LOGGER.warning(

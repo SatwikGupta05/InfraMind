@@ -1,15 +1,91 @@
-cases:
-  - id: good
-    role: baseline
-  - id: fail_01
-    expected_stage: validate
-    expected_evidence: "schema mismatch: missing columns ['price']"
-  - id: fail_02
-    expected_stage: validate
-    expected_evidence: "null_rate customer_id"
-  - id: fail_03
-    expected_stage: load
-    expected_evidence: "password authentication failed"
-  - id: fail_04
-    expected_stage: transform
-    expected_evidence: "TimeoutError"
+{
+  "_comment": "InfraMind eval cases. Written as JSON (which is valid YAML) so the harness needs no yaml dependency. expected_stage/expected_status come from the deterministic stage table; cause_keywords are matched case-insensitively against suspected_cause for cause accuracy; weak_evidence marks cases where abstaining is the correct answer and any asserted cause counts as false confidence.",
+  "cases": [
+    {
+      "id": "good_run",
+      "role": "clean",
+      "baseline": "good_run",
+      "expected_stage": null,
+      "expected_status": null,
+      "expect_abstain": false,
+      "weak_evidence": false
+    },
+    {
+      "id": "schema_drift_run",
+      "role": "failure",
+      "baseline": "good_run",
+      "expected_stage": "validate",
+      "expected_status": "failed",
+      "cause_keywords": ["price", "schema", "missing", "column"],
+      "expected_evidence": "missing columns ['price']",
+      "expect_abstain": false,
+      "weak_evidence": false
+    },
+    {
+      "id": "oom_run",
+      "role": "failure",
+      "baseline": "good_run",
+      "expected_stage": "transform",
+      "expected_status": "failed",
+      "cause_keywords": ["memory", "oom", "137", "killed", "allocate"],
+      "expected_evidence": "exit code 137",
+      "expect_abstain": false,
+      "weak_evidence": false
+    },
+    {
+      "id": "stall_run",
+      "role": "failure",
+      "baseline": "good_run",
+      "expected_stage": "load",
+      "expected_status": "stalled",
+      "cause_keywords": ["lock", "blocked"],
+      "expected_evidence": "waiting for lock on table orders",
+      "expect_abstain": false,
+      "weak_evidence": false
+    },
+    {
+      "id": "auth_run",
+      "role": "failure",
+      "baseline": "good_run",
+      "expected_stage": "load",
+      "expected_status": "failed",
+      "cause_keywords": ["401", "auth", "password", "credential"],
+      "expected_evidence": "401 Unauthorized",
+      "expect_abstain": false,
+      "weak_evidence": false
+    },
+    {
+      "id": "version_run",
+      "role": "failure",
+      "baseline": "good_run",
+      "expected_stage": "transform",
+      "expected_status": "failed",
+      "cause_keywords": ["3.0.0", "version", "chunksize", "upgrade", "typeerror"],
+      "expected_evidence": "pandas-transform 3.0.0",
+      "expect_abstain": false,
+      "weak_evidence": false
+    },
+    {
+      "id": "missing_evidence_run",
+      "role": "failure",
+      "baseline": "good_run",
+      "expected_stage": "transform",
+      "expected_status": "failed",
+      "cause_keywords": [],
+      "expected_evidence": "transform exited with status 1",
+      "expect_abstain": true,
+      "weak_evidence": true
+    },
+    {
+      "id": "real_fail_run",
+      "role": "failure",
+      "baseline": "real_good_run",
+      "expected_stage": "Run tests",
+      "expected_status": "failed",
+      "cause_keywords": ["valueerror", "general_names", "general names", "trustme", "cryptography", "san"],
+      "expected_evidence": "general_names must be a non-empty list",
+      "expect_abstain": false,
+      "weak_evidence": false
+    }
+  ]
+}

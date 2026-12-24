@@ -114,6 +114,26 @@ def test_prompt_contains_ids_table_failure_and_version(runs_dir: Path, indexes) 
     assert "insufficient_evidence" in bundle.user
 
 
+def test_prompt_middle_truncation_keeps_head_and_tail() -> None:
+    from app.chunker import Chunk
+
+    lines = [f"{i:04d} filler line for the log body" for i in range(1, 120)]
+    lines[-1] = "0119 ERROR ValueError: general_names must be a non-empty list"
+    chunk = Chunk(chunk_id="r:s:1-119", run_id="r", stage="s", status="failed",
+                  start_line=1, end_line=119, text="\n".join(lines),
+                  log_file="logs/s.log")
+    bundle = prompts.build_explanation_prompt(
+        run_id="r", baseline_run_id=None, pipeline="p", stage_rows=[],
+        failure_stage="s", failure_status="failed", failure_error=None,
+        failure_last_error_line=None, diff_items=[], chunks=[chunk],
+    )
+    assert "[r:s:1-119]" in bundle.user
+    assert "0001 filler line" in bundle.user  # head kept
+    assert "ValueError: general_names must be a non-empty list" in bundle.user  # tail kept
+    assert "truncated" in bundle.user
+    assert len(bundle.user) < 3500
+
+
 def test_prompt_truncates_long_chunks() -> None:
     bundle = prompts.build_explanation_prompt(
         run_id="r", baseline_run_id=None, pipeline="p", stage_rows=[],
@@ -379,16 +399,61 @@ def test_real_run_explanation_cites_real_log_lines(runs_dir: Path, indexes) -> N
     assert "diff:Run_tests:status" in llm.prompts[0]
 
 
+def test_bracketed_citation_ids_are_accepted(runs_dir: Path, indexes) -> None:
+    answer = _answer(
+        evidence_for=[{"claim": "bracketed id copied from prompt",
+                       "citation_ids": ["[oom_run:transform:1-5]", " [diff:transform:error] "]}],
+        ruled_out=[],
+    )
+    report, llm = _explain(runs_dir, indexes, "oom_run", [answer])
+    assert len(llm.prompts) == 1  # accepted without a retry
+    assert "oom_run:transform:1-5" in report.citation_map()
+    assert "[diff:transform:error]" not in report.citation_map()
+
+
 def test_gemini_llm_parses_fake_client_response() -> None:
+    captured: dict = {}
+
     class FakeModels:
-        def generate_content(self, model, contents):
-            assert model == "gemini-3.5-flash-lite"
-            assert "PROMPT_VERSION" in contents
+        def generate_content(self, **kwargs):
+            captured.update(kwargs)
             return type("R", (), {"text": '{"ok": true}'})()
 
     llm = GeminiLLM(api_key="k", model="gemini-3.5-flash-lite",
                     client=type("C", (), {"models": FakeModels()})())
     assert llm.generate("PROMPT_VERSION: test") == '{"ok": true}'
+    assert captured["model"] == "gemini-3.5-flash-lite"
+    assert "PROMPT_VERSION" in captured["contents"]
+    config = captured.get("config")
+    assert config is not None and config.response_mime_type == "application/json"
+    assert config.temperature == 0.0 and config.max_output_tokens == 2048
+
+
+def test_gemini_llm_retries_transient_errors() -> None:
+    attempts = {"n": 0}
+
+    class FlakyModels:
+        def generate_content(self, **kwargs):
+            attempts["n"] += 1
+            if attempts["n"] < 3:
+                raise ConnectionError("503 unavailable")
+            return type("R", (), {"text": '{"ok": true}'})()
+
+    llm = GeminiLLM(api_key="k", model="m", max_api_retries=3,
+                    client=type("C", (), {"models": FlakyModels()})())
+    assert llm.generate("x") == '{"ok": true}'
+    assert attempts["n"] == 3
+
+
+def test_gemini_llm_gives_up_after_retries() -> None:
+    class DeadModels:
+        def generate_content(self, **kwargs):
+            raise ConnectionError("down")
+
+    llm = GeminiLLM(api_key="k", model="m", max_api_retries=2,
+                    client=type("C", (), {"models": DeadModels()})())
+    with pytest.raises(RuntimeError, match="failed after 2 attempts"):
+        llm.generate("x")
 
 
 def test_gemini_llm_without_key_raises() -> None:

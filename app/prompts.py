@@ -79,6 +79,16 @@ def _truncate(text: str, limit: int) -> str:
     return text[: limit - 20].rstrip() + " …[truncated]"
 
 
+def _truncate_middle(text: str, limit: int, marker: str = "\n…[truncated]…\n") -> str:
+    """Keep head and tail of a long chunk so trailing error lines are not lost."""
+    if len(text) <= limit:
+        return text
+    budget = max(0, limit - len(marker))
+    head = int(budget * 0.55)
+    tail = budget - head
+    return text[:head].rstrip() + marker + text[-tail:].lstrip()
+
+
 def format_diff_line(item: DiffItem, diff_id: str, max_chars: int = DEFAULT_MAX_DIFF_CHARS) -> str:
     baseline = _truncate(repr(item.baseline), 120)
     current = _truncate(repr(item.current), 120)
@@ -146,7 +156,7 @@ def build_explanation_prompt(
     if chunks:
         for chunk in chunks:
             allowed.append(chunk.chunk_id)
-            body = _truncate(chunk.numbered_text(), max_chunk_chars)
+            body = _truncate_middle(chunk.numbered_text(), max_chunk_chars)
             lines.append(
                 f"[{chunk.chunk_id}] stage={chunk.stage} status={chunk.status} "
                 f"lines={chunk.start_line}-{chunk.end_line}"
