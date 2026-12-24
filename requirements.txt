@@ -4,7 +4,3 @@ google-genai
 rank-bm25
 numpy
 pytest
-
-# legacy pipeline dependencies (removed in v1 commit 2)
-pyyaml
-psycopg2-binary

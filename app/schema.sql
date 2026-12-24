@@ -1,1 +1,0 @@
--- Stage 2+: schema written when you reach Stage 2
