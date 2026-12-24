@@ -170,11 +170,15 @@ def render_json(report: Report) -> str:
 
 
 def render(report: Report, fmt: str = "markdown") -> str:
-    """Render in one of: markdown, text, json."""
+    """Render in one of: markdown, text, json, html."""
     if fmt == "markdown":
         return render_markdown(report)
     if fmt == "text":
         return render_text(report)
     if fmt == "json":
         return render_json(report)
+    if fmt == "html":
+        from app.report_html import render_html
+
+        return render_html(report)
     raise ValueError(f"unknown report format: {fmt}")

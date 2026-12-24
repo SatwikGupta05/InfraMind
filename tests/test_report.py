@@ -187,7 +187,9 @@ def test_text_and_json_renderings() -> None:
     assert Report.model_validate(parsed) == rep
     assert report_mod.render(rep, "markdown") == report_mod.render_markdown(rep)
     with pytest.raises(ValueError):
-        report_mod.render(rep, "html")
+        report_mod.render(rep, "pdf")
+    html = report_mod.render(rep, "html")
+    assert html.lstrip().lower().startswith("<!doctype html>")
 
 
 # --------------------------------------------------------------------- CLI

@@ -2,8 +2,8 @@
 
 Usage::
 
-    python -m app.cli --run <run_id> [--baseline <run_id>] [--json] [--out FILE]
-                      [--runs-dir DIR] [--k N] [--text]
+    python -m app.cli --run <run_id> [--baseline <run_id>] [--json|--text|--html]
+                      [--out FILE] [--runs-dir DIR] [--k N] [--no-dense]
 
 The command is a thin orchestrator:
 
@@ -53,6 +53,11 @@ def build_parser() -> argparse.ArgumentParser:
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--json", action="store_true", help="print the report as JSON")
     group.add_argument("--text", action="store_true", help="print the report as plain text")
+    group.add_argument(
+        "--html",
+        action="store_true",
+        help="print a self-contained HTML report (single file, no external assets)",
+    )
     parser.add_argument("--out", default=None, help="also write the rendered report to this file")
     return parser
 
@@ -124,7 +129,12 @@ def main(
         )
         return 2
 
-    fmt = "json" if args.json else "text" if args.text else "markdown"
+    fmt = (
+        "json" if args.json
+        else "text" if args.text
+        else "html" if args.html
+        else "markdown"
+    )
     rendered = report_mod.render(result, fmt)
     print(rendered, file=stdout)
     if args.out:

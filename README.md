@@ -87,6 +87,7 @@ Bundles in the repo:
 python -m app.cli --run oom_run --baseline good_run
 python -m app.cli --run real_fail_run --baseline real_good_run
 python -m app.cli --run oom_run --json --out report.json
+python -m app.cli --run oom_run --html --out report.html   # single self-contained file
 python -m app.cli --run oom_run --no-dense      # keyword-only retrieval, no embeddings
 ```
 
@@ -136,7 +137,9 @@ live model produced:
 - stderr output or traceback from the transform stage explaining why it exited with status 1
 ```
 
-(Regenerate with `python -m app.cli --run oom_run --out report.md`. The local-only `docs/` folder also holds the full live-run reports.)
+(Regenerate with `python -m app.cli --run oom_run --out report.md`; `--html` renders the same
+report as one self-contained HTML file with clickable citations — no external assets or
+scripts. The local-only `docs/` folder also holds the full live-run reports.)
 
 ## Evaluation
 
@@ -171,7 +174,7 @@ Reading these honestly:
 ## Tests
 
 ```
-python -m pytest -q          # 231 tests + 1 optional live test, offline (~30 s)
+python -m pytest -q          # 243 tests + 1 optional live test, offline (~40 s)
 ```
 
 - Every Gemini / embedding / GitHub call is mocked or injected; one optional live smoke
@@ -199,7 +202,8 @@ python -m pytest -q          # 231 tests + 1 optional live test, offline (~30 s)
   Gemini unless `--no-dense` or a fake embedder is used; the free tier is ~15 requests/min.
 - Redaction is pattern-based (tokens, URLs with credentials, key=value, PEM, ...); bare
   high-entropy strings without a marker are not redacted.
-- No dashboard or web UI; CLI and markdown/JSON reports only.
+- No dashboard or web UI; CLI with markdown, plain-text, JSON and self-contained HTML
+  reports (`--html`).
 
 ## v2 design note (not built)
 
@@ -220,7 +224,7 @@ python -m pytest -q          # 231 tests + 1 optional live test, offline (~30 s)
 
 ```
 app/         config, models, parser, stages, differ, redact, chunker, embed, store,
-             retrieve, prompts, agent, report, cli
+             retrieve, prompts, agent, report, report_html, cli
 lab/         gen_runs.py (7 synthetic bundles), fetch_real.py + real_adapter.py + real/
              (real GitHub Actions fixture)
 evals/       cases.yaml, run_evals.py, results/summary.{md,json}
