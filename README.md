@@ -94,6 +94,33 @@ python -m app.cli --run oom_run --no-dense      # keyword-only retrieval, no emb
 Exit code 0 on success, 2 on user errors (unknown run, missing explicit baseline, model
 output rejected after retries). `--k N` sets how many log chunks are retrieved.
 
+## Web UI (optional local workbench)
+
+A local FastAPI backend (`app/api.py`) + React/Vite/TypeScript/Tailwind frontend (`web/`) lets
+you pick demo runs or upload your own pipeline bundles (`.zip` or multi-file `run.json`,
+`metrics.csv`, `*.log`), inspect the stage flow, redacted logs, and baseline diffs, run live
+analysis (`hybrid` or `bm25_only`), and jump from any citation directly to the cited log line
+or diff.
+
+Single-process build & run:
+
+```
+npm --prefix web install
+npm --prefix web run build
+uvicorn app.api:app --host 127.0.0.1 --port 8000
+```
+
+Development mode (hot reload):
+
+```
+uvicorn app.api:app --reload --port 8000
+npm --prefix web run dev
+```
+
+Deterministic inspection (stages, diffs, logs, uploads) works offline even without
+`GEMINI_API_KEY`. Uploaded bundles are validated against `RunBundle` and stored under
+`runs/_uploads/`.
+
 ## Sample report (live Gemini run, `oom_run` vs `good_run`)
 
 ```

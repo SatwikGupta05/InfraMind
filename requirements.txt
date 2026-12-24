@@ -3,4 +3,7 @@ python-dotenv
 google-genai
 rank-bm25
 numpy
+fastapi
+uvicorn[standard]
+python-multipart
 pytest

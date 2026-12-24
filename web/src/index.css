@@ -1,0 +1,158 @@
+@import "tailwindcss";
+@import "@fontsource/geist-sans/400.css";
+@import "@fontsource/geist-sans/500.css";
+@import "@fontsource/geist-sans/600.css";
+@import "@fontsource/geist-sans/700.css";
+@import "@fontsource/geist-mono/400.css";
+@import "@fontsource/geist-mono/500.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #fdfbd4;
+  --surface: #fffdf0;
+  --surface-elevated: #fffef5;
+  --surface-subtle: #f3efc0;
+  --border: rgba(56, 36, 13, 0.14);
+  --border-strong: rgba(56, 36, 13, 0.28);
+  --fg: #38240d;
+  --fg-muted: #5e3e19;
+  --fg-subtle: #7f5c31;
+  --accent: #c05800;
+  --accent-hover: #713600;
+  --accent-soft: rgba(192, 88, 0, 0.11);
+  --accent-border: rgba(192, 88, 0, 0.38);
+  --ok: #1f6b45;
+  --ok-soft: rgba(31, 107, 69, 0.11);
+  --ok-border: rgba(31, 107, 69, 0.3);
+  --fail: #9e1c2e;
+  --fail-soft: rgba(158, 28, 46, 0.1);
+  --fail-border: rgba(158, 28, 46, 0.32);
+  --warn: #713600;
+  --warn-soft: rgba(113, 54, 0, 0.13);
+  --warn-border: rgba(113, 54, 0, 0.34);
+  --glass-bg: rgba(255, 253, 240, 0.86);
+  --glass-border: rgba(56, 36, 13, 0.14);
+  --shadow-soft: 0 20px 44px -22px rgba(56, 36, 13, 0.26);
+}
+
+.dark {
+  --bg: #261809;
+  --surface: #38240d;
+  --surface-elevated: #432b10;
+  --surface-subtle: #4f3314;
+  --border: rgba(253, 251, 212, 0.13);
+  --border-strong: rgba(253, 251, 212, 0.24);
+  --fg: #fdfbd4;
+  --fg-muted: #e3dcb0;
+  --fg-subtle: #baa97d;
+  --accent: #c05800;
+  --accent-hover: #713600;
+  --accent-soft: rgba(192, 88, 0, 0.24);
+  --accent-border: rgba(192, 88, 0, 0.6);
+  --ok: #6ee7a8;
+  --ok-soft: rgba(52, 211, 153, 0.14);
+  --ok-border: rgba(110, 231, 168, 0.3);
+  --fail: #fda4af;
+  --fail-soft: rgba(190, 18, 60, 0.26);
+  --fail-border: rgba(253, 164, 175, 0.36);
+  --warn: #fcd34d;
+  --warn-soft: rgba(113, 54, 0, 0.52);
+  --warn-border: rgba(252, 211, 77, 0.38);
+  --glass-bg: rgba(56, 36, 13, 0.86);
+  --glass-border: rgba(253, 251, 212, 0.14);
+  --shadow-soft: 0 26px 64px -24px rgba(18, 10, 3, 0.82);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg);
+    color: var(--fg);
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--fg);
+    font-family: "Geist Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family: "Geist Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+  }
+
+  button:focus-visible,
+  select:focus-visible,
+  input:focus-visible,
+  a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+.refract-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), var(--shadow-soft);
+}
+
+.grid-backdrop {
+  background-image:
+    linear-gradient(to right, var(--border) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 35%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 35%, transparent 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@keyframes skeleton-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--surface-subtle) 25%,
+    var(--border) 50%,
+    var(--surface-subtle) 75%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.6s ease-in-out infinite;
+}
+
+.panel-scroll::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+.panel-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.panel-scroll::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+}
