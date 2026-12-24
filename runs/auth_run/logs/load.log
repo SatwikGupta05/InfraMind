@@ -1,0 +1,3 @@
+2026-01-15T02:02:51.100Z INFO  connecting to postgresql://loader:hunter2@db.internal:5432/orders
+2026-01-15T02:02:51.600Z ERROR FATAL: password authentication failed for user "loader"
+2026-01-15T02:02:51.700Z ERROR HTTP 401 Unauthorized from db.internal:5432

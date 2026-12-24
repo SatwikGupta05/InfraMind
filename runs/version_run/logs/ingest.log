@@ -1,0 +1,3 @@
+2026-01-15T02:00:00.000Z INFO  starting ingest source=orders.csv batch_size=5000
+2026-01-15T02:00:00.800Z INFO  read 50000 rows from orders.csv
+2026-01-15T02:00:01.400Z INFO  ingest completed: wrote raw/orders.parquet (50000 rows)

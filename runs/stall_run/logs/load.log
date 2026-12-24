@@ -1,0 +1,7 @@
+2026-01-15T02:02:51.100Z INFO  connecting to db.internal:5432 database=orders user=loader
+2026-01-15T02:02:51.700Z INFO  copying 50000 rows into table orders
+2026-01-15T02:02:52.200Z WARN  waiting for lock on table orders (held by pid 48213)
+2026-01-15T02:03:52.100Z WARN  lock wait 60s
+2026-01-15T02:07:52.100Z WARN  lock wait 300s
+2026-01-15T02:12:52.100Z WARN  lock wait 600s
+2026-01-15T02:17:52.100Z WARN  still waiting for lock on table orders after 900s, no progress

@@ -1,0 +1,3 @@
+2026-01-15T02:00:42.100Z INFO  validating 50000 rows against schema (strict=True)
+2026-01-15T02:00:42.500Z INFO  schema check passed: 4 columns as expected, 0 nulls in key columns
+2026-01-15T02:00:43.000Z INFO  validate completed: 50000 rows accepted

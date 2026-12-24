@@ -1,0 +1,3 @@
+2026-01-15T02:00:40.900Z INFO  validating 50000 rows against schema (strict=True)
+2026-01-15T02:00:41.200Z ERROR schema mismatch: missing columns ['price']
+2026-01-15T02:00:41.300Z ERROR validate failed: aborting pipeline

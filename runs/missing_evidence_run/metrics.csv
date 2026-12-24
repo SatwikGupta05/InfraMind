@@ -1,0 +1,5 @@
+stage,cpu_pct,mem_mb,rows
+ingest,22.5,310.2,50000
+validate,8.1,190.4,50000
+transform,71.0,2180.0,
+load,,,

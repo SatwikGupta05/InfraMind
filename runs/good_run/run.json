@@ -1,0 +1,76 @@
+{
+  "run_id": "good_run",
+  "fault_label": null,
+  "pipeline": "orders_etl",
+  "created_at": "2026-01-15T02:00:00Z",
+  "config": {
+    "pipeline": "orders_etl",
+    "input_path": "s3://lake/orders/2026-01-14/orders.csv",
+    "schedule": "nightly 02:00 UTC"
+  },
+  "stages": [
+    {
+      "name": "ingest",
+      "deps": [],
+      "status": "success",
+      "start": "2026-01-15T02:00:00Z",
+      "duration_s": 42.1,
+      "tool_version": "csv-loader 1.2.0",
+      "error": null,
+      "config": {
+        "batch_size": 5000,
+        "source": "orders.csv"
+      }
+    },
+    {
+      "name": "validate",
+      "deps": [
+        "ingest"
+      ],
+      "status": "success",
+      "start": "2026-01-15T02:00:42.100000Z",
+      "duration_s": 8.3,
+      "tool_version": "schema-check 0.9.1",
+      "error": null,
+      "config": {
+        "strict": true,
+        "required_columns": [
+          "order_id",
+          "customer_id",
+          "price",
+          "qty"
+        ]
+      }
+    },
+    {
+      "name": "transform",
+      "deps": [
+        "validate"
+      ],
+      "status": "success",
+      "start": "2026-01-15T02:00:50.400000Z",
+      "duration_s": 120.7,
+      "tool_version": "pandas-transform 2.0.3",
+      "error": null,
+      "config": {
+        "chunksize": 10000
+      }
+    },
+    {
+      "name": "load",
+      "deps": [
+        "transform"
+      ],
+      "status": "success",
+      "start": "2026-01-15T02:02:51.100000Z",
+      "duration_s": 35.2,
+      "tool_version": "pg-loader 3.1.4",
+      "error": null,
+      "config": {
+        "table": "orders",
+        "host": "db.internal",
+        "port": 5432
+      }
+    }
+  ]
+}

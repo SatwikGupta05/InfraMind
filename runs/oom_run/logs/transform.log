@@ -1,0 +1,5 @@
+2026-01-15T02:00:50.400Z INFO  starting transform chunksize=10000
+2026-01-15T02:00:52.800Z INFO  processing chunk 3/5 (30000 rows)
+2026-01-15T02:00:56.500Z WARN  memory usage at 92% of limit (8192 MB)
+2026-01-15T02:01:00.200Z ERROR MemoryError: unable to allocate 2.10 GiB for an array with shape (30000000,)
+2026-01-15T02:01:00.400Z ERROR process killed by the kernel OOM killer: exit code 137
