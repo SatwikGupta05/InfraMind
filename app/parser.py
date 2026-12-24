@@ -163,3 +163,64 @@ def load_run_by_id(run_id: str, runs_dir: str | Path | None = None) -> ParsedRun
     """Load ``<runs_dir>/<run_id>`` (runs_dir defaults to settings.runs_dir)."""
     base = Path(runs_dir) if runs_dir is not None else get_settings().runs_dir
     return load_run(base / run_id)
+
+
+def get_run_started_at(parsed: ParsedRun) -> str | None:
+    """Return the run's start timestamp from run.json metadata or earliest stage."""
+    extra = parsed.bundle.model_extra or {}
+    for key in ("started", "started_at", "start_time", "start"):
+        val = extra.get(key)
+        if val:
+            return str(val)
+    if parsed.bundle.created_at is not None:
+        return parsed.bundle.created_at.isoformat()
+    stage_starts = [s.start for s in parsed.bundle.stages if s.start is not None]
+    if stage_starts:
+        return min(stage_starts).isoformat()
+    return None
+
+
+def resolve_baseline_id(
+    run: ParsedRun,
+    runs_dir: str | Path,
+    *,
+    explicit: str | None = None,
+    fallback: str | None = None,
+) -> tuple[str | None, Path | None]:
+    """Derive the baseline bundle for ``run``: explicit -> ``<pipeline>__good`` -> fallback."""
+    base = Path(runs_dir)
+    uploads = base / "_uploads"
+
+    def _find(candidate: str) -> Path | None:
+        for root in (base, uploads):
+            path = root / candidate
+            if path.is_dir() and (path / "run.json").is_file():
+                return path
+        return None
+
+    if explicit:
+        return explicit, _find(explicit)
+
+    if run.bundle.pipeline:
+        derived = f"{run.bundle.pipeline}__good"
+        if derived != run.run_id:
+            found = _find(derived)
+            if found is not None:
+                return derived, found
+
+    if fallback and fallback != run.run_id:
+        found = _find(fallback)
+        if found is not None:
+            base_bundle = load_run(found)
+            if (
+                not run.bundle.pipeline
+                or not base_bundle.bundle.pipeline
+                or base_bundle.bundle.pipeline == run.bundle.pipeline
+            ):
+                return fallback, found
+
+    if run.bundle.pipeline:
+        derived = f"{run.bundle.pipeline}__good"
+        if derived != run.run_id:
+            return derived, None
+    return None, None

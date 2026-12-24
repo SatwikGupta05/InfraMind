@@ -62,10 +62,26 @@ def _findings_section(title: str, findings: Iterable[Finding], citations: dict[s
     return lines
 
 
+def _confidence_text(report: Report) -> str:
+    if report.confidence_label:
+        return report.confidence_label
+    if report.insufficient_evidence:
+        return "Low / insufficient"
+    if report.confidence is not None:
+        if report.confidence >= 0.8:
+            return "High"
+        if report.confidence >= 0.5:
+            return "Medium"
+        return "Low / insufficient"
+    return "Low / insufficient"
+
+
 def render_markdown(report: Report) -> str:
     """Render the fixed markdown report."""
     citations = report.citation_map()
     lines: list[str] = [f"# InfraMind report — {report.run_id}", ""]
+    lines.append(f"- Run ID: {report.run_id}")
+    lines.append(f"- Run started: {report.run_started_at or '(unknown)'}")
     lines.append(f"- Baseline: {report.baseline_run_id or '(none)'}")
     lines.append(f"- Failure point: {report.failure_point or '(none)'}")
     lines.append(f"- Failure status: {report.failure_status or '(none)'}")
@@ -79,12 +95,25 @@ def render_markdown(report: Report) -> str:
         lines.append("- No failing or stalled stage was detected in this run.")
     elif report.insufficient_evidence:
         lines.append(f"- {VERDICT_ABSTAIN}")
+        lines.append("- Confidence: Low / insufficient")
         lines.append(f"- Failure point (deterministic): {report.failure_point} ({report.failure_status})")
     else:
         lines.append(f"- Suspected cause: {report.suspected_cause}")
-        confidence = "n/a" if report.confidence is None else f"{report.confidence:.2f}"
-        lines.append(f"- Confidence: {confidence}")
+        lines.append(f"- Confidence: {_confidence_text(report)}")
         lines.append(f"- Failure point: {report.failure_point} ({report.failure_status})")
+    lines.append("")
+
+    lines.append("## Diff")
+    if report.diff_items:
+        for item in report.diff_items:
+            lines.append(
+                f"- {item.stage} · {item.field}: {item.baseline!r} -> {item.current!r} ({item.severity})"
+            )
+    else:
+        checked = ", ".join(report.diff_checked) if report.diff_checked else (
+            "tool versions, config keys, env var names, resource limits, row counts, stage durations"
+        )
+        lines.append(f"- no differences found (checked: {checked})")
     lines.append("")
 
     lines.extend(_findings_section("Evidence for", report.evidence_for, citations))
@@ -127,17 +156,35 @@ def render_text(report: Report) -> str:
     """Plain-text rendering of the same report (no markdown markers)."""
     citations = report.citation_map()
     lines: list[str] = [f"InfraMind report - {report.run_id}"]
+    lines.append(f"run id: {report.run_id}")
+    lines.append(f"run started: {report.run_started_at or '(unknown)'}")
     lines.append(f"baseline: {report.baseline_run_id or '(none)'}")
     lines.append(f"failure point: {report.failure_point or '(none)'}")
     lines.append(f"failure status: {report.failure_status or '(none)'}")
+    lines.append(
+        f"generated: {report.generated_at.isoformat() if report.generated_at else '(unknown)'}"
+    )
     if report.failure_point is None:
         lines.append("verdict: no failing or stalled stage detected")
     elif report.insufficient_evidence:
         lines.append(f"verdict: {VERDICT_ABSTAIN}")
+        lines.append("confidence: Low / insufficient")
     else:
-        confidence = "n/a" if report.confidence is None else f"{report.confidence:.2f}"
         lines.append(f"suspected cause: {report.suspected_cause}")
-        lines.append(f"confidence: {confidence}")
+        lines.append(f"confidence: {_confidence_text(report)}")
+
+    lines.append("")
+    lines.append("diff:")
+    if report.diff_items:
+        for item in report.diff_items:
+            lines.append(
+                f"  - {item.stage} · {item.field}: {item.baseline!r} -> {item.current!r} ({item.severity})"
+            )
+    else:
+        checked = ", ".join(report.diff_checked) if report.diff_checked else (
+            "tool versions, config keys, env var names, resource limits, row counts, stage durations"
+        )
+        lines.append(f"  no differences found (checked: {checked})")
 
     for title, findings in (
         ("evidence for", report.evidence_for),

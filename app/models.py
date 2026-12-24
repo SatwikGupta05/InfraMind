@@ -20,6 +20,8 @@ StageStatus = Literal["success", "failed", "stalled", "skipped"]
 TerminalStatus = Literal["failed", "stalled"]
 CitationKind = Literal["log", "metric", "diff"]
 Severity = Literal["info", "warning", "critical"]
+ConfidenceLabel = Literal["High", "Medium", "Low / insufficient"]
+RuleStatus = Literal["fired", "not_fired", "not_checkable"]
 
 
 class Stage(BaseModel):
@@ -129,12 +131,16 @@ class Report(BaseModel):
     """Fixed output of the InfraMind analysis."""
 
     run_id: str = Field(min_length=1)
+    run_started_at: str | None = None
     baseline_run_id: str | None = None
     failure_point: str | None = None
     failure_status: TerminalStatus | None = None
     suspected_cause: str | None = None
     confidence: float | None = Field(default=None, ge=0.0, le=1.0)
+    confidence_label: ConfidenceLabel | None = None
     insufficient_evidence: bool = False
+    diff_items: list[DiffItem] = Field(default_factory=list)
+    diff_checked: list[str] = Field(default_factory=list)
     evidence_for: list[Finding] = Field(default_factory=list)
     evidence_against: list[Finding] = Field(default_factory=list)
     ruled_out: list[Finding] = Field(default_factory=list)

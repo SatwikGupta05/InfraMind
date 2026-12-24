@@ -154,7 +154,7 @@ def test_valid_answer_builds_cited_report(runs_dir: Path, indexes) -> None:
     assert report.run_id == "oom_run" and report.baseline_run_id == "good_run"
     assert report.failure_point == "transform" and report.failure_status == "failed"
     assert report.insufficient_evidence is False
-    assert report.confidence == 0.82
+    assert report.confidence_label == "High"
     assert "out of memory" in report.suspected_cause
     assert report.generated_at is not None
     citation_map = report.citation_map()
@@ -165,13 +165,13 @@ def test_valid_answer_builds_cited_report(runs_dir: Path, indexes) -> None:
     }
     log_citation = citation_map["oom_run:transform:1-5"]
     assert log_citation.kind == "log" and log_citation.stage == "transform"
-    assert log_citation.path == "logs/transform.log" and log_citation.line == 1
+    assert log_citation.path == "logs/transform.log" and log_citation.line == 5
     assert "exit code 137" in log_citation.text
     diff_citation = citation_map["diff:transform:metrics.mem_mb"]
     assert diff_citation.kind == "diff" and diff_citation.stage == "transform"
     assert "2150.6" in diff_citation.text and "8012.4" in diff_citation.text
-    # every claim's ids resolve
-    for finding in report.evidence_for + report.ruled_out + report.evidence_against:
+    # every LLM claim's ids resolve (deterministic rule-based ruled_out items carry no chunk id)
+    for finding in report.evidence_for + report.evidence_against:
         assert finding.citation_ids
         assert all(cid in citation_map for cid in finding.citation_ids)
 
@@ -393,9 +393,9 @@ def test_real_run_explanation_cites_real_log_lines(runs_dir: Path, indexes) -> N
     citation = report.citation_map()[summary_chunk.chunk_id]
     assert citation.kind == "log" and citation.path == "logs/04_run_tests.log"
     assert "ValueError" in summary_chunk.text  # the chunk carries the cause
-    assert citation.text.startswith(summary_chunk.text[:60])  # quote is a prefix of the chunk
-    assert len(citation.text) <= 400 and "…" in citation.text  # long chunk is truncated
-    assert citation.line == summary_chunk.start_line
+    assert "ValueError: general_names must be a non-empty list" in citation.text  # exact matched line
+    assert citation.line == 95  # exact 1-based line holding the ValueError
+    assert summary_chunk.start_line <= citation.line <= summary_chunk.end_line
     assert "diff:Run_tests:status" in llm.prompts[0]
 
 

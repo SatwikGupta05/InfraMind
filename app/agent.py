@@ -35,10 +35,10 @@ from typing import Any, Protocol, Sequence
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
-from app import differ, prompts, stages
+from app import differ, hypotheses, prompts, stages
 from app.chunker import Chunk
-from app.models import Citation, DiffItem, Finding, Report
-from app.parser import ParsedRun
+from app.models import Citation, ConfidenceLabel, DiffItem, Finding, Report
+from app.parser import ParsedRun, get_run_started_at
 from app.redact import redact_diff_items, redact_text
 from app.retrieve import HybridIndex
 
@@ -166,14 +166,37 @@ class EvidencePool:
     def citation_for(self, citation_id: str) -> Citation:  # pragma: no cover - guarded
         if citation_id in self.chunks:
             chunk = self.chunks[citation_id]
-            text = chunk.text if len(chunk.text) <= 400 else chunk.text[:380].rstrip() + " …"
+            raw_lines = chunk.text.splitlines()
+            # Match the actual evidence line (1-based within the file), not chunk.start_line.
+            chosen_offset = 0
+            clue_hits = [
+                i for i, line in enumerate(raw_lines) if CLUE_PATTERN.search(line)
+            ]
+            if clue_hits:
+                chosen_offset = clue_hits[-1]
+            else:
+                err_hits = [
+                    i
+                    for i, line in enumerate(raw_lines)
+                    if re.search(r"\b(ERROR|CRITICAL|FATAL)\b", line)
+                ]
+                if err_hits:
+                    chosen_offset = err_hits[-1]
+                else:
+                    warn_hits = [
+                        i for i, line in enumerate(raw_lines) if re.search(r"\bWARN(?:ING)?\b", line)
+                    ]
+                    if warn_hits:
+                        chosen_offset = warn_hits[-1]
+            matched_line_no = chunk.start_line + chosen_offset
+            matched_text = raw_lines[chosen_offset] if raw_lines else chunk.text
             return Citation(
                 id=citation_id,
                 kind="log",
                 stage=chunk.stage,
                 path=chunk.log_file,
-                line=chunk.start_line,
-                text=text,
+                line=matched_line_no,
+                text=matched_text,
             )
         item = self.diffs[citation_id]
         return Citation(
@@ -294,6 +317,44 @@ def _to_findings(findings: Sequence[AnswerFinding]) -> list[Finding]:
     return [Finding(claim=f.claim, citation_ids=list(f.citation_ids)) for f in findings]
 
 
+def derive_confidence_label(
+    *,
+    insufficient_evidence: bool,
+    cited_ids: Sequence[str],
+    pool: EvidencePool,
+) -> ConfidenceLabel:
+    """Map evidence strength to the documented rubric label (no free float).
+
+    - High: direct error mechanism named in the cited log text (or error field).
+    - Medium: correlated change (tool_version, config.*, memory, CPU) without direct log proof.
+    - Low / insufficient: timing overlap only, key logs missing, or abstained.
+    """
+    if insufficient_evidence:
+        return "Low / insufficient"
+    has_direct_log = any(
+        cid in pool.chunks and bool(CLUE_PATTERN.search(pool.chunks[cid].text))
+        for cid in cited_ids
+    )
+    has_direct_error_diff = any(
+        cid in pool.diffs
+        and pool.diffs[cid].field == "error"
+        and bool(CLUE_PATTERN.search(str(pool.diffs[cid].current or "")))
+        for cid in cited_ids
+    )
+    if has_direct_log or has_direct_error_diff:
+        return "High"
+    has_correlated_diff = any(
+        cid in pool.diffs
+        and pool.diffs[cid].severity != "info"
+        and pool.diffs[cid].field in ("tool_version", "metrics.mem_mb", "metrics.cpu_pct")
+        or (cid in pool.diffs and pool.diffs[cid].field.startswith(CLUE_DIFF_PREFIXES))
+        for cid in cited_ids
+    )
+    if has_correlated_diff:
+        return "Medium"
+    return "Low / insufficient"
+
+
 def _abstain_report(
     *,
     run: ParsedRun,
@@ -301,6 +362,7 @@ def _abstain_report(
     failure: stages.FirstFailure | None,
     missing_data: list[str],
     pool: EvidencePool | None = None,
+    diff_items: Sequence[DiffItem] = (),
     evidence_for: Sequence[Finding] = (),
     evidence_against: Sequence[Finding] = (),
     ruled_out: Sequence[Finding] = (),
@@ -314,12 +376,16 @@ def _abstain_report(
         citations = [pool.citation_for(cid) for cid in sorted(cited_ids) if cid in pool.allowed_ids]
     return Report(
         run_id=run.run_id,
+        run_started_at=get_run_started_at(run),
         baseline_run_id=baseline_run_id,
         failure_point=failure.stage if failure else None,
         failure_status=failure.status if failure else None,  # type: ignore[arg-type]
         suspected_cause=None,
         confidence=None,
+        confidence_label="Low / insufficient",
         insufficient_evidence=True,
+        diff_items=list(diff_items),
+        diff_checked=list(differ.DIFF_CHECKED_CATEGORIES),
         evidence_for=list(evidence_for),
         evidence_against=list(evidence_against),
         ruled_out=list(ruled_out),
@@ -354,12 +420,16 @@ def explain_failure(
     if failure is None:
         return Report(
             run_id=run.run_id,
+            run_started_at=get_run_started_at(run),
             baseline_run_id=baseline_run_id,
             failure_point=None,
             failure_status=None,
             suspected_cause=None,
             confidence=None,
+            confidence_label=None,
             insufficient_evidence=False,
+            diff_items=[],
+            diff_checked=list(differ.DIFF_CHECKED_CATEGORIES),
             missing_data=[],
             next_check="none: all stages succeeded",
             citations=[],
@@ -370,6 +440,15 @@ def explain_failure(
     if baseline is not None:
         diff_items = redact_diff_items(differ.diff_runs(run, baseline))
     diff_pairs = [(differ.diff_item_id(item), item) for item in diff_items]
+    rule_results = hypotheses.evaluate_rules(run, baseline, failure, diff_items)
+    rule_ruled_out = [
+        Finding(claim=r.format_line(), citation_ids=[])
+        for r in rule_results
+        if r.status == "not_fired"
+    ]
+    rule_not_checkable = [
+        r.format_line() for r in rule_results if r.status == "not_checkable"
+    ]
 
     chunks: list[Chunk] = []
     if retriever is not None:
@@ -378,6 +457,10 @@ def explain_failure(
         if query:
             hits = retriever.hybrid_search(query, k=k, embedder=embedder)
             chunks = [hit.chunk for hit in hits]
+        if not chunks:
+            # BM25Okapi returns <= 0 IDF when a run has only 1 chunk (e.g. short log);
+            # keep failing-stage chunks directly so single-chunk runs still cite logs.
+            chunks = [c for c in retriever.chunks if c.stage == failure.stage][:k]
 
     pool = EvidencePool(
         diffs=dict(diff_pairs),
@@ -395,7 +478,10 @@ def explain_failure(
             baseline_run_id=baseline_run_id,
             failure=failure,
             missing_data=missing_parts
+            + rule_not_checkable
             + [f"collect logs and a baseline for stage '{failure.stage}'"],
+            diff_items=diff_items,
+            ruled_out=rule_ruled_out,
             next_check=f"inspecting the logs of stage '{failure.stage}' directly",
         )
 
@@ -454,7 +540,11 @@ def explain_failure(
 
     evidence_for = _to_findings(answer.evidence_for)
     evidence_against = _to_findings(answer.evidence_against)
-    ruled_out = _to_findings(answer.ruled_out)
+    model_ruled_out = _to_findings(answer.ruled_out)
+    existing_claims = {f.claim.lower() for f in model_ruled_out}
+    ruled_out = list(model_ruled_out) + [
+        rf for rf in rule_ruled_out if rf.claim.lower() not in existing_claims
+    ]
 
     # Deterministic abstention gate: a cause must rest on cause-grade evidence.
     if abstention_gate and not answer.insufficient_evidence:
@@ -465,7 +555,7 @@ def explain_failure(
                 bundle.version,
                 sorted(cited),
             )
-            missing = list(answer.missing_data)
+            missing = list(answer.missing_data) + rule_not_checkable
             missing.append(
                 "the cited evidence does not explain the cause (no error signal in cited "
                 "log chunks and no clue-level diff), so no cause is asserted"
@@ -476,6 +566,7 @@ def explain_failure(
                 failure=failure,
                 missing_data=missing,
                 pool=pool,
+                diff_items=diff_items,
                 evidence_for=evidence_for,
                 evidence_against=evidence_against,
                 ruled_out=ruled_out,
@@ -490,15 +581,29 @@ def explain_failure(
     citations = [pool.citation_for(cid) for cid in cited_ids]
 
     missing_data = [redact_text(item) for item in answer.missing_data]
+    for item in rule_not_checkable:
+        if item not in missing_data:
+            missing_data.append(item)
+
+    confidence_label = derive_confidence_label(
+        insufficient_evidence=answer.insufficient_evidence,
+        cited_ids=list(_finding_citation_ids(answer.evidence_for)),
+        pool=pool,
+    )
+
     if answer.insufficient_evidence:
         return Report(
             run_id=run.run_id,
+            run_started_at=get_run_started_at(run),
             baseline_run_id=baseline_run_id,
             failure_point=failure.stage,
             failure_status=failure.status,  # type: ignore[arg-type]
             suspected_cause=None,
             confidence=None,
+            confidence_label="Low / insufficient",
             insufficient_evidence=True,
+            diff_items=diff_items,
+            diff_checked=list(differ.DIFF_CHECKED_CATEGORIES),
             evidence_for=evidence_for,
             evidence_against=evidence_against,
             ruled_out=ruled_out,
@@ -510,12 +615,16 @@ def explain_failure(
 
     return Report(
         run_id=run.run_id,
+        run_started_at=get_run_started_at(run),
         baseline_run_id=baseline_run_id,
         failure_point=failure.stage,
         failure_status=failure.status,  # type: ignore[arg-type]
         suspected_cause=redact_text(answer.suspected_cause) if answer.suspected_cause else None,
-        confidence=answer.confidence,
+        confidence=None,
+        confidence_label=confidence_label,
         insufficient_evidence=False,
+        diff_items=diff_items,
+        diff_checked=list(differ.DIFF_CHECKED_CATEGORIES),
         evidence_for=evidence_for,
         evidence_against=evidence_against,
         ruled_out=ruled_out,

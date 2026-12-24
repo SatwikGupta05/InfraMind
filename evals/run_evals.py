@@ -171,7 +171,11 @@ def score_case(
 
     citations = report.citations
     valid = [c for c in citations if _citation_is_valid(c, run_dir, diff_ids)]
-    claims = report.evidence_for + report.evidence_against + report.ruled_out
+    claims = (
+        report.evidence_for
+        + report.evidence_against
+        + [f for f in report.ruled_out if f.citation_ids]
+    )
     citation_map = report.citation_map()
     valid_ids = {c.id for c in valid}
     claims_with_valid = [

@@ -36,6 +36,15 @@ from app.stages import StageRow, build_stage_table, find_first_failure
 
 RUN_STAGE = "run"
 
+DIFF_CHECKED_CATEGORIES: tuple[str, ...] = (
+    "tool versions",
+    "config keys",
+    "env var names",
+    "resource limits",
+    "row counts",
+    "stage durations",
+)
+
 # Run config keys that identify a run rather than describe the pipeline.
 RUN_IDENTITY_KEYS = {
     "run_id",

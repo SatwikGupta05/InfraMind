@@ -160,9 +160,12 @@ export function VerdictHero() {
               </strong>
             </span>
           )}
-          {report && !isAbstain && report.confidence !== null && (
-            <span className="tabular-nums">
-              Confidence: <strong className="text-[var(--fg)]">{report.confidence.toFixed(2)}</strong>
+          {report && !isAbstain && (
+            <span>
+              Confidence:{' '}
+              <strong className="text-[var(--fg)]">
+                {report.confidence_label ?? 'Low / insufficient'}
+              </strong>
             </span>
           )}
           {detail.baseline_run_id && (

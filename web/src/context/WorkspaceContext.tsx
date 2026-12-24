@@ -211,14 +211,26 @@ function pickDefaultBaseline(
   defaultBaseline: string | undefined,
 ): string | null {
   const ids = new Set(runs.map((r) => r.run_id))
+  const current = runs.find((r) => r.run_id === runId)
+  if (current?.pipeline) {
+    const derived = `${current.pipeline}__good`
+    if (ids.has(derived) && derived !== runId) {
+      return derived
+    }
+  }
   if (runId.startsWith('real_') && ids.has('real_good_run') && runId !== 'real_good_run') {
     return 'real_good_run'
   }
   if (defaultBaseline && ids.has(defaultBaseline) && runId !== defaultBaseline) {
-    return defaultBaseline
+    const base = runs.find((r) => r.run_id === defaultBaseline)
+    if (!current?.pipeline || !base?.pipeline || base.pipeline === current.pipeline) {
+      return defaultBaseline
+    }
   }
-  const clean = runs.find((r) => r.failure_point === null && r.run_id !== runId)
-  return clean ? clean.run_id : null
+  const samePipeClean = runs.find(
+    (r) => r.failure_point === null && r.run_id !== runId && current?.pipeline && r.pipeline === current.pipeline,
+  )
+  return samePipeClean ? samePipeClean.run_id : null
 }
 
 function parseLineRange(

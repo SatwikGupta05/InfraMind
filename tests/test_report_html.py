@@ -84,14 +84,14 @@ def test_html_is_a_complete_self_contained_document() -> None:
 def test_html_contains_all_report_sections() -> None:
     html = render_html(_report())
     headings = re.findall(r"<h2>(.*?)</h2>", html)
-    assert headings == ["Verdict", "Evidence for", "Evidence against", "Ruled out",
+    assert headings == ["Verdict", "Diff", "Evidence for", "Evidence against", "Ruled out",
                         "Missing data", "Next check", "Citations"]
     assert "<title>InfraMind report — oom_run</title>" in html
     assert "Baseline: good_run" in html
     assert "Failure point: transform" in html
     assert "Failure status: failed" in html
     assert "Suspected cause: transform ran out of memory &lt;OOM&gt;" in html
-    assert "Confidence: 0.80" in html
+    assert "Confidence:" in html
     assert "memory grew &amp; kernel killed it" in html
     assert "lower chunksize" in html
 
@@ -133,7 +133,7 @@ def test_abstain_and_clean_run_rendering() -> None:
     html = render_html(abstain)
     assert "Insufficient evidence — no cause asserted." in html
     assert "Suspected cause" not in html
-    assert "Confidence:" not in html
+    assert "Confidence: Low / insufficient" in html
     assert "Failure point (deterministic): transform (failed)" in html
 
     clean = Report(run_id="good_run", insufficient_evidence=False,

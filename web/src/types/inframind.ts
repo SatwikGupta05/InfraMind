@@ -107,12 +107,16 @@ export interface Finding {
 
 export interface Report {
   run_id: string
+  run_started_at: string | null
   baseline_run_id: string | null
   failure_point: string | null
   failure_status: TerminalStatus | null
   suspected_cause: string | null
   confidence: number | null
+  confidence_label: 'High' | 'Medium' | 'Low / insufficient' | null
   insufficient_evidence: boolean
+  diff_items: DiffEntry[]
+  diff_checked: string[]
   evidence_for: Finding[]
   evidence_against: Finding[]
   ruled_out: Finding[]

@@ -119,6 +119,7 @@ def test_markdown_layout_is_fixed() -> None:
     assert headings == [
         "# InfraMind report — oom_run",
         "## Verdict",
+        "## Diff",
         "## Evidence for",
         "## Evidence against",
         "## Ruled out",
@@ -130,7 +131,7 @@ def test_markdown_layout_is_fixed() -> None:
     assert "- Failure point: transform" in text
     assert "- Failure status: failed" in text
     assert "- Suspected cause: transform ran out of memory" in text
-    assert "- Confidence: 0.80" in text
+    assert "- Confidence: High" in text
     # every claim shows its resolved citation with file:line and quoted text
     assert "logs/transform.log:1" in text
     assert '"ERROR MemoryError: out of memory"' in text
@@ -145,7 +146,7 @@ def test_markdown_abstain_report_has_no_cause() -> None:
     text = report_mod.render_markdown(rep)
     assert "Insufficient evidence" in text
     assert "Suspected cause" not in text
-    assert "Confidence:" not in text
+    assert "Confidence: Low / insufficient" in text
     assert "Failure point (deterministic): transform (failed)" in text
     assert "## Evidence for\n- (none)" in text
 
@@ -181,7 +182,7 @@ def test_text_and_json_renderings() -> None:
     plain = report_mod.render_text(rep)
     assert plain.splitlines()[0] == "InfraMind report - oom_run"
     assert "suspected cause: transform ran out of memory" in plain
-    assert "confidence: 0.80" in plain
+    assert "confidence: High" in plain
     parsed = json.loads(report_mod.render_json(rep))
     assert parsed["run_id"] == "oom_run" and parsed["failure_point"] == "transform"
     assert Report.model_validate(parsed) == rep
@@ -200,8 +201,8 @@ def test_cli_prints_cited_markdown_report(runs_dir: Path) -> None:
     assert code == 0
     assert "# InfraMind report — oom_run" in out
     assert "- Suspected cause: transform ran out of memory and was killed (exit 137)" in out
-    assert "- Confidence: 0.86" in out
-    assert "logs/transform.log:1" in out
+    assert "- Confidence: High" in out
+    assert "logs/transform.log:5" in out
     assert "diff @ transform: metrics.mem_mb: 2150.6 -> 8012.4" in out
     assert "error:" not in err
     assert llm is not None and len(llm.prompts) == 1
@@ -266,7 +267,7 @@ def test_cli_missing_default_baseline_continues_without_diff(
     })
     code, out, err, llm = _run_cli(only, ["--run", "oom_run", "--no-dense"], [answer])
     assert code == 0
-    assert "default baseline 'good_run' not found" in err
+    assert "derived baseline 'orders_etl__good' not found" in err
     assert "(none baseline diff" not in out
     assert "- Baseline: (none)" in out
     assert "diff:" not in llm.prompts[0]
@@ -317,7 +318,7 @@ def test_cli_real_run_end_to_end(runs_dir: Path) -> None:
     assert code == 0, err
     assert "# InfraMind report — real_fail_run" in out
     assert "- Failure point: Run tests" in out
-    assert "logs/04_run_tests.log:81" in out
+    assert "logs/04_run_tests.log:95" in out
 
 
 def test_cli_k_limits_retrieved_chunks(runs_dir: Path) -> None:

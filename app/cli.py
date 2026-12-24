@@ -28,7 +28,7 @@ from app import report as report_mod
 from app.agent import ExplanationError, GeminiLLM, explain_failure
 from app.chunker import chunk_run
 from app.config import get_settings
-from app.parser import load_run
+from app.parser import load_run, resolve_baseline_id
 from app.retrieve import HybridIndex
 
 
@@ -82,20 +82,23 @@ def main(
         print(f"error: {exc}", file=stderr)
         return 2
 
-    baseline_id = args.baseline or settings.baseline_run
+    baseline_id, baseline_path = resolve_baseline_id(
+        run,
+        runs_dir,
+        explicit=args.baseline,
+        fallback=settings.baseline_run,
+    )
     baseline = None
-    if baseline_id:
-        try:
-            baseline = load_run(runs_dir / baseline_id)
-        except FileNotFoundError as exc:
-            if args.baseline:  # explicitly requested baseline must exist
-                print(f"error: {exc}", file=stderr)
-                return 2
-            print(
-                f"note: default baseline '{baseline_id}' not found; continuing without a diff",
-                file=stderr,
-            )
-            baseline = None
+    if args.baseline and baseline_path is None:
+        print(f"error: baseline run bundle not found: {runs_dir / args.baseline}", file=stderr)
+        return 2
+    if baseline_path is not None:
+        baseline = load_run(baseline_path)
+    elif baseline_id:
+        print(
+            f"note: derived baseline '{baseline_id}' not found; continuing without a diff",
+            file=stderr,
+        )
 
     if baseline is not None and baseline.bundle.pipeline != run.bundle.pipeline:
         print(

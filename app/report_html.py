@@ -131,6 +131,8 @@ def render_html(report: Report) -> str:
 
     generated = report.generated_at.isoformat() if report.generated_at else "(unknown)"
     meta = (
+        f'<p class="meta">Run ID: {_esc(report.run_id)}</p>'
+        f'<p class="meta">Run started: {_esc(report.run_started_at or "(unknown)")}</p>'
         f'<p class="meta">Baseline: {_esc(report.baseline_run_id or "(none)")}</p>'
         f'<p class="meta">Failure point: {_esc(report.failure_point or "(none)")}</p>'
         f'<p class="meta">Failure status: {_esc(report.failure_status or "(none)")}</p>'
@@ -146,20 +148,36 @@ def render_html(report: Report) -> str:
         verdict = (
             '<div class="card"><p class="verdict-abstain">'
             f"{_esc(_VERDICT_ABSTAIN)}</p>"
+            '<p class="meta">Confidence: Low / insufficient</p>'
             f'<p class="meta">Failure point (deterministic): {_esc(report.failure_point)} '
             f"({_esc(report.failure_status)})</p></div>"
         )
     else:
-        confidence = "n/a" if report.confidence is None else f"{report.confidence:.2f}"
+        conf_label = report.confidence_label or "Low / insufficient"
         verdict = (
             '<div class="card">'
             f'<p class="verdict-cause">Suspected cause: {_esc(report.suspected_cause)}</p>'
-            f'<p class="meta">Confidence: {_esc(confidence)}</p>'
+            f'<p class="meta">Confidence: {_esc(conf_label)}</p>'
             f'<p class="meta">Failure point: {_esc(report.failure_point)} '
             f"({_esc(report.failure_status)})</p></div>"
         )
 
+    if report.diff_items:
+        diff_rows = "".join(
+            f"<li><code>{_esc(d.stage)} · {_esc(d.field)}</code>: "
+            f"{_esc(repr(d.baseline))} &rarr; {_esc(repr(d.current))} "
+            f'<span class="badge badge-{_esc(d.severity)}">{_esc(d.severity)}</span></li>'
+            for d in report.diff_items
+        )
+        diff_html = f"<ul>{diff_rows}</ul>"
+    else:
+        checked = ", ".join(report.diff_checked) if report.diff_checked else (
+            "tool versions, config keys, env var names, resource limits, row counts, stage durations"
+        )
+        diff_html = f'<p class="muted">no differences found (checked: {_esc(checked)})</p>'
+
     sections = [
+        f"<section><h2>Diff</h2>{diff_html}</section>",
         _findings_section("Evidence for", report.evidence_for, citations, anchors),
         _findings_section("Evidence against", report.evidence_against, citations, anchors),
         _findings_section("Ruled out", report.ruled_out, citations, anchors),

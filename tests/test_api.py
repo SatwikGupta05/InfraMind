@@ -217,7 +217,7 @@ def test_analyze_returns_grounded_report_and_abstain(tmp_path: Path) -> None:
     body = resp.json()
     assert body["report"]["failure_point"] == "transform"
     assert body["report"]["insufficient_evidence"] is False
-    assert body["report"]["confidence"] == pytest.approx(0.95)
+    assert body["report"]["confidence_label"] == "Medium"
     assert body["mode"] == "bm25_only"
 
     # Abstention gate forces insufficient_evidence when cited diff is non-cause
@@ -428,3 +428,86 @@ def test_delete_upload_only_deletes_uploaded_runs(tmp_path: Path) -> None:
     assert deleted.status_code == 200
     assert deleted.json()["deleted"] == "temp_upload"
     assert not (tmp_path / "_uploads" / "temp_upload").exists()
+
+
+def test_upload_nested_run_json_is_found_and_strictly_validated(tmp_path: Path) -> None:
+    bundle = {
+        "run_id": "deep_nested_run",
+        "pipeline": "nested-pipe",
+        "stages": [
+            {"name": "build", "deps": [], "status": "success"},
+            {"name": "test", "deps": ["build"], "status": "failed", "error": "assertion failed"},
+        ],
+    }
+    zip_bytes = _make_zip_bytes(
+        {
+            "export/2026/deep_nested_run/run.json": json.dumps(bundle).encode("utf-8"),
+            "export/2026/deep_nested_run/logs/test.log": b"2026-12-20T10:00:00Z ERROR assertion failed\n",
+        }
+    )
+    client = TestClient(create_app(runs_dir=tmp_path))
+    resp = client.post(
+        "/api/uploads",
+        files=[("files", ("nested.zip", zip_bytes, "application/zip"))],
+    )
+    assert resp.status_code == 201
+    created = resp.json()["run"]
+    assert created["run_id"] == "deep_nested_run"
+    assert created["failure_point"] == "test"
+
+
+def test_upload_raw_logs_zip_without_run_json_synthesizes_bundle(tmp_path: Path) -> None:
+    zip_bytes = _make_zip_bytes(
+        {
+            "my_logs/01_setup.log": b"2026-12-20T10:00:00Z INFO setup complete\n",
+            "my_logs/02_train.log": (
+                b"2026-12-20T10:01:00Z INFO starting training\n"
+                b"2026-12-20T10:01:05Z ERROR MemoryError: out of memory (exit code 137)\n"
+            ),
+            "my_logs/03_deploy.log": b"2026-12-20T10:02:00Z INFO waiting\n",
+            "__MACOSX/._01_setup.log": b"junk",
+        }
+    )
+    client = TestClient(create_app(runs_dir=tmp_path))
+    resp = client.post(
+        "/api/uploads",
+        files=[("files", ("ci_logs.zip", zip_bytes, "application/zip"))],
+    )
+    assert resp.status_code == 201
+    created = resp.json()["run"]
+    assert created["source"] == "upload"
+    assert created["stage_count"] == 3
+    assert created["failure_point"] == "02_train"
+    assert created["failure_status"] == "failed"
+
+    detail = client.get(f"/api/runs/{created['run_id']}").json()
+    assert detail["stages"][0]["status"] == "success"
+    assert detail["stages"][1]["status"] == "failed"
+    assert detail["stages"][2]["effective_status"] == "skipped"
+
+
+def test_upload_raw_logs_with_no_errors_marks_clean(tmp_path: Path) -> None:
+    zip_bytes = _make_zip_bytes(
+        {
+            "clean.log": b"2026-12-20T10:00:00Z INFO all checks passed\n",
+        }
+    )
+    client = TestClient(create_app(runs_dir=tmp_path))
+    resp = client.post(
+        "/api/uploads",
+        files=[("files", ("clean_logs.zip", zip_bytes, "application/zip"))],
+    )
+    assert resp.status_code == 201
+    created = resp.json()["run"]
+    assert created["failure_point"] is None
+
+
+def test_upload_zip_with_neither_run_json_nor_logs_returns_400(tmp_path: Path) -> None:
+    zip_bytes = _make_zip_bytes({"README.md": b"nothing useful here\n"})
+    client = TestClient(create_app(runs_dir=tmp_path))
+    resp = client.post(
+        "/api/uploads",
+        files=[("files", ("empty.zip", zip_bytes, "application/zip"))],
+    )
+    assert resp.status_code == 400
+    assert "run.json" in resp.json()["detail"].lower()

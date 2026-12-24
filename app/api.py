@@ -29,7 +29,7 @@ from app.chunker import chunk_run
 from app.config import PROJECT_ROOT, get_settings
 from app.embed import make_embedder
 from app.models import DiffItem, Report, RunBundle
-from app.parser import ParsedRun, load_run
+from app.parser import ParsedRun, load_run, resolve_baseline_id
 from app.redact import redact_config, redact_diff_items, redact_text
 from app.retrieve import HybridIndex
 
@@ -38,6 +38,13 @@ MAX_UPLOAD_BYTES = 25 * 1024 * 1024  # 25 MB
 _INTERNAL_PREFIX = "_"
 _SAFE_ID_RE = re.compile(r"^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$")
 _SANITIZE_RE = re.compile(r"[^a-zA-Z0-9._-]+")
+_LOG_SUFFIXES = (".log", ".txt")
+_FAILURE_LINE_RE = re.compile(
+    r"(?:\bERROR\b|\bFATAL\b|\bCRITICAL\b|traceback \(most recent call last\)|"
+    r"\b(?:MemoryError|TimeoutError|PermissionError|ValueError|TypeError|RuntimeError|Exception)\b|"
+    r"\bkilled\b|exit (?:code|status) [1-9]\d*)",
+    re.IGNORECASE,
+)
 
 
 class AnalyzeRequest(BaseModel):
@@ -200,20 +207,104 @@ def _safe_extract_zip(zip_path: Path, dest_dir: Path) -> None:
                 shutil.copyfileobj(src, out)
 
 
-def _locate_bundle_root(staging_dir: Path) -> Path:
+def _is_ignored_entry(path: Path, root: Path) -> bool:
+    rel_parts = path.relative_to(root).parts
+    return any(part == "__MACOSX" or part.startswith(".") for part in rel_parts)
+
+
+def _locate_bundle_root(staging_dir: Path) -> Path | None:
     if (staging_dir / "run.json").is_file():
         return staging_dir
-    children = [p for p in staging_dir.iterdir() if p.is_dir()]
-    if len(children) == 1 and (children[0] / "run.json").is_file():
-        return children[0]
-    raise HTTPException(
-        status_code=400,
-        detail="Bundle must contain run.json at the root (or inside a single top-level folder).",
+    matches = [
+        p
+        for p in staging_dir.rglob("run.json")
+        if p.is_file() and not _is_ignored_entry(p, staging_dir)
+    ]
+    if not matches:
+        return None
+    matches.sort(key=lambda p: (len(p.relative_to(staging_dir).parts), p.as_posix()))
+    return matches[0].parent
+
+
+def _synthesize_bundle_from_logs(staging_dir: Path, run_id_hint: str) -> Path:
+    log_files = sorted(
+        (
+            p
+            for p in staging_dir.rglob("*")
+            if p.is_file()
+            and not _is_ignored_entry(p, staging_dir)
+            and p.suffix.lower() in _LOG_SUFFIXES
+        ),
+        key=lambda p: p.relative_to(staging_dir).as_posix().lower(),
     )
+    if not log_files:
+        raise HTTPException(
+            status_code=400,
+            detail="Bundle must contain run.json or at least one .log / .txt file.",
+        )
+
+    logs_dir = staging_dir / "logs"
+    logs_dir.mkdir(exist_ok=True)
+    stages_list: list[dict[str, Any]] = []
+    used_names: set[str] = set()
+    failure_seen = False
+
+    for idx, src in enumerate(log_files):
+        raw_stem = _SANITIZE_RE.sub("_", src.stem).strip("._-") or f"stage_{idx + 1}"
+        stage_name = raw_stem
+        suffix = 2
+        while stage_name in used_names:
+            stage_name = f"{raw_stem}_{suffix}"
+            suffix += 1
+        used_names.add(stage_name)
+
+        dest = logs_dir / f"{stage_name}.log"
+        if src.resolve() != dest.resolve():
+            shutil.copyfile(src, dest)
+
+        content = dest.read_text(encoding="utf-8", errors="replace")
+        error_line: str | None = None
+        if not failure_seen:
+            for line in content.splitlines():
+                if _FAILURE_LINE_RE.search(line):
+                    error_line = redact_text(line.strip())[:240]
+
+        if failure_seen:
+            status = "skipped"
+        elif error_line is not None:
+            status = "failed"
+            failure_seen = True
+        else:
+            status = "success"
+
+        deps = [stages_list[-1]["name"]] if stages_list else []
+        stages_list.append(
+            {
+                "name": stage_name,
+                "deps": deps,
+                "status": status,
+                "error": error_line,
+                "log_file": f"logs/{stage_name}.log",
+                "config": {},
+            }
+        )
+
+    bundle = {
+        "run_id": run_id_hint or "uploaded_logs",
+        "pipeline": "uploaded-logs",
+        "config": {"inferred_from_logs": True},
+        "stages": stages_list,
+    }
+    (staging_dir / "run.json").write_text(json.dumps(bundle, indent=2), encoding="utf-8")
+    return staging_dir
 
 
-def _validate_and_save_bundle(staging_dir: Path, base_dir: Path) -> dict[str, Any]:
+def _validate_and_save_bundle(
+    staging_dir: Path, base_dir: Path, run_id_hint: str = "uploaded_logs"
+) -> dict[str, Any]:
     bundle_root = _locate_bundle_root(staging_dir)
+    if bundle_root is None:
+        bundle_root = _synthesize_bundle_from_logs(staging_dir, run_id_hint)
     run_json_path = bundle_root / "run.json"
     try:
         raw_bundle = json.loads(run_json_path.read_text(encoding="utf-8"))
@@ -373,6 +464,14 @@ def create_app(
         if req.baseline_id:
             base_path, _ = _resolve_run_dir(base_dir, req.baseline_id)
             baseline_parsed = load_run(base_path)
+        else:
+            derived_id, derived_path = resolve_baseline_id(
+                parsed, base_dir, fallback=get_settings().baseline_run
+            )
+            if derived_path is not None:
+                baseline_parsed = load_run(derived_path)
+            elif derived_id is not None:
+                baseline_parsed = None
 
         settings = get_settings()
         embedder = None
@@ -454,7 +553,8 @@ def create_app(
                     _safe_extract_zip(zip_path, extract_dir)
                 except zipfile.BadZipFile as exc:
                     raise HTTPException(status_code=400, detail="Invalid zip archive.") from exc
-                summary = _validate_and_save_bundle(extract_dir, base_dir)
+                zip_stem = Path(files[0].filename or "uploaded_logs").stem
+                summary = _validate_and_save_bundle(extract_dir, base_dir, run_id_hint=zip_stem)
                 return {"run": summary}
 
             for upload in files:
