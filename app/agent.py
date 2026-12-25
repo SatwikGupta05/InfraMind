@@ -411,6 +411,7 @@ def _abstain_report(
         run_started_at=get_run_started_at(run),
         baseline_run_id=baseline_run_id,
         baseline_checked=_baseline_checked(run, baseline_run_id),
+        explanation_source="deterministic" if pool is None else "llm",
         failure_point=failure.stage if failure else None,
         failure_status=failure.status if failure else None,  # type: ignore[arg-type]
         suspected_cause=None,
@@ -491,6 +492,7 @@ def explain_failure(
             baseline_run_id=None if is_self else baseline_run_id,
             baseline_checked=[] if is_self else _baseline_checked(run, baseline_run_id),
             is_baseline_run=is_self,
+            explanation_source="deterministic",
             failure_point=None,
             failure_status=None,
             suspected_cause=(

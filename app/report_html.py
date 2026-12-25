@@ -142,6 +142,11 @@ def render_html(report: Report) -> str:
             )
         )
     )
+    source_text = (
+        "deterministic (no LLM called)"
+        if report.explanation_source == "deterministic"
+        else "llm (explains evidence within deterministic rules and gate)"
+    )
     generated = report.generated_at.isoformat() if report.generated_at else "(unknown)"
     meta = (
         f'<p class="meta">Run ID: {_esc(report.run_id)}</p>'
@@ -149,6 +154,7 @@ def render_html(report: Report) -> str:
         f'<p class="meta">Baseline: {_esc(baseline_text)}</p>'
         f'<p class="meta">Failure point: {_esc(report.failure_point or "(none)")}</p>'
         f'<p class="meta">Failure status: {_esc(report.failure_status or "(none)")}</p>'
+        f'<p class="meta">Explanation source: {_esc(source_text)}</p>'
         f'<p class="meta">Generated: {_esc(generated)}</p>'
     )
 

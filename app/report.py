@@ -86,6 +86,12 @@ def _baseline_text(report: Report) -> str:
     return "no baseline found"
 
 
+def _source_text(report: Report) -> str:
+    if report.explanation_source == "deterministic":
+        return "deterministic (no LLM called)"
+    return "llm (explains evidence within deterministic rules and gate)"
+
+
 def render_markdown(report: Report) -> str:
     """Render the fixed markdown report."""
     citations = report.citation_map()
@@ -95,6 +101,7 @@ def render_markdown(report: Report) -> str:
     lines.append(f"- Baseline: {_baseline_text(report)}")
     lines.append(f"- Failure point: {report.failure_point or '(none)'}")
     lines.append(f"- Failure status: {report.failure_status or '(none)'}")
+    lines.append(f"- Explanation source: {_source_text(report)}")
     lines.append(
         f"- Generated: {report.generated_at.isoformat() if report.generated_at else '(unknown)'}"
     )
@@ -178,6 +185,7 @@ def render_text(report: Report) -> str:
     lines.append(f"baseline: {_baseline_text(report)}")
     lines.append(f"failure point: {report.failure_point or '(none)'}")
     lines.append(f"failure status: {report.failure_status or '(none)'}")
+    lines.append(f"explanation source: {_source_text(report)}")
     lines.append(
         f"generated: {report.generated_at.isoformat() if report.generated_at else '(unknown)'}"
     )
