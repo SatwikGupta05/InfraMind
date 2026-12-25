@@ -47,10 +47,18 @@ LOGGER = logging.getLogger("inframind.agent")
 CLUE_DIFF_FIELDS = ("tool_version", "duration_s", "metrics.mem_mb", "metrics.cpu_pct")
 CLUE_DIFF_PREFIXES = ("config.",)
 CLUE_PATTERN = re.compile(
-    r"(memoryerror|out of memory|oom|exit code 137|killed|waiting for lock|lock wait|"
-    r"lock on table|\b401\b|unauthorized|password authentication|mismatch|"
-    r"missing columns|valueerror|typeerror|traceback \(most recent call last\)|"
-    r"timeout|timed out|permission denied|connection refused)",
+    r"(memoryerror|out of memory|\boom\b|exit code 137|killed|"
+    r"waiting (?:for|on) lock|lock wait|could not acquire lock|blocked by run \d+|"
+    r"queued behind|lock on table|\b401\b|unauthorized|password authentication|mismatch|"
+    r"missing columns|column missing|schema check failed|schema drift|renamed to|"
+    r"valueerror|typeerror|traceback \(most recent call last\)|"
+    r"timeout|timed out|permission denied|connection refused|"
+    r"connection reset(?: by peer)?|attempt \d+ of \d+|transient)",
+    re.IGNORECASE,
+)
+_STALL_LOCK_RE = re.compile(
+    r"(waiting (?:for|on) lock|lock wait|could not acquire lock|blocked by run \d+|"
+    r"queued behind|lock on table|deadlock)",
     re.IGNORECASE,
 )
 # diff fields that describe the failure but never explain a cause
@@ -322,10 +330,14 @@ def derive_confidence_label(
     insufficient_evidence: bool,
     cited_ids: Sequence[str],
     pool: EvidencePool,
+    failure_status: str | None = None,
+    diff_items: Sequence[DiffItem] = (),
 ) -> ConfidenceLabel:
     """Map evidence strength to the documented rubric label (no free float).
 
     - High: direct error mechanism named in the cited log text (or error field).
+      For stall/lock claims, a baseline duration outlier (>= 2x) is required to
+      corroborate High; if duration is normal or unavailable, cap at Medium.
     - Medium: correlated change (tool_version, config.*, memory, CPU) without direct log proof.
     - Low / insufficient: timing overlap only, key logs missing, or abstained.
     """
@@ -341,7 +353,17 @@ def derive_confidence_label(
         and bool(CLUE_PATTERN.search(str(pool.diffs[cid].current or "")))
         for cid in cited_ids
     )
+    is_stall_claim = failure_status == "stalled" or any(
+        cid in pool.chunks and bool(_STALL_LOCK_RE.search(pool.chunks[cid].text))
+        for cid in cited_ids
+    )
     if has_direct_log or has_direct_error_diff:
+        if is_stall_claim:
+            has_duration_outlier = any(
+                d.field == "duration_s" and d.severity in ("warning", "critical")
+                for d in diff_items
+            )
+            return "High" if has_duration_outlier else "Medium"
         return "High"
     has_correlated_diff = any(
         cid in pool.diffs
@@ -429,22 +451,63 @@ def explain_failure(
     baseline_run_id = baseline.run_id if baseline is not None else None
 
     if failure is None:
+        is_self = bool(run.bundle.pipeline and run.run_id == f"{run.bundle.pipeline}__good")
+        diff_items = (
+            redact_diff_items(differ.diff_runs(run, baseline))
+            if (baseline is not None and not is_self)
+            else []
+        )
+        slowdowns = [
+            d for d in diff_items if d.field == "duration_s" and d.severity in ("warning", "critical")
+        ]
+        evidence_for = [
+            Finding(
+                claim=(
+                    f"Stage '{d.stage}' duration jumped from {d.baseline}s to {d.current}s "
+                    f"({d.note or 'significant slowdown'})."
+                ),
+                citation_ids=[differ.diff_item_id(d)],
+            )
+            for d in slowdowns
+        ]
+        citations = [
+            Citation(
+                id=differ.diff_item_id(d),
+                kind="diff",
+                stage=d.stage,
+                text=f"{d.field}: {d.baseline!r} -> {d.current!r} ({d.severity})",
+            )
+            for d in slowdowns
+        ]
+        next_check = (
+            f"profile stage '{slowdowns[0].stage}' to investigate why duration rose from "
+            f"{slowdowns[0].baseline}s to {slowdowns[0].current}s"
+            if slowdowns
+            else "none: all stages succeeded"
+        )
         return Report(
             run_id=run.run_id,
             run_started_at=get_run_started_at(run),
-            baseline_run_id=baseline_run_id,
-            baseline_checked=_baseline_checked(run, baseline_run_id),
+            baseline_run_id=None if is_self else baseline_run_id,
+            baseline_checked=[] if is_self else _baseline_checked(run, baseline_run_id),
+            is_baseline_run=is_self,
             failure_point=None,
             failure_status=None,
-            suspected_cause=None,
+            suspected_cause=(
+                f"Performance regression: stage '{slowdowns[0].stage}' slowed from "
+                f"{slowdowns[0].baseline}s to {slowdowns[0].current}s."
+                if slowdowns
+                else None
+            ),
             confidence=None,
-            confidence_label=None,
+            confidence_label="Medium" if slowdowns else None,
             insufficient_evidence=False,
-            diff_items=[],
+            diff_items=diff_items,
             diff_checked=list(differ.DIFF_CHECKED_CATEGORIES),
+            evidence_for=evidence_for,
             missing_data=[],
-            next_check="none: all stages succeeded",
-            citations=[],
+            next_check=next_check,
+            citations=citations,
             generated_at=datetime.now(timezone.utc),
         )
 
@@ -473,6 +536,14 @@ def explain_failure(
             # BM25Okapi returns <= 0 IDF when a run has only 1 chunk (e.g. short log);
             # keep failing-stage chunks directly so single-chunk runs still cite logs.
             chunks = [c for c in retriever.chunks if c.stage == failure.stage][:k]
+        # Always include upstream ancestor chunks that carry a concrete clue (e.g. WARN renamed column).
+        seen_ids = {c.chunk_id for c in chunks}
+        for c in retriever.chunks:
+            if c.stage == failure.stage or c.chunk_id in seen_ids:
+                continue
+            if CLUE_PATTERN.search(c.text):
+                chunks.append(c)
+                seen_ids.add(c.chunk_id)
 
     pool = EvidencePool(
         diffs=dict(diff_pairs),
@@ -601,6 +672,8 @@ def explain_failure(
         insufficient_evidence=answer.insufficient_evidence,
         cited_ids=list(_finding_citation_ids(answer.evidence_for)),
         pool=pool,
+        failure_status=failure.status,
+        diff_items=diff_items,
     )
 
     if answer.insufficient_evidence:

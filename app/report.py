@@ -77,6 +77,8 @@ def _confidence_text(report: Report) -> str:
 
 
 def _baseline_text(report: Report) -> str:
+    if report.is_baseline_run:
+        return "this run is the baseline; no failure detected."
     if report.baseline_run_id:
         return report.baseline_run_id
     if report.baseline_checked:
@@ -99,7 +101,10 @@ def render_markdown(report: Report) -> str:
     lines.append("")
 
     lines.append("## Verdict")
-    if report.failure_point is None:
+    if report.failure_point is None and report.suspected_cause:
+        lines.append(f"- Suspected cause: {report.suspected_cause}")
+        lines.append(f"- Confidence: {_confidence_text(report)}")
+    elif report.failure_point is None:
         lines.append("- No failing or stalled stage was detected in this run.")
     elif report.insufficient_evidence:
         lines.append(f"- {VERDICT_ABSTAIN}")
@@ -112,7 +117,9 @@ def render_markdown(report: Report) -> str:
     lines.append("")
 
     lines.append("## Diff")
-    if not report.baseline_run_id:
+    if report.is_baseline_run:
+        lines.append("- this run is the baseline (not compared against itself)")
+    elif not report.baseline_run_id:
         lines.append(f"- {_baseline_text(report)}")
     elif report.diff_items:
         for item in report.diff_items:

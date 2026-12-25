@@ -299,3 +299,174 @@ def test_existing_fault_bundles_have_exact_citations_and_ruled_out(runs_dir: Pat
         assert len(rules) == 5
         checked += 1
     assert checked == 6
+
+
+def test_slow_run_surfaces_duration_bottleneck_diff(tmp_path: Path) -> None:
+    for run_id, dur in (("linear__good", 60), ("linear__slow", 900)):
+        d = tmp_path / run_id
+        d.mkdir()
+        (d / "run.json").write_text(
+            json.dumps(
+                {
+                    "run_id": run_id,
+                    "pipeline": "linear",
+                    "started": "2026-12-20 14:00:00",
+                    "stages": [{"name": "transform", "deps": [], "status": "success", "duration_s": dur}],
+                }
+            ),
+            encoding="utf-8",
+        )
+    run = parser.load_run(tmp_path / "linear__slow")
+    base = parser.load_run(tmp_path / "linear__good")
+    rep = agent.explain_failure(run, base, llm=_DirectStubLLM({}))
+    md = report_mod.render_markdown(rep)
+    assert rep.suspected_cause is not None and "900" in rep.suspected_cause
+    assert rep.confidence_label == "Medium"
+    assert "duration_s" in md
+    assert "60.0 -> 900.0" in md or "60 -> 900" in md
+    assert "no differences found" not in md
+
+
+def test_self_baseline_good_run_header_is_clear(tmp_path: Path) -> None:
+    d = tmp_path / "linear__good"
+    d.mkdir()
+    (d / "run.json").write_text(
+        json.dumps(
+            {
+                "run_id": "linear__good",
+                "pipeline": "linear",
+                "started": "2026-12-20 14:00:00",
+                "stages": [{"name": "ingest", "deps": [], "status": "success", "duration_s": 40}],
+            }
+        ),
+        encoding="utf-8",
+    )
+    run = parser.load_run(d)
+    rep = agent.explain_failure(run, None, llm=_DirectStubLLM({}))
+    md = report_mod.render_markdown(rep)
+    assert rep.is_baseline_run is True
+    assert "this run is the baseline; no failure detected." in md
+    assert "no baseline found" not in md
+
+
+def test_schema_drift_upstream_ancestor_and_flaky_rules_fire(tmp_path: Path) -> None:
+    # schema_drift with upstream rename warning in ingest.log
+    sd = tmp_path / "linear__schema_drift"
+    (sd / "logs").mkdir(parents=True)
+    (sd / "run.json").write_text(
+        json.dumps(
+            {
+                "run_id": "linear__schema_drift",
+                "pipeline": "linear",
+                "stages": [
+                    {"name": "ingest", "deps": [], "status": "success"},
+                    {
+                        "name": "validate",
+                        "deps": ["ingest"],
+                        "status": "failed",
+                        "error": "schema check failed: expected 'amount' (float), column missing",
+                    },
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+    (sd / "logs" / "ingest.log").write_text(
+        "2026-12-20 14:00:00 WARN column 'amount' renamed to 'amt'\n", encoding="utf-8"
+    )
+    (sd / "logs" / "validate.log").write_text(
+        "2026-12-20 14:02:04 ERROR schema check failed: expected 'amount' (float), column missing\n",
+        encoding="utf-8",
+    )
+    sd_run = parser.load_run(sd)
+    sd_fail = stages.find_first_failure(stages.build_stage_table(sd_run), sd_run)
+    assert sd_fail is not None
+    sd_rules = {r.name: r for r in hypotheses.evaluate_rules(sd_run, None, sd_fail, [])}
+    assert sd_rules["Schema drift"].status == "fired"
+    assert "ingest" in sd_rules["Schema drift"].reason
+    assert "renamed to 'amt'" in sd_rules["Schema drift"].reason
+    assert agent.CLUE_PATTERN.search("WARN column 'amount' renamed to 'amt'")
+    assert agent.CLUE_PATTERN.search("ERROR connection reset by peer, attempt 3 of 3")
+
+
+@pytest.mark.parametrize(
+    "log_line",
+    [
+        "2026-12-20 14:01:44 WARN could not acquire lock on orders",
+        "2026-12-20 14:01:44 WARN blocked by run 14",
+        "2026-12-20 14:01:44 WARN queued behind previous run",
+    ],
+)
+def test_paraphrased_stall_logs_match_rule_and_clue_pattern(tmp_path: Path, log_line: str) -> None:
+    d = tmp_path / "stall__para"
+    (d / "logs").mkdir(parents=True)
+    (d / "run.json").write_text(
+        json.dumps(
+            {
+                "run_id": "stall__para",
+                "pipeline": "stall",
+                "stages": [{"name": "load", "deps": [], "status": "stalled", "duration_s": 60}],
+            }
+        ),
+        encoding="utf-8",
+    )
+    (d / "logs" / "load.log").write_text(log_line + "\n", encoding="utf-8")
+    parsed = parser.load_run(d)
+    fail = stages.find_first_failure(stages.build_stage_table(parsed), parsed)
+    assert fail is not None
+    rules = {r.name: r for r in hypotheses.evaluate_rules(parsed, None, fail, [])}
+    assert rules["Stall"].status == "fired"
+    assert agent.CLUE_PATTERN.search(log_line)
+
+
+def test_stall_confidence_requires_duration_outlier_for_high(tmp_path: Path) -> None:
+    def _mk_stall(run_id: str, dur: float) -> parser.ParsedRun:
+        d = tmp_path / run_id
+        (d / "logs").mkdir(parents=True, exist_ok=True)
+        (d / "run.json").write_text(
+            json.dumps(
+                {
+                    "run_id": run_id,
+                    "pipeline": "p",
+                    "stages": [{"name": "load", "deps": [], "status": "stalled", "duration_s": dur}],
+                }
+            ),
+            encoding="utf-8",
+        )
+        (d / "logs" / "load.log").write_text(
+            "2026-12-20 14:01:44 WARN waiting on lock held by previous run\n",
+            encoding="utf-8",
+        )
+        return parser.load_run(d)
+
+    # Normal duration (60s vs 60s baseline) -> capped at Medium
+    normal = _mk_stall("p__stall_normal", 60)
+    chunks_n = chunker.chunk_run(normal)
+    pool_n = agent.EvidencePool(diffs={}, chunks={chunks_n[0].chunk_id: chunks_n[0]})
+    assert (
+        agent.derive_confidence_label(
+            insufficient_evidence=False,
+            cited_ids=[chunks_n[0].chunk_id],
+            pool=pool_n,
+            failure_status="stalled",
+            diff_items=[],
+        )
+        == "Medium"
+    )
+
+    # Duration outlier (warning/critical >= 2x baseline) -> High
+    from app.models import DiffItem
+
+    outlier_diff = DiffItem(
+        stage="load", field="duration_s", baseline=60.0, current=900.0, severity="warning"
+    )
+    assert (
+        agent.derive_confidence_label(
+            insufficient_evidence=False,
+            cited_ids=[chunks_n[0].chunk_id],
+            pool=pool_n,
+            failure_status="stalled",
+            diff_items=[outlier_diff],
+        )
+        == "High"
+    )

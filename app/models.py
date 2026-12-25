@@ -38,6 +38,13 @@ class Stage(BaseModel):
     error: str | None = None
     config: dict[str, Any] = Field(default_factory=dict)
 
+    @field_validator("status", mode="before")
+    @classmethod
+    def _normalize_status(cls, value: Any) -> Any:
+        if isinstance(value, str) and value.strip().lower() == "not_run":
+            return "skipped"
+        return value
+
 
 class RunBundle(BaseModel):
     """Contents of ``run.json`` for a single run."""
@@ -134,6 +141,7 @@ class Report(BaseModel):
     run_started_at: str | None = None
     baseline_run_id: str | None = None
     baseline_checked: list[str] = Field(default_factory=list)
+    is_baseline_run: bool = False
     failure_point: str | None = None
     failure_status: TerminalStatus | None = None
     suspected_cause: str | None = None

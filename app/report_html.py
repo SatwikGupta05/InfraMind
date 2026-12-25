@@ -130,12 +130,16 @@ def render_html(report: Report) -> str:
     anchors = {c.id: f"cite-{index}" for index, c in enumerate(report.citations, start=1)}
 
     baseline_text = (
-        report.baseline_run_id
-        if report.baseline_run_id
+        "this run is the baseline; no failure detected."
+        if report.is_baseline_run
         else (
-            f"no baseline found (checked: {', '.join(report.baseline_checked)})"
-            if report.baseline_checked
-            else "no baseline found"
+            report.baseline_run_id
+            if report.baseline_run_id
+            else (
+                f"no baseline found (checked: {', '.join(report.baseline_checked)})"
+                if report.baseline_checked
+                else "no baseline found"
+            )
         )
     )
     generated = report.generated_at.isoformat() if report.generated_at else "(unknown)"

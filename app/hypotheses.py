@@ -22,12 +22,20 @@ from app.stages import FirstFailure
 RuleStatus = Literal["fired", "not_fired", "not_checkable"]
 
 _OOM_LOG_RE = re.compile(r"(memoryerror|out of memory|\boom\b|exit code 137|oom killer)", re.IGNORECASE)
-_STALL_LOG_RE = re.compile(r"(waiting for lock|lock wait|deadlock|hung|stalled|timed out)", re.IGNORECASE)
-_SCHEMA_LOG_RE = re.compile(
-    r"(missing columns|schema drift|schema mismatch|column .* missing|unexpected column|unknown column)",
+_STALL_LOG_RE = re.compile(
+    r"(waiting (?:for|on) lock|lock wait|could not acquire lock|blocked by run \d+|"
+    r"queued behind|deadlock|hung|stalled|timed out)",
     re.IGNORECASE,
 )
-_RETRY_LOG_RE = re.compile(r"(\bretry\b|\bretries\b|\bretrying\b|\battempt [2-9]\d*\b)", re.IGNORECASE)
+_SCHEMA_LOG_RE = re.compile(
+    r"(missing columns|column missing|schema check failed|schema drift|schema mismatch|"
+    r"column .* missing|renamed to|unexpected column|unknown column)",
+    re.IGNORECASE,
+)
+_RETRY_LOG_RE = re.compile(
+    r"(\bretry\b|\bretries\b|\bretrying\b|\battempt [2-9]\d*\b|attempt \d+ of \d+|connection reset)",
+    re.IGNORECASE,
+)
 
 
 @dataclass(frozen=True)
@@ -118,9 +126,29 @@ def evaluate_rules(
             RuleResult("Version change", "not_fired", "tool version is the same as baseline")
         )
 
-    # 4. Schema drift
+    # 4. Schema drift (check failing stage AND upstream ancestor stages)
+    upstream_schema_hit: tuple[str, str] | None = None
+    for s in run.bundle.stages:
+        if s.name == failure.stage:
+            break
+        for line in run.lines(s.name):
+            if _SCHEMA_LOG_RE.search(line.message):
+                upstream_schema_hit = (s.name, line.message.strip())
+                break
+        if upstream_schema_hit:
+            break
+
     schema_in_logs = bool(_SCHEMA_LOG_RE.search(log_blob) or _SCHEMA_LOG_RE.search(error_blob))
-    if schema_in_logs:
+    if upstream_schema_hit:
+        src_stage, src_msg = upstream_schema_hit
+        results.append(
+            RuleResult(
+                "Schema drift",
+                "fired",
+                f"upstream stage '{src_stage}' logged: {src_msg}",
+            )
+        )
+    elif schema_in_logs:
         results.append(RuleResult("Schema drift", "fired", "schema warning/mismatch found in logs"))
     elif has_logs:
         results.append(RuleResult("Schema drift", "not_fired", "no schema warning in logs"))
