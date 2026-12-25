@@ -129,11 +129,20 @@ def render_html(report: Report) -> str:
     citations = report.citation_map()
     anchors = {c.id: f"cite-{index}" for index, c in enumerate(report.citations, start=1)}
 
+    baseline_text = (
+        report.baseline_run_id
+        if report.baseline_run_id
+        else (
+            f"no baseline found (checked: {', '.join(report.baseline_checked)})"
+            if report.baseline_checked
+            else "no baseline found"
+        )
+    )
     generated = report.generated_at.isoformat() if report.generated_at else "(unknown)"
     meta = (
         f'<p class="meta">Run ID: {_esc(report.run_id)}</p>'
         f'<p class="meta">Run started: {_esc(report.run_started_at or "(unknown)")}</p>'
-        f'<p class="meta">Baseline: {_esc(report.baseline_run_id or "(none)")}</p>'
+        f'<p class="meta">Baseline: {_esc(baseline_text)}</p>'
         f'<p class="meta">Failure point: {_esc(report.failure_point or "(none)")}</p>'
         f'<p class="meta">Failure status: {_esc(report.failure_status or "(none)")}</p>'
         f'<p class="meta">Generated: {_esc(generated)}</p>'
@@ -162,7 +171,9 @@ def render_html(report: Report) -> str:
             f"({_esc(report.failure_status)})</p></div>"
         )
 
-    if report.diff_items:
+    if not report.baseline_run_id:
+        diff_html = f'<p class="muted">{_esc(baseline_text)}</p>'
+    elif report.diff_items:
         diff_rows = "".join(
             f"<li><code>{_esc(d.stage)} · {_esc(d.field)}</code>: "
             f"{_esc(repr(d.baseline))} &rarr; {_esc(repr(d.current))} "

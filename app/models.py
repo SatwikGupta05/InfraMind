@@ -133,6 +133,7 @@ class Report(BaseModel):
     run_id: str = Field(min_length=1)
     run_started_at: str | None = None
     baseline_run_id: str | None = None
+    baseline_checked: list[str] = Field(default_factory=list)
     failure_point: str | None = None
     failure_status: TerminalStatus | None = None
     suspected_cause: str | None = None

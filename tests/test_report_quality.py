@@ -6,11 +6,18 @@ import json
 import re
 from pathlib import Path
 
+import pytest
+
 from app import agent, chunker, hypotheses, parser, redact, report as report_mod, stages
 from app.retrieve import HybridIndex
+from lab import gen_runs
 
-REPO_ROOT = Path(__file__).resolve().parent.parent
-RUNS_DIR = REPO_ROOT / "runs"
+
+@pytest.fixture(scope="module")
+def runs_dir(tmp_path_factory: pytest.TempPathFactory) -> Path:
+    target = tmp_path_factory.mktemp("quality_runs")
+    gen_runs.generate_all(target)
+    return target
 
 
 class _DirectStubLLM:
@@ -240,20 +247,46 @@ def test_rules_distinguish_not_checkable_from_not_fired(tmp_path: Path) -> None:
     assert results["Stall"].status == "not_fired"
 
 
-def test_existing_fault_bundles_have_exact_citations_and_ruled_out() -> None:
-    """Runs the invariant checks over every committed fault bundle in runs/."""
+def test_no_baseline_found_message_is_explicit(tmp_path: Path) -> None:
+    d = tmp_path / "orphan__fail"
+    d.mkdir()
+    (d / "run.json").write_text(
+        json.dumps(
+            {
+                "run_id": "orphan__fail",
+                "pipeline": "orphan",
+                "started": "2026-12-20 10:00:00",
+                "stages": [{"name": "step", "deps": [], "status": "failed"}],
+            }
+        ),
+        encoding="utf-8",
+    )
+    run = parser.load_run(d)
+    derived, found = parser.resolve_baseline_id(run, tmp_path)
+    assert derived == "orphan__good"
+    assert found is None
+
+    rep = agent.explain_failure(run, None, llm=_DirectStubLLM({}))
+    md = report_mod.render_markdown(rep)
+    txt = report_mod.render_text(rep)
+    html = report_mod.render(rep, "html")
+    for rendered in (md, txt, html):
+        assert "no baseline found" in rendered
+        assert "orphan__good" in rendered
+        assert "explicit --baseline" in rendered
+
+
+def test_existing_fault_bundles_have_exact_citations_and_ruled_out(runs_dir: Path) -> None:
+    """Runs the invariant checks over every generated fault bundle from lab.gen_runs."""
     checked = 0
     for run_id in ("oom_run", "stall_run", "auth_run", "version_run", "schema_drift_run", "missing_evidence_run"):
-        run_dir = RUNS_DIR / run_id
-        if not (run_dir / "run.json").is_file():
-            continue
+        run_dir = runs_dir / run_id
         run = parser.load_run(run_dir)
-        base = parser.load_run(RUNS_DIR / "good_run") if (RUNS_DIR / "good_run" / "run.json").is_file() else None
+        base = parser.load_run(runs_dir / "good_run")
         table = stages.build_stage_table(run)
         failure = stages.find_first_failure(table, run)
         assert failure is not None
         chunks = chunker.chunk_run(run)
-        retriever = HybridIndex.from_chunks(chunks, None)
         first_chunk = next((c for c in chunks if c.stage == failure.stage), None)
         if first_chunk is not None:
             pool = agent.EvidencePool(diffs={}, chunks={first_chunk.chunk_id: first_chunk})
@@ -265,4 +298,4 @@ def test_existing_fault_bundles_have_exact_citations_and_ruled_out() -> None:
         rules = hypotheses.evaluate_rules(run, base, failure, [])
         assert len(rules) == 5
         checked += 1
-    assert checked >= 1
+    assert checked == 6

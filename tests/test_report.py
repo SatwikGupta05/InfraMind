@@ -197,7 +197,9 @@ def test_text_and_json_renderings() -> None:
 
 
 def test_cli_prints_cited_markdown_report(runs_dir: Path) -> None:
-    code, out, err, llm = _run_cli(runs_dir, ["--run", "oom_run"], [_oom_answer()])
+    code, out, err, llm = _run_cli(
+        runs_dir, ["--run", "oom_run", "--baseline", "good_run"], [_oom_answer()]
+    )
     assert code == 0
     assert "# InfraMind report — oom_run" in out
     assert "- Suspected cause: transform ran out of memory and was killed (exit 137)" in out
@@ -209,7 +211,9 @@ def test_cli_prints_cited_markdown_report(runs_dir: Path) -> None:
 
 
 def test_cli_json_output_is_a_valid_report(runs_dir: Path) -> None:
-    code, out, err, _ = _run_cli(runs_dir, ["--run", "oom_run", "--json"], [_oom_answer()])
+    code, out, err, _ = _run_cli(
+        runs_dir, ["--run", "oom_run", "--baseline", "good_run", "--json"], [_oom_answer()]
+    )
     assert code == 0
     parsed = json.loads(out)
     rep = Report.model_validate(parsed)
@@ -218,7 +222,9 @@ def test_cli_json_output_is_a_valid_report(runs_dir: Path) -> None:
 
 
 def test_cli_text_output(runs_dir: Path) -> None:
-    code, out, _, _ = _run_cli(runs_dir, ["--run", "oom_run", "--text"], [_oom_answer()])
+    code, out, _, _ = _run_cli(
+        runs_dir, ["--run", "oom_run", "--baseline", "good_run", "--text"], [_oom_answer()]
+    )
     assert code == 0
     assert out.startswith("InfraMind report - oom_run")
     assert "evidence for:" in out
@@ -226,8 +232,11 @@ def test_cli_text_output(runs_dir: Path) -> None:
 
 def test_cli_out_writes_file(runs_dir: Path, tmp_path: Path) -> None:
     target = tmp_path / "out" / "report.md"
-    code, out, err, _ = _run_cli(runs_dir, ["--run", "oom_run", "--out", str(target)],
-                                 [_oom_answer()])
+    code, out, err, _ = _run_cli(
+        runs_dir,
+        ["--run", "oom_run", "--baseline", "good_run", "--out", str(target)],
+        [_oom_answer()],
+    )
     assert code == 0
     assert target.is_file()
     assert target.read_text(encoding="utf-8").strip() == out.strip()
@@ -268,8 +277,8 @@ def test_cli_missing_default_baseline_continues_without_diff(
     code, out, err, llm = _run_cli(only, ["--run", "oom_run", "--no-dense"], [answer])
     assert code == 0
     assert "derived baseline 'orders_etl__good' not found" in err
-    assert "(none baseline diff" not in out
-    assert "- Baseline: (none)" in out
+    assert "- Baseline: no baseline found (checked: orders_etl__good, explicit --baseline)" in out
+    assert "## Diff\n- no baseline found (checked: orders_etl__good, explicit --baseline)" in out
     assert "diff:" not in llm.prompts[0]
 
 

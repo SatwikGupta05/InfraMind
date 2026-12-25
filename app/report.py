@@ -76,13 +76,21 @@ def _confidence_text(report: Report) -> str:
     return "Low / insufficient"
 
 
+def _baseline_text(report: Report) -> str:
+    if report.baseline_run_id:
+        return report.baseline_run_id
+    if report.baseline_checked:
+        return f"no baseline found (checked: {', '.join(report.baseline_checked)})"
+    return "no baseline found"
+
+
 def render_markdown(report: Report) -> str:
     """Render the fixed markdown report."""
     citations = report.citation_map()
     lines: list[str] = [f"# InfraMind report — {report.run_id}", ""]
     lines.append(f"- Run ID: {report.run_id}")
     lines.append(f"- Run started: {report.run_started_at or '(unknown)'}")
-    lines.append(f"- Baseline: {report.baseline_run_id or '(none)'}")
+    lines.append(f"- Baseline: {_baseline_text(report)}")
     lines.append(f"- Failure point: {report.failure_point or '(none)'}")
     lines.append(f"- Failure status: {report.failure_status or '(none)'}")
     lines.append(
@@ -104,7 +112,9 @@ def render_markdown(report: Report) -> str:
     lines.append("")
 
     lines.append("## Diff")
-    if report.diff_items:
+    if not report.baseline_run_id:
+        lines.append(f"- {_baseline_text(report)}")
+    elif report.diff_items:
         for item in report.diff_items:
             lines.append(
                 f"- {item.stage} · {item.field}: {item.baseline!r} -> {item.current!r} ({item.severity})"
@@ -158,7 +168,7 @@ def render_text(report: Report) -> str:
     lines: list[str] = [f"InfraMind report - {report.run_id}"]
     lines.append(f"run id: {report.run_id}")
     lines.append(f"run started: {report.run_started_at or '(unknown)'}")
-    lines.append(f"baseline: {report.baseline_run_id or '(none)'}")
+    lines.append(f"baseline: {_baseline_text(report)}")
     lines.append(f"failure point: {report.failure_point or '(none)'}")
     lines.append(f"failure status: {report.failure_status or '(none)'}")
     lines.append(
@@ -175,7 +185,9 @@ def render_text(report: Report) -> str:
 
     lines.append("")
     lines.append("diff:")
-    if report.diff_items:
+    if not report.baseline_run_id:
+        lines.append(f"  {_baseline_text(report)}")
+    elif report.diff_items:
         for item in report.diff_items:
             lines.append(
                 f"  - {item.stage} · {item.field}: {item.baseline!r} -> {item.current!r} ({item.severity})"

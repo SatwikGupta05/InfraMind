@@ -355,6 +355,16 @@ def derive_confidence_label(
     return "Low / insufficient"
 
 
+def _baseline_checked(run: ParsedRun, baseline_run_id: str | None) -> list[str]:
+    if baseline_run_id is not None:
+        return []
+    checked: list[str] = []
+    if run.bundle.pipeline:
+        checked.append(f"{run.bundle.pipeline}__good")
+    checked.append("explicit --baseline")
+    return checked
+
+
 def _abstain_report(
     *,
     run: ParsedRun,
@@ -378,6 +388,7 @@ def _abstain_report(
         run_id=run.run_id,
         run_started_at=get_run_started_at(run),
         baseline_run_id=baseline_run_id,
+        baseline_checked=_baseline_checked(run, baseline_run_id),
         failure_point=failure.stage if failure else None,
         failure_status=failure.status if failure else None,  # type: ignore[arg-type]
         suspected_cause=None,
@@ -422,6 +433,7 @@ def explain_failure(
             run_id=run.run_id,
             run_started_at=get_run_started_at(run),
             baseline_run_id=baseline_run_id,
+            baseline_checked=_baseline_checked(run, baseline_run_id),
             failure_point=None,
             failure_status=None,
             suspected_cause=None,
@@ -596,6 +608,7 @@ def explain_failure(
             run_id=run.run_id,
             run_started_at=get_run_started_at(run),
             baseline_run_id=baseline_run_id,
+            baseline_checked=_baseline_checked(run, baseline_run_id),
             failure_point=failure.stage,
             failure_status=failure.status,  # type: ignore[arg-type]
             suspected_cause=None,
@@ -617,6 +630,7 @@ def explain_failure(
         run_id=run.run_id,
         run_started_at=get_run_started_at(run),
         baseline_run_id=baseline_run_id,
+        baseline_checked=_baseline_checked(run, baseline_run_id),
         failure_point=failure.stage,
         failure_status=failure.status,  # type: ignore[arg-type]
         suspected_cause=redact_text(answer.suspected_cause) if answer.suspected_cause else None,

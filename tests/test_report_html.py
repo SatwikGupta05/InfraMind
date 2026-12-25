@@ -175,7 +175,7 @@ def _answer() -> str:
 def test_cli_html_flag_prints_html(runs_dir: Path) -> None:
     out, err = io.StringIO(), io.StringIO()
     code = cli.main(
-        ["--runs-dir", str(runs_dir), "--run", "oom_run", "--html"],
+        ["--runs-dir", str(runs_dir), "--run", "oom_run", "--baseline", "good_run", "--html"],
         llm=FakeLLM([_answer()]), embedder=HashingEmbedder(dim=32),
         stdout=out, stderr=err,
     )
@@ -193,7 +193,17 @@ def test_cli_html_out_writes_file(runs_dir: Path, tmp_path: Path) -> None:
     target = tmp_path / "report.html"
     out, err = io.StringIO(), io.StringIO()
     code = cli.main(
-        ["--runs-dir", str(runs_dir), "--run", "oom_run", "--html", "--out", str(target)],
+        [
+            "--runs-dir",
+            str(runs_dir),
+            "--run",
+            "oom_run",
+            "--baseline",
+            "good_run",
+            "--html",
+            "--out",
+            str(target),
+        ],
         llm=FakeLLM([_answer()]), embedder=HashingEmbedder(dim=32),
         stdout=out, stderr=err,
     )

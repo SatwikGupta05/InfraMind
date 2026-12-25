@@ -22,7 +22,7 @@ load_dotenv(PROJECT_ROOT / ".env")
 # - gemini-embedding-001 returns 3072-dim vectors
 DEFAULT_LLM_MODEL = "gemini-3.5-flash-lite"
 DEFAULT_EMBED_MODEL = "gemini-embedding-001"
-DEFAULT_BASELINE_RUN = "good_run"
+DEFAULT_BASELINE_RUN: str | None = None
 
 
 def _env(name: str, default: str | None = None) -> str | None:
@@ -48,7 +48,7 @@ class Settings:
     embed_model: str = DEFAULT_EMBED_MODEL
     runs_dir: Path = PROJECT_ROOT / "runs"
     index_dir: Path = PROJECT_ROOT / "runs" / "_index"
-    baseline_run: str = DEFAULT_BASELINE_RUN
+    baseline_run: str | None = DEFAULT_BASELINE_RUN
 
     @property
     def has_gemini_key(self) -> bool:

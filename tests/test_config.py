@@ -19,14 +19,15 @@ def test_defaults_when_env_is_clear(monkeypatch):
     assert settings.embed_model == config.DEFAULT_EMBED_MODEL == "gemini-embedding-001"
     assert settings.runs_dir == config.PROJECT_ROOT / "runs"
     assert settings.index_dir == config.PROJECT_ROOT / "runs" / "_index"
-    assert settings.baseline_run == "good_run"
+    assert settings.baseline_run is None
 
 
-def test_env_overrides(monkeypatch):
+def test_env_overrides(monkeypatch, tmp_path: Path):
+    idx_dir = tmp_path / "idx"
     monkeypatch.setenv("GEMINI_MODEL", "gemini-3.5-flash")
     monkeypatch.setenv("GEMINI_EMBED_MODEL", "gemini-embedding-2")
     monkeypatch.setenv("INFRAMIND_RUNS_DIR", "custom_runs")
-    monkeypatch.setenv("INFRAMIND_INDEX_DIR", "C:/tmp/idx")
+    monkeypatch.setenv("INFRAMIND_INDEX_DIR", str(idx_dir))
     monkeypatch.setenv("INFRAMIND_BASELINE", "good")
 
     settings = config.get_settings()
@@ -34,7 +35,7 @@ def test_env_overrides(monkeypatch):
     assert settings.llm_model == "gemini-3.5-flash"
     assert settings.embed_model == "gemini-embedding-2"
     assert settings.runs_dir == config.PROJECT_ROOT / "custom_runs"
-    assert settings.index_dir == Path("C:/tmp/idx")
+    assert settings.index_dir == idx_dir
     assert settings.baseline_run == "good"
 
 

@@ -11,6 +11,7 @@ from fastapi.testclient import TestClient
 
 from app.api import create_app
 from app.embed import HashingEmbedder
+from lab import gen_runs
 
 
 class _StubLLM:
@@ -28,8 +29,11 @@ def _copy_run(src_root: Path, dst_root: Path, run_id: str) -> Path:
     return dst
 
 
-def _repo_runs_dir() -> Path:
-    return Path(__file__).resolve().parent.parent / "runs"
+@pytest.fixture(scope="module")
+def generated_runs_dir(tmp_path_factory: pytest.TempPathFactory) -> Path:
+    target = tmp_path_factory.mktemp("api_runs")
+    gen_runs.generate_all(target)
+    return target
 
 
 def _write_minimal_run(
@@ -92,10 +96,11 @@ def test_health_reports_settings(tmp_path: Path) -> None:
     assert "default_baseline" in data
 
 
-def test_list_runs_returns_demo_runs_and_excludes_internal_dirs(tmp_path: Path) -> None:
-    repo_runs = _repo_runs_dir()
-    _copy_run(repo_runs, tmp_path, "good_run")
-    _copy_run(repo_runs, tmp_path, "oom_run")
+def test_list_runs_returns_demo_runs_and_excludes_internal_dirs(
+    tmp_path: Path, generated_runs_dir: Path
+) -> None:
+    _copy_run(generated_runs_dir, tmp_path, "good_run")
+    _copy_run(generated_runs_dir, tmp_path, "oom_run")
     (tmp_path / "_index").mkdir()
     (tmp_path / "_uploads").mkdir()
 
@@ -174,11 +179,12 @@ def test_get_stage_logs_filters_and_redacts(tmp_path: Path) -> None:
     assert missing.json()["lines"] == []
 
 
-def test_analyze_returns_grounded_report_and_abstain(tmp_path: Path) -> None:
-    repo_runs = _repo_runs_dir()
-    _copy_run(repo_runs, tmp_path, "good_run")
-    _copy_run(repo_runs, tmp_path, "oom_run")
-    _copy_run(repo_runs, tmp_path, "missing_evidence_run")
+def test_analyze_returns_grounded_report_and_abstain(
+    tmp_path: Path, generated_runs_dir: Path
+) -> None:
+    _copy_run(generated_runs_dir, tmp_path, "good_run")
+    _copy_run(generated_runs_dir, tmp_path, "oom_run")
+    _copy_run(generated_runs_dir, tmp_path, "missing_evidence_run")
 
     def llm_for_oom():
         return _StubLLM(
@@ -261,10 +267,11 @@ def test_analyze_returns_grounded_report_and_abstain(tmp_path: Path) -> None:
     assert resp2.json()["report"]["suspected_cause"] is None
 
 
-def test_analyze_missing_api_key_returns_400(tmp_path: Path) -> None:
-    repo_runs = _repo_runs_dir()
-    _copy_run(repo_runs, tmp_path, "good_run")
-    _copy_run(repo_runs, tmp_path, "oom_run")
+def test_analyze_missing_api_key_returns_400(
+    tmp_path: Path, generated_runs_dir: Path
+) -> None:
+    _copy_run(generated_runs_dir, tmp_path, "good_run")
+    _copy_run(generated_runs_dir, tmp_path, "oom_run")
 
     client = TestClient(create_app(runs_dir=tmp_path, has_gemini_key=False))
     resp = client.post(
