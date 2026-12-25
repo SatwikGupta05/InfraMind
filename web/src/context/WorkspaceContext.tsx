@@ -26,7 +26,7 @@ import type {
   RunSummary,
 } from '../types/inframind'
 
-export type WorkbenchTab = 'diagnosis' | 'logs' | 'diffs' | 'stages' | 'config'
+export type WorkbenchTab = 'diagnosis' | 'chat' | 'logs' | 'diffs' | 'stages' | 'config'
 export type DrawerTab = 'log' | 'diff'
 export type ThemeMode = 'light' | 'dark'
 

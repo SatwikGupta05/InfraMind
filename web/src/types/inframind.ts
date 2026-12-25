@@ -138,3 +138,20 @@ export interface AnalyzeResponse {
 export interface UploadResponse {
   run: RunSummary
 }
+
+export interface ChatTurn {
+  role: 'user' | 'assistant'
+  content: string
+}
+
+export interface ChatResponse {
+  answer: string | null
+  recommendation: string | null
+  unconfirmed: string | null
+  citation_ids: string[]
+  citations: Citation[]
+  insufficient_evidence: boolean
+  retrieved_chunks: number
+  mode: RetrievalMode
+  latency_ms: number
+}

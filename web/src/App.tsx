@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { MotionConfig } from 'framer-motion'
 import { Warning, X } from '@phosphor-icons/react'
+import { ChatView } from './components/ChatView'
 import { ConfigViewer } from './components/ConfigViewer'
 import { DiagnosisView } from './components/DiagnosisView'
 import { DiffTable } from './components/DiffTable'
@@ -64,6 +65,7 @@ function Workbench({ onGoHome }: { onGoHome: () => void }) {
           >
             <TabList label="Diagnostic workspace views">
               <Tab id="diagnosis">Diagnosis</Tab>
+              <Tab id="chat">Chat</Tab>
               <Tab id="logs">Logs</Tab>
               <Tab id="diffs" badge={state.runDetail?.diffs.length ?? 0}>
                 Diffs
@@ -76,6 +78,10 @@ function Workbench({ onGoHome }: { onGoHome: () => void }) {
 
             <TabPanel id="diagnosis" className="pt-6">
               <DiagnosisView />
+            </TabPanel>
+
+            <TabPanel id="chat" className="pt-5">
+              <ChatView />
             </TabPanel>
 
             <TabPanel id="logs" className="pt-5">

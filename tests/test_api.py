@@ -518,3 +518,147 @@ def test_upload_zip_with_neither_run_json_nor_logs_returns_400(tmp_path: Path) -
     )
     assert resp.status_code == 400
     assert "run.json" in resp.json()["detail"].lower()
+
+
+def test_chat_returns_grounded_answer_with_resolved_citations(
+    tmp_path: Path, generated_runs_dir: Path
+) -> None:
+    _copy_run(generated_runs_dir, tmp_path, "good_run")
+    _copy_run(generated_runs_dir, tmp_path, "oom_run")
+
+    def llm():
+        return _StubLLM(
+            {
+                "answer": "transform hit exit code 137 after memory spiked (token=ghp_123456789012345678901234).",
+                "citation_ids": ["oom_run:transform:1-5", "diff:transform:metrics.mem_mb"],
+                "insufficient_evidence": False,
+            }
+        )
+
+    client = TestClient(
+        create_app(
+            runs_dir=tmp_path,
+            llm_factory=llm,
+            embedder_factory=lambda: HashingEmbedder(16),
+            has_gemini_key=True,
+        )
+    )
+    resp = client.post(
+        "/api/chat",
+        json={
+            "run_id": "oom_run",
+            "baseline_id": "good_run",
+            "message": "Why did transform exit 137?",
+            "history": [],
+            "mode": "bm25_only",
+        },
+    )
+    assert resp.status_code == 200
+    body = resp.json()
+    assert body["insufficient_evidence"] is False
+    assert "ghp_123456789012345678901234" not in body["answer"]
+    assert "[REDACTED]" in body["answer"]
+    assert body["citation_ids"] == ["oom_run:transform:1-5", "diff:transform:metrics.mem_mb"]
+    log_cite = next(c for c in body["citations"] if c["kind"] == "log")
+    assert log_cite["line"] == 5
+    assert body["retrieved_chunks"] >= 1
+
+
+def test_chat_filters_out_unknown_citation_ids(
+    tmp_path: Path, generated_runs_dir: Path
+) -> None:
+    _copy_run(generated_runs_dir, tmp_path, "oom_run")
+
+    def llm():
+        return _StubLLM(
+            {
+                "answer": "Checked the logs.",
+                "citation_ids": ["oom_run:transform:1-5", "hallucinated:id:999"],
+                "insufficient_evidence": False,
+            }
+        )
+
+    client = TestClient(
+        create_app(runs_dir=tmp_path, llm_factory=llm, has_gemini_key=True)
+    )
+    resp = client.post(
+        "/api/chat",
+        json={"run_id": "oom_run", "message": "exit 137", "mode": "bm25_only"},
+    )
+    assert resp.status_code == 200
+    assert resp.json()["citation_ids"] == ["oom_run:transform:1-5"]
+
+
+def test_chat_honest_refusal_when_insufficient_evidence(
+    tmp_path: Path, generated_runs_dir: Path
+) -> None:
+    _copy_run(generated_runs_dir, tmp_path, "missing_evidence_run")
+
+    def llm():
+        return _StubLLM(
+            {
+                "answer": "The logs do not record stderr or a traceback explaining exit status 1.",
+                "citation_ids": [],
+                "insufficient_evidence": True,
+            }
+        )
+
+    client = TestClient(
+        create_app(runs_dir=tmp_path, llm_factory=llm, has_gemini_key=True)
+    )
+    resp = client.post(
+        "/api/chat",
+        json={"run_id": "missing_evidence_run", "message": "What caused this?", "mode": "bm25_only"},
+    )
+    assert resp.status_code == 200
+    assert resp.json()["insufficient_evidence"] is True
+    assert resp.json()["citation_ids"] == []
+
+
+def test_chat_missing_api_key_returns_400(tmp_path: Path, generated_runs_dir: Path) -> None:
+    _copy_run(generated_runs_dir, tmp_path, "oom_run")
+    client = TestClient(create_app(runs_dir=tmp_path, has_gemini_key=False))
+    resp = client.post(
+        "/api/chat",
+        json={"run_id": "oom_run", "message": "Why did it fail?", "mode": "bm25_only"},
+    )
+    assert resp.status_code == 400
+    assert "GEMINI_API_KEY" in resp.json()["detail"]
+
+
+def test_chat_advice_question_returns_recommendation_and_unconfirmed_without_refusal(
+    tmp_path: Path, generated_runs_dir: Path
+) -> None:
+    _copy_run(generated_runs_dir, tmp_path, "schema_drift_run")
+
+    def llm():
+        return _StubLLM(
+            {
+                "answer": None,
+                "recommendation": "Add a schema compatibility check before load and rotate token=ghp_123456789012345678901234.",
+                "unconfirmed": "The exact mapping file is not in the logs; check the repository's ingestion code.",
+                "citation_ids": [],
+                "insufficient_evidence": False,
+            }
+        )
+
+    client = TestClient(
+        create_app(runs_dir=tmp_path, llm_factory=llm, has_gemini_key=True)
+    )
+    resp = client.post(
+        "/api/chat",
+        json={
+            "run_id": "schema_drift_run",
+            "message": "How should we fix this and prevent it from recurring?",
+            "mode": "bm25_only",
+        },
+    )
+    assert resp.status_code == 200
+    body = resp.json()
+    assert body["insufficient_evidence"] is False
+    assert body["answer"] is None
+    assert "schema compatibility check" in body["recommendation"]
+    assert "ghp_123456789012345678901234" not in body["recommendation"]
+    assert "[REDACTED]" in body["recommendation"]
+    assert "repository's ingestion code" in body["unconfirmed"]
+    assert body["citation_ids"] == []

@@ -1,5 +1,7 @@
 import type {
   AnalyzeResponse,
+  ChatResponse,
+  ChatTurn,
   ExportFormat,
   HealthInfo,
   LogsResponse,
@@ -91,6 +93,25 @@ export function analyzeRun(
   signal?: AbortSignal,
 ): Promise<AnalyzeResponse> {
   return requestJson<AnalyzeResponse>('/api/analyze', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+    signal,
+  })
+}
+
+export function sendChatMessage(
+  payload: {
+    run_id: string
+    baseline_id: string | null
+    message: string
+    history: ChatTurn[]
+    mode: RetrievalMode
+    k?: number
+  },
+  signal?: AbortSignal,
+): Promise<ChatResponse> {
+  return requestJson<ChatResponse>('/api/chat', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(payload),
