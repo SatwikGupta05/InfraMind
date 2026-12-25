@@ -139,7 +139,9 @@ class EmbedCache:
             return
         self.path.parent.mkdir(parents=True, exist_ok=True)
         payload = {"version": 1, "vectors": self._vectors}
-        self.path.write_text(json.dumps(payload), encoding="utf-8")
+        tmp_path = self.path.with_suffix(self.path.suffix + ".tmp")
+        tmp_path.write_text(json.dumps(payload), encoding="utf-8")
+        tmp_path.replace(self.path)
 
     def __len__(self) -> int:
         return len(self._vectors)
@@ -182,6 +184,8 @@ class CachingEmbedder:
             for digest, vector in zip(missing.keys(), fresh):
                 computed[digest] = np.asarray(vector, dtype=np.float32)
                 self.cache.put(digest, vector)
+            if self.cache.path is not None:
+                self.cache.save()
         result: list[np.ndarray] = []
         for digest in hashes:
             vec = computed.get(digest)

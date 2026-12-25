@@ -271,3 +271,19 @@ def test_live_gemini_embedding_smoke() -> None:
     emb = GeminiEmbedder()
     vectors = emb.embed_texts(["pipeline out of memory", "tests passed"])
     assert vectors.shape[0] == 2 and vectors.shape[1] > 100
+
+
+def test_caching_embedder_persists_across_restarts_without_manual_flush(tmp_path: Path) -> None:
+    cache_path = tmp_path / "embed_cache.json"
+    inner1 = CountingEmbedder(HashingEmbedder(dim=8))
+    first = CachingEmbedder(inner1, EmbedCache(cache_path))
+    vec1 = first.embed_texts(["ERROR MemoryError: OOM"])
+    assert inner1.calls == [["ERROR MemoryError: OOM"]]
+    assert cache_path.is_file()
+
+    # Simulate a fresh process/session restart (no manual flush() was called).
+    inner2 = CountingEmbedder(HashingEmbedder(dim=8))
+    second = CachingEmbedder(inner2, EmbedCache(cache_path))
+    vec2 = second.embed_texts(["ERROR MemoryError: OOM"])
+    assert inner2.calls == []
+    assert np.allclose(vec1, vec2)
