@@ -106,7 +106,7 @@ export function VerdictHero() {
       className="grid grid-cols-1 xl:grid-cols-[minmax(0,7fr)_minmax(280px,5fr)] gap-8 xl:gap-12 items-start"
     >
       <div className={`border-l-2 ${borderColor} pl-5 space-y-2.5 min-w-0`}>
-        <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono uppercase tracking-wider">
+        <div className="flex flex-wrap items-center gap-2 text-[12px] font-mono uppercase tracking-wider">
           {isClean ? (
             <span className="inline-flex items-center gap-1.5 text-[var(--ok)]">
               <CheckCircle className="w-3.5 h-3.5" weight="bold" aria-hidden="true" />
@@ -151,7 +151,7 @@ export function VerdictHero() {
           </p>
         )}
 
-        <div className="pt-1 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-mono text-[var(--fg-subtle)]">
+        <div className="pt-1 flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px] font-mono text-[var(--fg-subtle)]">
           {failureStage && (
             <span>
               Stage:{' '}
@@ -181,7 +181,7 @@ export function VerdictHero() {
               type="button"
               onClick={() => void runAnalysis()}
               disabled={state.analyzing}
-              className="h-8 px-3.5 rounded-md border border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent)] hover:opacity-90 text-xs font-medium transition-opacity cursor-pointer active:scale-[0.98]"
+              className="h-9 px-4 rounded-md border border-[var(--highlight-border)] bg-[var(--highlight-bg)] text-[var(--highlight-ink)] hover:opacity-90 text-[13px] font-semibold transition-opacity cursor-pointer active:scale-[0.98]"
             >
               Generate cited explanation
             </button>
@@ -228,12 +228,12 @@ export function VerdictHero() {
 
       {/* Real Computed Baseline Delta Bars */}
       <div className="space-y-3 pt-1">
-        <div className="flex items-center justify-between text-[10px] font-mono uppercase tracking-wider text-[var(--fg-subtle)]">
+        <div className="flex items-center justify-between text-[11.5px] font-mono uppercase tracking-wider text-[var(--fg-subtle)]">
           <span>Baseline delta ({failureStage ?? 'run'})</span>
           <span>{detail.diffs.length} total diffs</span>
         </div>
         {deltas.length === 0 ? (
-          <p className="text-xs text-[var(--fg-subtle)] font-mono border-t border-[var(--border)] pt-3">
+          <p className="text-[13px] text-[var(--fg-subtle)] font-mono border-t border-[var(--border)] pt-3">
             {detail.baseline_run_id
               ? 'No numeric metric spikes detected on this stage.'
               : 'Select a baseline run to compare metrics.'}
@@ -255,7 +255,7 @@ export function VerdictHero() {
                     : 'text-[var(--fg)]'
               return (
                 <div key={row.label} className="space-y-1.5">
-                  <div className="flex items-center justify-between text-[11px] font-mono">
+                  <div className="flex items-center justify-between text-[12.5px] font-mono">
                     <span className="text-[var(--fg-subtle)]">{row.label}</span>
                     <span className="tabular-nums">
                       <span className="text-[var(--fg-subtle)]">{row.baseText}</span>

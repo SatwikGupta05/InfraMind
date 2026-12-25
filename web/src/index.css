@@ -8,60 +8,81 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* User palette: #FFFFE3 (ivory), #DBD4FF (lavender mist), #808034 (olive), #723480 (plum) */
 :root {
-  --bg: #fdfbd4;
-  --surface: #fffdf0;
-  --surface-elevated: #fffef5;
-  --surface-subtle: #f3efc0;
-  --border: rgba(56, 36, 13, 0.14);
-  --border-strong: rgba(56, 36, 13, 0.28);
-  --fg: #38240d;
-  --fg-muted: #5e3e19;
-  --fg-subtle: #7f5c31;
-  --accent: #c05800;
-  --accent-hover: #713600;
-  --accent-soft: rgba(192, 88, 0, 0.11);
-  --accent-border: rgba(192, 88, 0, 0.38);
-  --ok: #1f6b45;
-  --ok-soft: rgba(31, 107, 69, 0.11);
-  --ok-border: rgba(31, 107, 69, 0.3);
-  --fail: #9e1c2e;
-  --fail-soft: rgba(158, 28, 46, 0.1);
-  --fail-border: rgba(158, 28, 46, 0.32);
-  --warn: #713600;
-  --warn-soft: rgba(113, 54, 0, 0.13);
-  --warn-border: rgba(113, 54, 0, 0.34);
-  --glass-bg: rgba(255, 253, 240, 0.86);
-  --glass-border: rgba(56, 36, 13, 0.14);
-  --shadow-soft: 0 20px 44px -22px rgba(56, 36, 13, 0.26);
+  --bg: #ffffe3;
+  --surface: #f7f6d6;
+  --surface-elevated: #fffef0;
+  --surface-tint: #dbd4ff;
+  --surface-subtle: rgba(219, 212, 255, 0.34);
+  --border: rgba(114, 52, 128, 0.14);
+  --border-strong: rgba(114, 52, 128, 0.28);
+  --fg: #241628;
+  --fg-muted: #4c3b50;
+  --fg-subtle: #6e5d72;
+  --accent: #723480;
+  --accent-hover: #582563;
+  --accent-fg: #ffffe3;
+  --accent-text: #723480;
+  --accent-soft: rgba(219, 212, 255, 0.56);
+  --accent-border: rgba(114, 52, 128, 0.34);
+  --highlight: #ffffe3;
+  --highlight-bg: #ffffe3;
+  --highlight-ink: #241628;
+  --highlight-border: #808034;
+  --ok: #808034;
+  --ok-soft: rgba(128, 128, 52, 0.13);
+  --ok-border: rgba(128, 128, 52, 0.36);
+  --olive: #808034;
+  --olive-soft: rgba(128, 128, 52, 0.13);
+  --olive-border: rgba(128, 128, 52, 0.36);
+  --fail: #9a1c34;
+  --fail-soft: rgba(154, 28, 52, 0.09);
+  --fail-border: rgba(154, 28, 52, 0.3);
+  --warn: #6f5d00;
+  --warn-soft: rgba(128, 128, 52, 0.17);
+  --warn-border: rgba(128, 128, 52, 0.42);
+  --glass-bg: rgba(255, 255, 227, 0.9);
+  --glass-border: rgba(114, 52, 128, 0.18);
+  --shadow-soft: 0 22px 48px -24px rgba(36, 22, 40, 0.22);
 }
 
 .dark {
-  --bg: #261809;
-  --surface: #38240d;
-  --surface-elevated: #432b10;
-  --surface-subtle: #4f3314;
-  --border: rgba(253, 251, 212, 0.13);
-  --border-strong: rgba(253, 251, 212, 0.24);
-  --fg: #fdfbd4;
-  --fg-muted: #e3dcb0;
-  --fg-subtle: #baa97d;
-  --accent: #c05800;
-  --accent-hover: #713600;
-  --accent-soft: rgba(192, 88, 0, 0.24);
-  --accent-border: rgba(192, 88, 0, 0.6);
-  --ok: #6ee7a8;
-  --ok-soft: rgba(52, 211, 153, 0.14);
-  --ok-border: rgba(110, 231, 168, 0.3);
+  --bg: #17121a;
+  --surface: #201824;
+  --surface-elevated: #281e2d;
+  --surface-tint: rgba(219, 212, 255, 0.16);
+  --surface-subtle: rgba(219, 212, 255, 0.08);
+  --border: rgba(219, 212, 255, 0.12);
+  --border-strong: rgba(219, 212, 255, 0.24);
+  --fg: #ffffe3;
+  --fg-muted: #dbd4ff;
+  --fg-subtle: #a99fbc;
+  --accent: #723480;
+  --accent-hover: #8a429a;
+  --accent-fg: #ffffe3;
+  --accent-text: #ffffe3;
+  --accent-soft: rgba(255, 255, 227, 0.14);
+  --accent-border: rgba(255, 255, 227, 0.45);
+  --highlight: #ffffe3;
+  --highlight-bg: #f5f2a8;
+  --highlight-ink: #241628;
+  --highlight-border: rgba(245, 242, 168, 0.7);
+  --ok: #b8b856;
+  --ok-soft: rgba(128, 128, 52, 0.24);
+  --ok-border: rgba(184, 184, 86, 0.42);
+  --olive: #b8b856;
+  --olive-soft: rgba(128, 128, 52, 0.24);
+  --olive-border: rgba(184, 184, 86, 0.42);
   --fail: #fda4af;
-  --fail-soft: rgba(190, 18, 60, 0.26);
-  --fail-border: rgba(253, 164, 175, 0.36);
-  --warn: #fcd34d;
-  --warn-soft: rgba(113, 54, 0, 0.52);
-  --warn-border: rgba(252, 211, 77, 0.38);
-  --glass-bg: rgba(56, 36, 13, 0.86);
-  --glass-border: rgba(253, 251, 212, 0.14);
-  --shadow-soft: 0 26px 64px -24px rgba(18, 10, 3, 0.82);
+  --fail-soft: rgba(154, 28, 52, 0.26);
+  --fail-border: rgba(253, 164, 175, 0.34);
+  --warn: #e2e27d;
+  --warn-soft: rgba(128, 128, 52, 0.28);
+  --warn-border: rgba(226, 226, 125, 0.38);
+  --glass-bg: rgba(32, 24, 36, 0.88);
+  --glass-border: rgba(219, 212, 255, 0.18);
+  --shadow-soft: 0 26px 64px -24px rgba(10, 6, 12, 0.82);
 }
 
 @layer base {
@@ -89,6 +110,7 @@
   button:focus-visible,
   select:focus-visible,
   input:focus-visible,
+  textarea:focus-visible,
   a:focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 2px;
@@ -97,10 +119,10 @@
 
 .refract-panel {
   background: var(--glass-bg);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
   border: 1px solid var(--glass-border);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), var(--shadow-soft);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 227, 0.2), var(--shadow-soft);
 }
 
 .grid-backdrop {
@@ -144,8 +166,8 @@
 }
 
 .panel-scroll::-webkit-scrollbar {
-  width: 7px;
-  height: 7px;
+  width: 6px;
+  height: 6px;
 }
 
 .panel-scroll::-webkit-scrollbar-track {

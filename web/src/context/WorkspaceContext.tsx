@@ -26,7 +26,7 @@ import type {
   RunSummary,
 } from '../types/inframind'
 
-export type WorkbenchTab = 'diagnosis' | 'chat' | 'logs' | 'diffs' | 'stages' | 'config'
+export type WorkbenchTab = 'diagnosis' | 'logs' | 'diffs' | 'stages' | 'config'
 export type DrawerTab = 'log' | 'diff'
 export type ThemeMode = 'light' | 'dark'
 
@@ -54,6 +54,7 @@ interface State {
   workbenchTab: WorkbenchTab
   drawerTab: DrawerTab
   evidenceOpen: boolean
+  chatOpen: boolean
   mobileMenuOpen: boolean
   loadingRuns: boolean
   loadingDetail: boolean
@@ -78,6 +79,7 @@ type Action =
   | { type: 'FOCUS_STAGE'; stage: string; openLogs?: boolean }
   | { type: 'OPEN_CITATION'; citation: ActiveCitation; tab: DrawerTab }
   | { type: 'CLOSE_EVIDENCE' }
+  | { type: 'SET_CHAT_OPEN'; open: boolean }
   | { type: 'SET_WORKBENCH_TAB'; tab: WorkbenchTab }
   | { type: 'SET_DRAWER_TAB'; tab: DrawerTab }
   | { type: 'SET_MOBILE_MENU'; open: boolean }
@@ -85,10 +87,15 @@ type Action =
   | { type: 'SET_THEME'; theme: ThemeMode }
 
 function initialTheme(): ThemeMode {
-  if (typeof window === 'undefined') return 'dark'
+  if (typeof window === 'undefined') return 'light'
   const stored = window.localStorage.getItem('inframind-theme')
   if (stored === 'light' || stored === 'dark') return stored
-  return 'dark'
+  return 'light'
+}
+
+function initialChatOpen(): boolean {
+  if (typeof window === 'undefined') return true
+  return window.innerWidth >= 1280
 }
 
 const initialState: State = {
@@ -107,6 +114,7 @@ const initialState: State = {
   workbenchTab: 'diagnosis',
   drawerTab: 'log',
   evidenceOpen: false,
+  chatOpen: initialChatOpen(),
   mobileMenuOpen: false,
   loadingRuns: true,
   loadingDetail: false,
@@ -184,6 +192,8 @@ function reducer(state: State, action: Action): State {
       }
     case 'CLOSE_EVIDENCE':
       return { ...state, evidenceOpen: false }
+    case 'SET_CHAT_OPEN':
+      return { ...state, chatOpen: action.open }
     case 'SET_WORKBENCH_TAB':
       return { ...state, workbenchTab: action.tab }
     case 'SET_DRAWER_TAB':
@@ -253,6 +263,7 @@ interface WorkspaceContextValue {
   focusCitation: (citationId: string, citation?: Citation) => void
   focusDiff: (diffId: string, stage: string) => void
   closeEvidence: () => void
+  setChatOpen: (open: boolean) => void
   setWorkbenchTab: (tab: WorkbenchTab) => void
   setDrawerTab: (tab: DrawerTab) => void
   setMobileMenuOpen: (open: boolean) => void
@@ -426,6 +437,10 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
     dispatch({ type: 'CLOSE_EVIDENCE' })
   }, [])
 
+  const setChatOpen = useCallback((open: boolean) => {
+    dispatch({ type: 'SET_CHAT_OPEN', open })
+  }, [])
+
   const setWorkbenchTab = useCallback((tab: WorkbenchTab) => {
     dispatch({ type: 'SET_WORKBENCH_TAB', tab })
   }, [])
@@ -480,6 +495,7 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
       focusCitation,
       focusDiff,
       closeEvidence,
+      setChatOpen,
       setWorkbenchTab,
       setDrawerTab,
       setMobileMenuOpen,
@@ -499,6 +515,7 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
       focusCitation,
       focusDiff,
       closeEvidence,
+      setChatOpen,
       setWorkbenchTab,
       setDrawerTab,
       setMobileMenuOpen,

@@ -111,8 +111,8 @@ export function LogViewer() {
         </div>
       </div>
 
-      <div className="rounded-lg border border-[var(--border)] bg-[var(--surface)] overflow-hidden">
-        <div className="px-4 py-2 border-b border-[var(--border)] flex items-center gap-2.5">
+      <div className="border-t border-b border-[var(--border)]">
+        <div className="py-2.5 border-b border-[var(--border)] flex items-center gap-2.5">
           <MagnifyingGlass className="w-4 h-4 text-[var(--fg-subtle)] shrink-0" aria-hidden="true" />
           <input
             type="search"
@@ -128,13 +128,13 @@ export function LogViewer() {
           )}
         </div>
 
-        <div className="max-h-[560px] overflow-auto panel-scroll bg-[var(--bg)]">
+        <div className="max-h-[560px] overflow-auto panel-scroll">
           {loading ? (
             <LogSkeleton />
           ) : error ? (
-            <p className="p-5 text-xs text-[var(--fail)]">{error}</p>
+            <p className="py-5 text-xs text-[var(--fail)]">{error}</p>
           ) : visibleLines.length === 0 ? (
-            <p className="p-6 text-xs font-mono text-[var(--fg-subtle)]">
+            <p className="py-6 text-xs font-mono text-[var(--fg-subtle)]">
               No log lines match the current filter.
             </p>
           ) : (
@@ -149,14 +149,14 @@ export function LogViewer() {
                 return (
                   <div
                     key={line.line_no}
-                    className={`px-4 flex gap-4 hover:bg-[var(--surface-subtle)]/70 ${
-                      line.level === 'ERROR' ? 'bg-[var(--fail-soft)]/35' : ''
+                    className={`px-2 -mx-2 rounded flex gap-4 hover:bg-[var(--surface-subtle)] ${
+                      line.level === 'ERROR' ? 'bg-[var(--fail-soft)]' : ''
                     }`}
                   >
-                    <span className="w-9 shrink-0 text-right select-none text-[var(--fg-subtle)] tabular-nums">
+                    <span className="w-8 shrink-0 text-right select-none text-[var(--fg-subtle)] tabular-nums">
                       {line.line_no}
                     </span>
-                    <span className={`w-12 shrink-0 select-none ${levelColor}`}>{line.level}</span>
+                    <span className={`w-11 shrink-0 select-none ${levelColor}`}>{line.level}</span>
                     <span className="whitespace-pre-wrap break-all text-[var(--fg)]">
                       {line.message}
                     </span>

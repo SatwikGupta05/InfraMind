@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { MotionConfig } from 'framer-motion'
 import { Warning, X } from '@phosphor-icons/react'
-import { ChatView } from './components/ChatView'
+import { ChatPanel } from './components/ChatPanel'
 import { ConfigViewer } from './components/ConfigViewer'
 import { DiagnosisView } from './components/DiagnosisView'
 import { DiffTable } from './components/DiffTable'
@@ -55,7 +55,7 @@ function Workbench({ onGoHome }: { onGoHome: () => void }) {
           </div>
         )}
 
-        <main className="flex-1 w-full max-w-[1280px] mx-auto px-4 lg:px-8 py-7 lg:py-9 space-y-8 min-w-0">
+        <main className="flex-1 w-full max-w-[1160px] mx-auto px-4 lg:px-7 py-7 space-y-8 min-w-0">
           <VerdictHero />
           <PipelineTimeline />
 
@@ -64,8 +64,7 @@ function Workbench({ onGoHome }: { onGoHome: () => void }) {
             onChange={(next) => setWorkbenchTab(next as WorkbenchTab)}
           >
             <TabList label="Diagnostic workspace views">
-              <Tab id="diagnosis">Diagnosis</Tab>
-              <Tab id="chat">Chat</Tab>
+              <Tab id="diagnosis">Summary</Tab>
               <Tab id="logs">Logs</Tab>
               <Tab id="diffs" badge={state.runDetail?.diffs.length ?? 0}>
                 Diffs
@@ -78,10 +77,6 @@ function Workbench({ onGoHome }: { onGoHome: () => void }) {
 
             <TabPanel id="diagnosis" className="pt-6">
               <DiagnosisView />
-            </TabPanel>
-
-            <TabPanel id="chat" className="pt-5">
-              <ChatView />
             </TabPanel>
 
             <TabPanel id="logs" className="pt-5">
@@ -103,6 +98,7 @@ function Workbench({ onGoHome }: { onGoHome: () => void }) {
         </main>
       </div>
 
+      <ChatPanel />
       <EvidenceDrawer />
       <UploadModal
         open={uploadOpen}

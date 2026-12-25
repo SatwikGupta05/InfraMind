@@ -10,7 +10,7 @@ export function ConfigViewer() {
         <h3 className="text-[11px] font-mono uppercase tracking-wider text-[var(--fg-subtle)]">
           Run config (redacted)
         </h3>
-        <pre className="p-4 rounded-lg border border-[var(--border)] bg-[var(--surface)] font-mono text-xs leading-relaxed overflow-x-auto panel-scroll text-[var(--fg)]">
+        <pre className="py-3 border-t border-[var(--border)] font-mono text-xs leading-relaxed overflow-x-auto panel-scroll text-[var(--fg)]">
           {JSON.stringify(state.runDetail?.config ?? {}, null, 2)}
         </pre>
       </section>
@@ -19,7 +19,7 @@ export function ConfigViewer() {
         <h3 className="text-[11px] font-mono uppercase tracking-wider text-[var(--fg-subtle)]">
           Stage config · {activeStage?.name ?? 'none'} (redacted)
         </h3>
-        <pre className="p-4 rounded-lg border border-[var(--border)] bg-[var(--surface)] font-mono text-xs leading-relaxed overflow-x-auto panel-scroll text-[var(--fg)]">
+        <pre className="py-3 border-t border-[var(--border)] font-mono text-xs leading-relaxed overflow-x-auto panel-scroll text-[var(--fg)]">
           {JSON.stringify(activeStage?.config ?? {}, null, 2)}
         </pre>
       </section>

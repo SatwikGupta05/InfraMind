@@ -96,7 +96,7 @@ export function Tab({
       aria-controls={`${baseId}-panel-${id}`}
       tabIndex={active ? 0 : -1}
       onClick={() => onChange(id)}
-      className={`relative px-3.5 py-2.5 text-[13px] font-medium whitespace-nowrap transition-colors cursor-pointer active:scale-[0.98] ${
+      className={`relative px-3.5 py-2.5 text-[14px] font-medium whitespace-nowrap transition-colors cursor-pointer active:scale-[0.98] ${
         active
           ? 'text-[var(--fg)]'
           : 'text-[var(--fg-subtle)] hover:text-[var(--fg-muted)]'
@@ -106,9 +106,9 @@ export function Tab({
         {children}
         {badge !== undefined && (
           <span
-            className={`font-mono text-[10px] px-1.5 py-0.5 rounded-full tabular-nums ${
+            className={`font-mono text-[11px] px-1.5 py-0.5 rounded-full tabular-nums ${
               active
-                ? 'bg-[var(--accent-soft)] text-[var(--accent)]'
+                ? 'bg-[var(--highlight-bg)] text-[var(--highlight-ink)] font-semibold'
                 : 'bg-[var(--surface-subtle)] text-[var(--fg-subtle)]'
             }`}
           >
@@ -121,7 +121,7 @@ export function Tab({
           layoutId={layoutGroup}
           transition={{ type: 'spring', stiffness: 360, damping: 32 }}
           aria-hidden="true"
-          className="absolute inset-x-1 -bottom-px h-[2px] rounded-full bg-[var(--accent)]"
+          className="absolute inset-x-1 -bottom-px h-[2px] rounded-full bg-[var(--accent-text)]"
         />
       )}
     </button>

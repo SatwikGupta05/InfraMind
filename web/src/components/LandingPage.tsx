@@ -75,11 +75,13 @@ export function LandingPage({
       {/* Minimal Sticky Navigation */}
       <header className="sticky top-0 z-30 border-b border-[var(--border)] bg-[var(--bg)]/85 backdrop-blur-md">
         <div className="max-w-[1280px] mx-auto px-6 h-16 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-2.5">
-            <span className="w-6 h-6 rounded-md bg-[var(--accent)] text-white inline-flex items-center justify-center">
-              <TerminalWindow className="w-3.5 h-3.5" weight="bold" aria-hidden="true" />
+          <div className="flex items-center gap-3">
+            <span className="w-8 h-8 rounded-lg bg-[var(--accent)] text-[#ffffe3] inline-flex items-center justify-center shrink-0">
+              <TerminalWindow className="w-4.5 h-4.5" weight="bold" aria-hidden="true" />
             </span>
-            <span className="text-[15px] font-semibold tracking-tight">InfraMind</span>
+            <span className="text-[24px] font-bold tracking-[-0.035em] leading-none text-[var(--fg)]">
+              InfraMind
+            </span>
           </div>
 
           <nav className="hidden md:flex items-center gap-7 text-[13px] text-[var(--fg-muted)]">
@@ -109,7 +111,7 @@ export function LandingPage({
             <button
               type="button"
               onClick={onEnterWorkbench}
-              className="h-9 px-4 inline-flex items-center gap-2 rounded-md bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-[13px] font-medium transition-all cursor-pointer active:scale-[0.98]"
+              className="h-9 px-4 inline-flex items-center gap-2 rounded-md bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[#ffffe3] text-[13px] font-medium transition-all cursor-pointer active:scale-[0.98]"
             >
               <span>Open Workbench</span>
               <ArrowRight className="w-3.5 h-3.5" weight="bold" aria-hidden="true" />
@@ -135,9 +137,13 @@ export function LandingPage({
               <span>Deterministic root-cause forensics for CI &amp; data pipelines</span>
             </div>
 
-            <h1 className="text-4xl sm:text-5xl lg:text-[3.5rem] font-semibold tracking-[-0.035em] leading-[1.06] text-[var(--fg)]">
-              Know where your pipeline broke — and why.
+            <h1 className="text-5xl sm:text-6xl lg:text-[4.25rem] font-bold tracking-[-0.04em] leading-[1.02] text-[var(--fg)]">
+              InfraMind
             </h1>
+
+            <h2 className="text-2xl sm:text-3xl font-semibold tracking-[-0.03em] leading-[1.18] text-[var(--fg-muted)] max-w-[26ch]">
+              Know where your pipeline broke — and why.
+            </h2>
 
             <p className="text-base sm:text-[17px] text-[var(--fg-muted)] leading-relaxed max-w-[54ch]">
               InfraMind isolates the first failing stage deterministically, diffs it against a

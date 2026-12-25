@@ -18,7 +18,7 @@ export function PipelineTimeline() {
 
   return (
     <section aria-label="Pipeline execution timeline" className="space-y-2.5">
-      <div className="flex items-center justify-between text-[10px] font-mono uppercase tracking-wider text-[var(--fg-subtle)]">
+      <div className="flex items-center justify-between text-[11.5px] font-mono uppercase tracking-wider text-[var(--fg-subtle)]">
         <span>Pipeline timeline ({stages.length} stages)</span>
         <span>Click any stage to inspect logs</span>
       </div>
@@ -73,16 +73,16 @@ export function PipelineTimeline() {
                   layoutId="timeline-active-ring"
                   transition={{ type: 'spring', stiffness: 360, damping: 32 }}
                   aria-hidden="true"
-                  className="absolute inset-0 rounded-lg ring-2 ring-[var(--accent)] pointer-events-none"
+                  className="absolute inset-0 rounded-lg ring-2 ring-[var(--highlight-border)] pointer-events-none"
                 />
               )}
               <div className="flex items-center justify-between gap-2">
                 <Icon className={`w-4 h-4 shrink-0 ${iconColor}`} weight="bold" aria-hidden="true" />
-                <span className="text-[11px] font-mono tabular-nums text-[var(--fg-subtle)]">
+                <span className="text-[12px] font-mono tabular-nums text-[var(--fg-subtle)]">
                   {formatDuration(stage.duration_s)}
                 </span>
               </div>
-              <div className="mt-2 text-[12.5px] font-mono font-medium text-[var(--fg)] truncate">
+              <div className="mt-2 text-[13.5px] font-mono font-semibold text-[var(--fg)] truncate">
                 {stage.name}
               </div>
               <div className="mt-2 h-1 w-full rounded-full bg-[var(--bg)]/80 overflow-hidden">

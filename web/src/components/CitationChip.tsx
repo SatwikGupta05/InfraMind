@@ -17,10 +17,10 @@ export function CitationChip({
     <button
       type="button"
       onClick={onClick}
-      className={`inline-flex items-center gap-1.5 px-2 py-1 rounded-md border text-[11px] font-mono transition-all cursor-pointer active:scale-[0.98] ${
+      className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border text-[12px] font-mono transition-all cursor-pointer active:scale-[0.98] ${
         active
-          ? 'bg-[var(--accent-soft)] border-[var(--accent)] text-[var(--accent)]'
-          : 'bg-[var(--surface-subtle)] border-[var(--border)] text-[var(--fg-muted)] hover:border-[var(--accent)] hover:text-[var(--accent)]'
+          ? 'bg-[var(--highlight-bg)] border-[var(--highlight-border)] text-[var(--highlight-ink)] font-semibold'
+          : 'bg-[var(--surface-subtle)] border-[var(--border-strong)] text-[var(--fg-muted)] hover:border-[var(--highlight-border)] hover:text-[var(--accent-text)]'
       }`}
       title={`Inspect ${id}`}
     >

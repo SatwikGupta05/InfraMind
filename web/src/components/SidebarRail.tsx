@@ -1,5 +1,8 @@
+import { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import {
+  CaretDown,
+  CaretRight,
   House,
   Moon,
   Plus,
@@ -53,13 +56,13 @@ function RailRow({
           </span>
           <span className="min-w-0 flex-1">
             <span
-              className={`block text-[12.5px] font-mono truncate ${
-                active ? 'font-medium text-[var(--fg)]' : 'text-[var(--fg-muted)] group-hover:text-[var(--fg)]'
+              className={`block text-[13.5px] font-mono truncate ${
+                active ? 'font-semibold text-[var(--fg)]' : 'text-[var(--fg-muted)] group-hover:text-[var(--fg)]'
               }`}
             >
               {run.run_id}
             </span>
-            <span className="block text-[11px] text-[var(--fg-subtle)] truncate mt-0.5">
+            <span className="block text-[12px] text-[var(--fg-subtle)] truncate mt-0.5">
               {run.failure_point
                 ? `${run.failure_point} · ${run.failure_status}`
                 : 'all stages ok'}
@@ -92,22 +95,24 @@ function RailContent({
   onCloseMobile?: () => void
 }) {
   const { state, selectRun, removeUpload, toggleTheme } = useWorkspace()
+  const [demoOpen, setDemoOpen] = useState(false)
   const demoRuns = state.runs.filter((r) => r.source === 'demo')
   const uploadedRuns = state.runs.filter((r) => r.source === 'upload')
+  const activeIsDemo = demoRuns.some((r) => r.run_id === state.selectedRunId)
 
   return (
     <div className="flex flex-col h-full">
-      <div className="h-14 px-4 flex items-center justify-between border-b border-[var(--border)] shrink-0">
+      <div className="h-16 px-4 flex items-center justify-between border-b border-[var(--border)] shrink-0">
         <button
           type="button"
           onClick={onGoHome}
-          className="flex items-center gap-2.5 text-left cursor-pointer group"
+          className="flex items-center gap-3 text-left cursor-pointer group"
           title="Back to InfraMind overview"
         >
-          <span className="w-6 h-6 rounded-md bg-[var(--accent)] text-white inline-flex items-center justify-center">
-            <TerminalWindow className="w-3.5 h-3.5" weight="bold" aria-hidden="true" />
+          <span className="w-8 h-8 rounded-lg bg-[var(--accent)] text-[#ffffe3] inline-flex items-center justify-center shrink-0">
+            <TerminalWindow className="w-4.5 h-4.5" weight="bold" aria-hidden="true" />
           </span>
-          <span className="text-[14px] font-semibold tracking-tight group-hover:text-[var(--accent)] transition-colors">
+          <span className="text-[22px] font-bold tracking-[-0.035em] leading-none text-[var(--fg)] group-hover:text-[var(--accent-text)] transition-colors">
             InfraMind
           </span>
         </button>
@@ -142,27 +147,55 @@ function RailContent({
         className="flex-1 overflow-y-auto panel-scroll px-3 pb-4 space-y-5"
       >
         <div>
-          <div className="px-2 mb-1.5 text-[10px] font-mono uppercase tracking-wider text-[var(--fg-subtle)]">
-            Demo runs ({demoRuns.length})
-          </div>
-          <div className="space-y-0.5">
-            {demoRuns.map((run) => (
-              <RailRow
-                key={run.run_id}
-                run={run}
-                active={state.selectedRunId === run.run_id}
-                onSelect={() => selectRun(run.run_id)}
-              />
-            ))}
-          </div>
+          <button
+            type="button"
+            onClick={() => setDemoOpen((v) => !v)}
+            aria-expanded={demoOpen}
+            className="w-full px-2.5 py-2 rounded-md flex items-center justify-between text-[12px] font-mono font-medium text-[var(--fg-muted)] hover:text-[var(--fg)] hover:bg-[var(--surface-subtle)] transition-colors cursor-pointer"
+          >
+            <span className="inline-flex items-center gap-1.5">
+              {demoOpen ? (
+                <CaretDown className="w-3.5 h-3.5" weight="bold" aria-hidden="true" />
+              ) : (
+                <CaretRight className="w-3.5 h-3.5" weight="bold" aria-hidden="true" />
+              )}
+              <span>Demo runs ({demoRuns.length})</span>
+            </span>
+            {activeIsDemo && !demoOpen && (
+              <span className="w-1.5 h-1.5 rounded-full bg-[var(--highlight)]" aria-hidden="true" />
+            )}
+          </button>
+
+          <AnimatePresence initial={false}>
+            {demoOpen && (
+              <motion.div
+                initial={{ opacity: 0, height: 0 }}
+                animate={{ opacity: 1, height: 'auto' }}
+                exit={{ opacity: 0, height: 0 }}
+                transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                className="overflow-hidden"
+              >
+                <div className="pt-1 space-y-0.5">
+                  {demoRuns.map((run) => (
+                    <RailRow
+                      key={run.run_id}
+                      run={run}
+                      active={state.selectedRunId === run.run_id}
+                      onSelect={() => selectRun(run.run_id)}
+                    />
+                  ))}
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
 
         <div>
-          <div className="px-2 mb-1.5 text-[10px] font-mono uppercase tracking-wider text-[var(--fg-subtle)]">
+          <div className="px-2.5 mb-1.5 text-[11.5px] font-mono uppercase tracking-wider text-[var(--fg-subtle)]">
             Uploaded ({uploadedRuns.length})
           </div>
           {uploadedRuns.length === 0 ? (
-            <p className="px-2 text-[11px] text-[var(--fg-subtle)] leading-relaxed">
+            <p className="px-2.5 text-[12.5px] text-[var(--fg-subtle)] leading-relaxed">
               Drop a <span className="font-mono">.zip</span> or bundle files to inspect your own
               pipeline.
             </p>
@@ -232,7 +265,7 @@ export function SidebarRail({
 
   return (
     <>
-      <aside className="hidden lg:flex flex-col w-[248px] shrink-0 border-r border-[var(--border)] bg-[var(--surface)] h-[100svh] sticky top-0">
+      <aside className="hidden lg:flex flex-col w-[232px] shrink-0 border-r border-[var(--border)] bg-[var(--surface)] h-[100svh] sticky top-0">
         <RailContent onGoHome={onGoHome} onOpenUpload={onOpenUpload} />
       </aside>
 
